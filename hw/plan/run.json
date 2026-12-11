@@ -1,0 +1,24 @@
+{
+ "history": [
+  {
+   "run_id": "roadcount-20261211-134523",
+   "started": "2026-12-11T13:45:23+07:00",
+   "detach": true,
+   "accounts": [
+    "cyolo2",
+    "yolo1"
+   ]
+  },
+  {
+   "run_id": "roadcount-20261211-071526",
+   "started": "2026-12-11T14:15:26+07:00",
+   "detach": true,
+   "accounts": [
+    "cyolo2",
+    "yolo1"
+   ],
+   "note": "รอบ 2: graph.json แก้ขอบเขตไฟล์ + B02 Pillow · team.py --threshold 98 (ผู้สอบอนุญาตใช้โควตา Claude เต็ม)"
+  }
+ ],
+ "run_id": "roadcount-20261211-071526"
+}

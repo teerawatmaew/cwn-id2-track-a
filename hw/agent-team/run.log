@@ -1,0 +1,135 @@
+▶ run roadcount-20261211-134523 · run directory /workspace/.agent-team/roadcount-20261211-134523
+· บัญชีที่อนุญาต: cyolo2, yolo1
+· ใช้ผลตรวจความพร้อม (เรียกจริง) จาก cache ≤10 นาที: cyolo2=พร้อม@13:45:05, yolo1=พร้อม@13:45:09
+· แผน: B01→cyolo2, B02→cyolo2, B04→cyolo2, B08→cyolo2, B10→cyolo2, B03→yolo/cyolo, B09→yolo/cyolo, B11→cyolo2, B05→yolo/cyolo, B06→yolo1, B12→cyolo2, B07→yolo1, B13→cyolo2
+▶ B01 → cyolo2 (gpt-6-luna/medium)
+▶ B02 → cyolo2 (gpt-6-luna/low)
+✘ B02 ← cyolo2 11.2s in=50533 out=253 (bad_output: ไม่พบไฟล์ PNG ที่ /workspace/plans/roadcount/app/web/public/logo.png)
+✘ B02: ไม่พบไฟล์ PNG ที่ /workspace/plans/roadcount/app/web/public/logo.png
+⛔ B07 ถูกบล็อกเพราะ B02
+⛔ B13 ถูกบล็อกเพราะ B07
+✔ B01 ← cyolo2 65.9s in=165374 out=2909 
+▶ B04 → cyolo2 (gpt-6-luna/medium)
+▶ B10 → cyolo2 (gpt-6-luna/medium)
+▶ B08 → cyolo2 (gpt-6-luna/medium)
+▶ B03#w1 → yolo1 (opus/high)
+✔ B04 ← cyolo2 65.8s in=72449 out=2874 
+✔ B10 ← cyolo2 80.5s in=130815 out=3832 
+✔ B08 ← cyolo2 117.2s in=129722 out=5733 
+▶ B11 → cyolo2 (gpt-6-luna/high)
+▶ B09#w1 → yolo1 (opus/high)
+✔ B03#w1 ← yolo1 249.6s in=38 out=27853 
+▶ B03#r1 → cyolo2 (gpt-6-luna/high)
+✔ B03#r1 ← cyolo2 30.7s in=126104 out=1229 
+✔ B03 APPROVED ในรอบ 1
+▶ B06 → yolo1 (opus/high)
+▶ B05#w1 → yolo1 (opus/high)
+✔ B11 ← cyolo2 297.6s in=1441893 out=13193 
+✔ B09#w1 ← yolo1 422.1s in=50 out=40717 
+▶ B09#r1 → cyolo2 (gpt-6-luna/high)
+✔ B09#r1 ← cyolo2 64.5s in=109462 out=3010 
+▶ B09#w2 → yolo1 (opus/high)
+✔ B05#w1 ← yolo1 341.7s in=38 out=30757 
+▶ B05#r1 → cyolo2 (gpt-6-luna/high)
+✔ B06 ← yolo1 384.6s in=66 out=37978 
+✔ B05#r1 ← cyolo2 53.1s in=170113 out=2189 
+▶ B05#w2 → yolo1 (opus/high)
+✔ B05#w2 ← yolo1 204.3s in=40 out=13295 
+▶ B05#r2 → cyolo2 (gpt-6-luna/high)
+✔ B09#w2 ← yolo1 334.7s in=40 out=18853 
+▶ B09#r2 → cyolo2 (gpt-6-luna/high)
+✔ B05#r2 ← cyolo2 64.6s in=336164 out=2460 
+✔ B05 APPROVED ในรอบ 2
+✔ B09#r2 ← cyolo2 90.3s in=227014 out=4179 
+✘ B09: ไม่ได้ APPROVED ภายใน max_rounds=2
+⛔ B12 ถูกบล็อกเพราะ B09
+
+## สรุป run roadcount-20261211-134523
+run directory: /workspace/.agent-team/roadcount-20261211-134523
+
+| งาน | บัญชี | รุ่น/effort | เวลา s | input tokens | output tokens | สถานะ |
+|---|---|---|---|---|---|---|
+| B01 | cyolo2 | gpt-6-luna/medium | 65.9 | 165374 | 2909 | ok |
+| B02 | cyolo2 | gpt-6-luna/low | 11.2 | 50533 | 253 | bad_output: ไม่พบไฟล์ PNG ที่ /workspace/plans/roadcount/app/web/public/logo.png |
+| B04 | cyolo2 | gpt-6-luna/medium | 65.8 | 72449 | 2874 | ok |
+| B08 | cyolo2 | gpt-6-luna/medium | 117.2 | 129722 | 5733 | ok |
+| B10 | cyolo2 | gpt-6-luna/medium | 80.6 | 130815 | 3832 | ok |
+| B03 | cyolo2,yolo1 | gpt-6-luna/high,opus/high | 280.3 | 126142 | 29082 | ok (APPROVED รอบ 1 โดย cyolo2) |
+| B09 | cyolo2,yolo1 | gpt-6-luna/high,opus/high | 911.7 | 336566 | 66759 | bad_output: ไม่ได้ APPROVED ภายใน max_rounds=2 |
+| B11 | cyolo2 | gpt-6-luna/high | 297.7 | 1441893 | 13193 | ok |
+| B05 | cyolo2,yolo1 | gpt-6-luna/high,opus/high | 663.8 | 506355 | 48701 | ok (APPROVED รอบ 2 โดย cyolo2) |
+| B06 | yolo1 | opus/high | 384.6 | 66 | 37978 | ok |
+| B12 | cyolo2 | - | 0 | 0 | 0 | blocked: งานที่ต้องรอ B09 ล้ม/ไม่ผ่าน จึงไม่รัน |
+| B07 | yolo1 | - | 0 | 0 | 0 | blocked: งานที่ต้องรอ B02 ล้ม/ไม่ผ่าน จึงไม่รัน |
+| B13 | cyolo2 | - | 0 | 0 | 0 | blocked: งานที่ต้องรอ B07 ล้ม/ไม่ผ่าน จึงไม่รัน |
+
+โควตาของบัญชีที่ใช้:
+| บัญชี | โควตาล่าสุด |
+|---|---|
+| cyolo2 | week 2% (ข้อมูล 2026-12-11 13:47) |
+| yolo1 | session 32% · week 27% (ข้อมูล 2026-12-11 14:02) |
+===== roadcount-20261211-071526
+▶ run roadcount-20261211-071526 · run directory /workspace/.agent-team/roadcount-20261211-071526
+· บัญชีที่อนุญาต: cyolo2, yolo1
+· ใช้ผลตรวจความพร้อม (เรียกจริง) จาก cache ≤10 นาที: cyolo2=พร้อม@14:07:14, yolo1=พร้อม@14:07:19
+· แผน: B01→cyolo2, B02→cyolo2, B04→cyolo2, B08→cyolo2, B10→cyolo2, B03→yolo/cyolo, B09→yolo/cyolo, B11→cyolo2, B05→yolo/cyolo, B06→yolo1, B12→cyolo2, B07→yolo1, B13→cyolo2
+▶ B01 → cyolo2 (gpt-6-luna/medium)
+▶ B02 → cyolo2 (gpt-6-luna/low)
+✔ B02 ← cyolo2 60.0s in=79022 out=2849 
+✔ B01 ← cyolo2 108.0s in=223381 out=5082 
+▶ B04 → cyolo2 (gpt-6-luna/medium)
+▶ B10 → cyolo2 (gpt-6-luna/medium)
+▶ B08 → cyolo2 (gpt-6-luna/medium)
+▶ B03#w1 → yolo1 (opus/high)
+✔ B04 ← cyolo2 51.0s in=158338 out=2128 
+✔ B03#w1 ← yolo1 64.3s in=22 out=5786 
+▶ B03#r1 → cyolo2 (gpt-6-luna/high)
+✔ B10 ← cyolo2 84.6s in=167680 out=3718 
+✔ B03#r1 ← cyolo2 50.1s in=216906 out=1877 
+✔ B03 APPROVED ในรอบ 1
+▶ B06 → yolo1 (opus/high)
+▶ B05#w1 → yolo1 (opus/high)
+✔ B08 ← cyolo2 117.8s in=519122 out=5230 
+▶ B11 → cyolo2 (gpt-6-luna/high)
+▶ B09#w1 → yolo1 (opus/high)
+✔ B09#w1 ← yolo1 80.8s in=24 out=4641 
+▶ B09#r1 → cyolo2 (gpt-6-luna/high)
+✔ B09#r1 ← cyolo2 72.0s in=209993 out=3085 
+✔ B09 APPROVED ในรอบ 1
+▶ B12 → cyolo2 (gpt-6-luna/medium)
+✔ B06 ← yolo1 208.4s in=50 out=16200 
+▶ B07 → yolo1 (sonnet/medium)
+✔ B05#w1 ← yolo1 272.8s in=44 out=21221 
+▶ B05#r1 → cyolo2 (gpt-6-luna/high)
+✔ B07 ← yolo1 106.4s in=16 out=10925 
+✔ B12 ← cyolo2 160.7s in=290504 out=7957 
+✔ B05#r1 ← cyolo2 79.3s in=290322 out=3110 
+✔ B05 APPROVED ในรอบ 1
+✔ B11 ← cyolo2 351.2s in=1364588 out=16250 
+▶ B13 → cyolo2 (gpt-6-luna/medium)
+✔ B13 ← cyolo2 400.8s in=2515638 out=12309 
+
+## สรุป run roadcount-20261211-071526
+run directory: /workspace/.agent-team/roadcount-20261211-071526
+
+| งาน | บัญชี | รุ่น/effort | เวลา s | input tokens | output tokens | สถานะ |
+|---|---|---|---|---|---|---|
+| B01 | cyolo2 | gpt-6-luna/medium | 108.1 | 223381 | 5082 | ok |
+| B02 | cyolo2 | gpt-6-luna/low | 60.0 | 79022 | 2849 | ok (PNG ตรวจ signature แล้ว: /workspace/plans/roadcount/app/web/public/logo.png) |
+| B04 | cyolo2 | gpt-6-luna/medium | 51.0 | 158338 | 2128 | ok |
+| B08 | cyolo2 | gpt-6-luna/medium | 117.8 | 519122 | 5230 | ok |
+| B10 | cyolo2 | gpt-6-luna/medium | 84.6 | 167680 | 3718 | ok |
+| B03 | cyolo2,yolo1 | gpt-6-luna/high,opus/high | 114.4 | 216928 | 7663 | ok (APPROVED รอบ 1 โดย cyolo2) |
+| B09 | cyolo2,yolo1 | gpt-6-luna/high,opus/high | 152.8 | 210017 | 7726 | ok (APPROVED รอบ 1 โดย cyolo2) |
+| B11 | cyolo2 | gpt-6-luna/high | 351.2 | 1364588 | 16250 | ok |
+| B05 | cyolo2,yolo1 | gpt-6-luna/high,opus/high | 352.1 | 290366 | 24331 | ok (APPROVED รอบ 1 โดย cyolo2) |
+| B06 | yolo1 | opus/high | 208.5 | 50 | 16200 | ok |
+| B12 | cyolo2 | gpt-6-luna/medium | 160.7 | 290504 | 7957 | ok |
+| B07 | yolo1 | sonnet/medium | 106.4 | 16 | 10925 | ok |
+| B13 | cyolo2 | gpt-6-luna/medium | 400.8 | 2515638 | 12309 | ok |
+
+โควตาของบัญชีที่ใช้:
+| บัญชี | โควตาล่าสุด |
+|---|---|
+| cyolo2 | week 7% (ข้อมูล 2026-12-11 14:05) |
+| yolo1 | session 55% · week 29% (ข้อมูล 2026-12-11 14:23) |

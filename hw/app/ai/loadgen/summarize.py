@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Recompute Track A summary metrics from loadgen_raw.jsonl only."""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+from collections import defaultdict
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+
+def epoch(value: str) -> float:
+    return datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp()
+
+
+def percentile(values: list[float], q: float) -> float | None:
+    if not values:
+        return None
+    values.sort()
+    return values[max(0, math.ceil(q * len(values)) - 1)]
+
+
+def success(row: dict[str, Any]) -> bool:
+    return row.get("status") == 200 and row.get("error") is None
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("raw", type=Path, nargs="?", default=Path("results/serving/loadgen_raw.jsonl"))
+    p.add_argument("--output", type=Path, default=Path("results/serving/summary.json"))
+    p.add_argument("--timeline", type=Path, default=Path("results/serving/failover_timeline.json"))
+    p.add_argument("--slo-p95-ms", type=float, default=500.0)
+    p.add_argument("--slo-error-pct", type=float, default=1.0)
+    p.add_argument("--duration", type=float, default=60.0)
+    p.add_argument("--warmup", type=float, default=10.0)
+    args = p.parse_args()
+    try:
+        rows = [json.loads(line) for line in args.raw.read_text(encoding="utf-8").splitlines() if line.strip()]
+        levels: dict[tuple[str, int, int], list[dict[str, Any]]] = defaultdict(list)
+        fail_rows = []
+        for row in rows:
+            if row.get("config") == "failover":
+                fail_rows.append(row)
+            elif row.get("config") in ("c1", "c2", "c3"):
+                levels[(row["config"], int(row["n"]), int(row.get("run", 1)))].append(row)
+
+        summary: dict[str, Any] = {"slo": {"p95_ms": args.slo_p95_ms, "error_rate_pct_lt": args.slo_error_pct},
+                                   "track": "A"}
+        for config in ("c1", "c2", "c3"):
+            level_summaries = []
+            for (cfg, n, run), samples in sorted(levels.items(), key=lambda x: (x[0][1], x[0][2])):
+                if cfg != config or run != 1:
+                    continue
+                start = epoch(samples[0]["level_start"])
+                counted = [r for r in samples if start + args.warmup <= epoch(r["t_start"]) < start + args.warmup + args.duration]
+                good = [r for r in counted if success(r)]
+                errors = len(counted) - len(good)
+                latency = [(epoch(r["t_end"]) - epoch(r["t_start"])) * 1000 for r in good if r.get("t_end")]
+                p95 = percentile(latency, .95)
+                rate = errors * 100.0 / len(counted) if counted else 100.0
+                passed = p95 is not None and p95 <= args.slo_p95_ms and rate < args.slo_error_pct
+                level_summaries.append({"n": n, "run": run, "requests": len(counted), "errors": errors,
+                    "error_rate_pct": round(rate, 6), "throughput_rps": round(len(good) / args.duration, 6),
+                    "p95_ms": round(p95, 3) if p95 is not None else None, "pass": passed})
+            capacity = max((x["n"] for x in level_summaries if x["pass"]), default=0)
+            summary[config] = {"capacity": capacity, "levels": level_summaries}
+
+        failover: dict[str, Any] = {"n_users": 0, "errors_0_30": 0, "errors_30_40": 0,
+                                    "errors_40_90": 0, "pass": False}
+        if args.timeline.is_file():
+            timeline = json.loads(args.timeline.read_text(encoding="utf-8"))
+            t0 = epoch(timeline["t0_utc"])
+            windows = ((0, 30), (30, 40), (40, 90))
+            values = []
+            for low, high in windows:
+                values.append(sum(not success(r) for r in fail_rows
+                                  if low <= epoch(r["t_start"]) - t0 < high))
+            failover = {"n_users": timeline.get("n_users", 0), "errors_0_30": values[0],
+                        "errors_30_40": values[1], "errors_40_90": values[2], "pass": values[2] == 0}
+        summary["failover"] = failover
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(json.dumps(summary, indent=2, ensure_ascii=False))
+        return 0
+    except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
+        print(f"summarize: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -14,3 +14,4 @@
 | 8 | 2026-12-11T06:24:22Z | B1 | แตก 13 บล็อก · dag ผ่าน | [answers/B1-blocks.md](results/answers/B1-blocks.md) · [plan/dag.png](plan/dag.png) · commit B1 |
 | 9 | 2026-12-11T06:24:23Z | B2 | ตรวจบัญชี yolo1 + cyolo2 · วางแผน KC-QUEST · What-if yolo1 10% · เขียนบล็อกเสี่ยงสุด | [answers/B2-plan.md](results/answers/B2-plan.md) · [plan/PLAN.md](plan/PLAN.md) · commit B2 |
 | 10 | 2026-12-11T07:08:06Z | B3-r1 | ทีม AI รันรอบ 1 (ok 9/13) · พบไฟล์ไม่ครบจาก prompt "เขียนเฉพาะ output" · แก้ blocks/graph เตรียมรอบ 2 | [answers/B3-run1.md](results/answers/B3-run1.md) · [B3-run1/](results/answers/B3-run1/) · commit B3-r1 |
+| 11 | 2026-12-11T07:34:18Z | B3 | ทีม AI รันรอบ 2 ok 13/13 · report · คัดลอก agent-team/ และ app/ | [answers/B3-report.md](results/answers/B3-report.md) · [plan/REPORT.md](plan/REPORT.md) · commit B3 |
