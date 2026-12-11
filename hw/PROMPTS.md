@@ -7,6 +7,7 @@
 | A0 ตั้งโครง repo | 2026-12-11T04:28Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A0-setup.md](results/answers/A0-setup.md) |
 | A1 User Story | 2026-12-11T04:29Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A1-user-stories.md](results/answers/A1-user-stories.md) |
 | A2 Requirement | 2026-12-11T04:30Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A2-requirements.md](results/answers/A2-requirements.md) |
+| A3 Design | 2026-12-11T04:38Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A3-design.md](results/answers/A3-design.md) |
 
 ---
 
@@ -26,3 +27,11 @@
 ## A2 · Requirement
 
 > เขียน docs/REQUIREMENTS.md จาก USER-STORIES.md, problems/01_roadcount.md และ README โจทย์กลาง: FR ครบทุกส่วนของระบบ (เว็บ · Outbox · Dispatcher · โหมดจำลอง · เทรน · Serving · Dashboard) · BR ครบ 16 ข้อ (G1–G12 และ R1–R4) ทุกกติกาที่มีตัวเลขมีค่าขอบ 3 จุดตรงกับโจทย์ · NFR ≥ 6 ข้อ ที่มีค่า SLO (p95 ≤ 500 ms · error < 1%) และเกณฑ์คุณภาพ (status_agreement ≥ 75.0 · ดีกว่า Baseline ≥ 5.0) ตัวเลขเดียวกับโจทย์ · ตาราง User Story → Requirement ที่ทุกเรื่อง Must มี Requirement ≥ 1 ข้อ
+
+## A3 · Design
+
+พรอมต์จากผู้ใช้ (ข้อความจริง): "ทำ A3 DESIGN.md ต่อเลย"
+
+งานที่สั่งต่อให้ AI ทำ:
+
+> เขียน docs/DESIGN.md จาก REQUIREMENTS.md และหัวข้อ "ระบบที่ต้องสร้าง" · "การวัด Serving" · "ข้อกำหนดของเว็บเพื่อการตรวจ" ใน README โจทย์กลาง: Mermaid 4 ภาพ (Architecture · ER · Sequence · State) ที่ GitHub แสดงผลได้ · API contract ระหว่าง Dispatcher กับ NGINX (request · response · header · error) ตาม schema แทร็ก A · การออกแบบ Outbox และ Dispatcher ที่บอกวิธีทำ G3 · G4 · G5 · G6 ครบ · ข้อกำหนดของเว็บเพื่อการตรวจครบ 5 ส่วน · ห้ามระบุว่า BUG_MODE ทำให้กติกาไหนผิด (เก็บไว้ใน BUGS-SECRET.md เท่านั้น) · จากนั้น render Mermaid ทั้ง 4 ภาพด้วย mermaid@11 ในเบราว์เซอร์เพื่อยืนยันว่าแสดงผลได้ แล้วเก็บภาพหน้าจอ
