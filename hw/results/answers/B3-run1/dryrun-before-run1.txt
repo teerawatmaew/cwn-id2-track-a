@@ -1,0 +1,8 @@
+▶ run 20261211-134459-fpsq · run directory /workspace/.agent-team/20261211-134459-fpsq
+· บัญชีที่อนุญาต: yolo1, cyolo2
+· ตรวจความพร้อมด้วยการเรียกจริง: yolo1, cyolo2
+· แผน: B01→cyolo2, B02→cyolo2, B04→cyolo2, B08→cyolo2, B10→cyolo2, B03→yolo/cyolo, B09→yolo/cyolo, B11→cyolo2, B05→yolo/cyolo, B06→yolo1, B12→cyolo2, B07→yolo1, B13→cyolo2
+| บัญชี | บทบาท | งานที่รัน | งานในคิว | tokens ใน run | โควตาล่าสุด (เวลาของข้อมูล) | สถานะ |
+|---|---|---|---|---|---|---|
+| cyolo2 | ลูกทีม | - | B01,B02,B04,B08,B10,B11,B12,B13 | 0 | week 0% (ข้อมูล 2026-12-11 09:03) | พร้อม |
+| yolo1 | ลูกทีม | - | B06,B07 | 0 | session 38% · week 23% (ข้อมูล 2026-12-11 13:45) | พร้อม |

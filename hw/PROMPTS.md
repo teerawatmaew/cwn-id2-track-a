@@ -11,6 +11,7 @@
 | A4 Test data + bugs | 2026-12-11T05:08Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A4-test-data-bugs.md](results/answers/A4-test-data-bugs.md) |
 | B1 แตกงานเป็นบล็อก (dag-planner) | 2026-12-11T06:24Z | Claude Code (VS Code) · Claude Opus 5.5 + สกิล dag-planner ใน container multi-account-devtool | [answers/B1-blocks.md](results/answers/B1-blocks.md) |
 | B2 DAG + Gantt + What-if (dag-planner KC-QUEST) | 2026-12-11T06:24Z | Claude Code (VS Code) · Claude Opus 5.5 + สกิล dag-planner · agent-team ใน container multi-account-devtool | [answers/B2-plan.md](results/answers/B2-plan.md) |
+| B3-r1 ทีม AI รันจริง รอบ 1 + แก้แผน | 2026-12-11T07:08Z | Claude Code (VS Code) · Claude Opus 5.5 + dag-planner/agent-team · ทีม: yolo1 (Claude) + cyolo2 (Codex) | [answers/B3-run1.md](results/answers/B3-run1.md) |
 
 ---
 
@@ -63,3 +64,11 @@
 งานที่สั่งต่อให้ AI ทำ:
 
 > ตรวจความพร้อมเฉพาะบัญชีของผู้สอบ (team.py check --workers yolo1,cyolo2) · วางแผน KC-QUEST จากโควตาจริง (dagplan.py plan roadcount --accounts yolo1,cyolo2) → PLAN.md · dag.png · gantt-plan.png · What-if บัญชี Claude โควตาเหลือ 10% (--accounts yolo1:10,cyolo2) แล้วรันแผนจริงซ้ำเพื่อคืนค่า · เพิ่มใน PLAN.md: ทีม (งานเดี่ยว + ใช้บัญชีร่วมกับข้อ 6) · บล็อกที่เสี่ยงที่สุดพร้อมเหตุผล · ผล What-if และแผนรับมือ · ยังไม่ export/run (ใช้โทเค็น)
+
+## B3-r1 · ทีม AI รันจริง รอบ 1 + แก้แผน
+
+พรอมต์จากผู้ใช้ (ข้อความจริง): "เริ่ม B3 ของข้อ 1 เลย"
+
+งานที่สั่งต่อให้ AI ทำ:
+
+> export graph.json · dry-run ยืนยันใช้เฉพาะ yolo1,cyolo2 · dagplan.py run roadcount --detach · เฝ้าดูสถานะและโควตาจริง · วิเคราะห์บล็อกที่ล้ม/ไม่ครบ · เตรียมแผนแก้โดยไม่ใช้โทเค็น

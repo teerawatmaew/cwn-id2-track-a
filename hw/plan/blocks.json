@@ -1,57 +1,181 @@
 {
-  "goal": "สร้างระบบ RoadCount ครบชุด (โจทย์ 1 · แทร็ก A · ผู้สอบเลข 2 · ป้ายเครื่องอ่านจาก env STUDENT_TAG = hw-2a-<nonce6> · nonce อ่านจาก env NONCE หรือไฟล์ hw/nonce.txt ห้าม hard-code): เว็บ Next.js + TypeScript พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 (POST /v1/detect) ใน docker compose, ชุดเตรียมข้อมูลและ fine-tune YOLO11s (3 คลาส car/bus/truck) ใต้ ai/train/, ชุด Serving FastAPI micro-batching 4 process ต่อ GPU × 2 GPU + NGINX ใต้ ai/serve/, ชุดวัดผล/loadgen/failover ใต้ ai/eval/ และ ai/loadgen/ และ Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ที่ /workspace/plans/roadcount/docs/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md) และโจทย์ที่ /workspace/plans/roadcount/spec/ (README.md โจทย์กลาง · 01_roadcount.md) · ทำตาม DESIGN.md ข้อ 5–8 เป็นหลัก",
-  "name": "roadcount",
-  "blocks": [
-    {"id": "B01", "title": "โครงโปรเจกต์ Docker Compose + DB schema", "size": "S", "depends_on": [], "skill": "cyolo", "difficulty": 2,
-     "output": "docker-compose.yml",
-     "done": "docker-compose.yml มี 5 service (web db nginx mock-ai-0 mock-ai-1) web พอร์ต 3430 · .env.example ครบตาม DESIGN.md ข้อ 7 ส่วนที่ 1 · web/db/schema.sql มีทุกตารางใน ER ของ DESIGN.md ข้อ 2 (รวม detections) · docker compose config ผ่าน",
-     "detail": "สร้างโครงโฟลเดอร์ตาม DESIGN.md ข้อ 8 (web/ mock-ai/ nginx/ logs/ ai/train ai/serve ai/eval ai/loadgen dashboard/) · web ใช้ Next.js 15 + TypeScript + pg · Dockerfile ของ web · migrate + seed ผู้ใช้ 4 บัญชี (รหัส Hw-test-pass, เก็บเป็น hash) อัตโนมัติตอนเริ่ม · logs/ ถูก mount จาก nginx · ห้ามใส่ความลับจริงในไฟล์"},
-    {"id": "B02", "title": "โลโก้เว็บ RoadCount", "size": "S", "depends_on": [], "skill": "image", "difficulty": 1,
-     "output": "web/public/logo.png",
-     "done": "PNG โลโก้ถนนมุมสูงมีรถยนต์ รถบัส รถบรรทุก และตัวนับ สีเขียวเทา สไตล์ flat พื้นหลังสว่าง ใช้บนแถบนำทางได้"},
-    {"id": "B03", "title": "โมดูลกติกา R1–R4 · G1–G12 · BUG_MODE + unit test", "size": "M", "depends_on": ["B01"], "skill": "review", "difficulty": 3,
-     "output": "web/lib/rules.ts",
-     "done": "web/lib/rules.ts · report.ts (rate10) · access.ts · image.ts (อ่าน width × height จริงของ JPG/PNG) และ unit test ผ่านครบทุกค่าขอบใน TEST-DATA.md หัวข้อ 2–3 ทั้ง BUG_MODE=0 และ BUG_MODE=1",
-     "detail": "อ่าน DESIGN.md ข้อ 4 · 6 และ TEST-DATA.md · R2 เทียบด้วยจำนวนเต็ม H×100 > 40×T · BUG_MODE ทำตาม /workspace/plans/roadcount/secret/BUGS-SECRET.md เท่านั้น (ห้ามคัดลอกข้อความจากไฟล์นี้ไปไว้ในโค้ด คอมเมนต์ ล็อก หรือข้อความตอบกลับ) · ความยาวข้อความนับ code point หลัง trim"},
-    {"id": "B04", "title": "Mock AI (/v1/detect) + NGINX โหมดจำลอง", "size": "M", "depends_on": ["B01"], "skill": "cyolo", "difficulty": 2,
-     "output": "mock-ai/server.mjs",
-     "done": "mock-ai/server.mjs + Dockerfile ตอบ POST /v1/detect (multipart field file) และ GET /health ตาม DESIGN.md ข้อ 5 และ ข้อ 7 ส่วนที่ 3 (c<car>_b<bus>_t<truck> · ค่าตั้งต้น c5_b0_t0 · ค่า > 999 ใช้ค่าตั้งต้น · poison · fail2 ตาม X-Attempt · raw.boxes จำนวนตรงกับ answer) · nginx/nginx.conf least_conn + max_fails=1 fail_timeout=10s + proxy_next_upstream error timeout non_idempotent + log_format hw ลง logs/nginx_access.log",
-     "detail": "ตรวจ Authorization: Bearer กับ AI_API_KEY (ผิด → 401) · หน่วง MOCK_DELAY_MS · ใส่ header X-Request-Id และ X-Upstream จาก NGINX (always) · image.width/height ในคำตอบมาจากภาพจริง"},
-    {"id": "B05", "title": "Outbox Dispatcher (G4 4:1 · G5 retry · upstream stats)", "size": "M", "depends_on": ["B01", "B03"], "skill": "review", "difficulty": 3,
-     "output": "web/dispatcher/index.ts",
-     "done": "web/dispatcher/index.ts หยิบงานแบบ atomic ตาม G4 (dispatcher_state) · ลองซ้ำ G5 ไม่เกิน 3 ครั้งรวม JSON ผิดรูป · timeout 60 วินาที · worker 4 ตัว · บันทึก attempts/detections/x_upstream/x_request_id/upstream_stats · unit/integration test ลำดับ G4 ใน TEST-DATA.md ผ่าน",
-     "detail": "อ่าน DESIGN.md ข้อ 3 · 5 · 6 · ส่ง multipart ไปที่ AI_BASE_URL/v1/detect พร้อม X-Item-Id + X-Attempt · ใช้ evaluateStatus จาก web/lib/rules.ts (ห้ามเขียนกติกาซ้ำ) · รองรับ paused จาก /api/test/dispatcher"},
-    {"id": "B06", "title": "Backend API routes (auth · submit · override · report · telemetry · test API)", "size": "L", "depends_on": ["B01", "B03"], "skill": "yolo", "difficulty": 3,
-     "output": "web/app/api/health/route.ts",
-     "done": "API ทุกเส้นทางใน DESIGN.md ข้อ 7 ทำงาน: /api/health 200 {status:ok} · login/session · submit ตรวจ G1 G2 G3 และ G6 (advisory lock + 429 + Retry-After) ไม่บันทึกเมื่อปฏิเสธ · override G8 · report + CSV G9–G11 · telemetry · /api/test/reset และ /api/test/dispatcher ตรวจ X-Test-Key · สิทธิ์ G12 ทั้ง page และ API",
-     "detail": "อ่าน REQUIREMENTS.md และ DESIGN.md ข้อ 6–7 · ใช้ web/lib/*.ts จาก B03 · เก็บไฟล์ที่ /data/uploads · อ่าน width × height ตอนรับไฟล์"},
-    {"id": "B07", "title": "หน้าเว็บ + data-testid ครบ", "size": "L", "depends_on": ["B02", "B06"], "skill": "yolo", "difficulty": 2,
-     "output": "web/app/layout.tsx",
-     "done": "หน้า /login /submit /results /report /telemetry และ build-stamp ท้ายทุกหน้า มี data-testid และ data-* ครบตาม DESIGN.md ข้อ 7 ส่วนที่ 4 (result-row มี data-car data-bus data-truck) · ตัวอักษรไทยแสดงถูก",
-     "detail": "ใช้โลโก้ web/public/logo.png · result-row ไม่แบ่งหน้า ใหม่อยู่บน · กล่องแก้ผลสำหรับ reviewer1 เท่านั้น · ไม่มีคำใบ้เรื่อง BUG_MODE ในหน้าเว็บ"},
-    {"id": "B08", "title": "เตรียมข้อมูล ai/train (class map 3 คลาส · split)", "size": "M", "depends_on": ["B01"], "skill": "cyolo", "difficulty": 2,
-     "output": "ai/train/prepare_data.py",
-     "done": "ai/train/prepare_data.py · common.py (SEED และ ORDER จาก nonce ตามสูตรโจทย์กลาง) · requirements.txt แปลง Francesco/vehicles-q0x2v เป็นรูปแบบ YOLO 3 คลาส (category 5 → car · 1 3 4 7 → bus · 2 6 8 9 10 11 12 → truck) · results/train/split.json มี train 2,634 และ validation 458 · ไม่แตะ split test",
-     "detail": "ห้ามใช้ split test 966 ภาพในการเทรน เลือก checkpoint หรือเลือก conf_threshold · บันทึกจำนวนกรอบต่อคลาสของแต่ละ split สำหรับ DATA-CARD.md"},
-    {"id": "B09", "title": "สคริปต์ fine-tune YOLO11s ≤ 60 นาที + วัด validation", "size": "L", "depends_on": ["B08"], "skill": "review", "difficulty": 3,
-     "output": "ai/train/train.py",
-     "done": "ai/train/train.py fine-tune yolo11s.pt 3 คลาสบน 2 GPU หยุดเองก่อน 60 นาที · บันทึก train-log.csv val-log.csv train-config.json curves.png และ best.pt · eval_val.py เลือก conf_threshold 1 ค่าจาก validation แล้วคำนวณ status_agreement และ wape_car/bus/truck ของ Baseline (COCO 2/5/7) และรุ่นที่เทรน ตรงกับตัวอย่างคำนวณในโจทย์ · py_compile ผ่าน และ dry-run บน CPU ด้วยข้อมูล 8 ภาพ 1 epoch ไม่ error",
-     "detail": "seed = SEED จาก common.py · epoch · imgsz · conf_threshold บันทึกใน train-config.json · สถานะของตัวชี้วัดคิดด้วย R1–R3 + G7 (ไม่ใช้ R4) และ answer null นับเป็นไม่ตรง"},
-    {"id": "B10", "title": "ชุด Serving FastAPI micro-batch 2 GPU + NGINX (c1 · c2 · c3)", "size": "M", "depends_on": ["B01"], "skill": "cyolo", "difficulty": 2,
-     "output": "ai/serve/server.py",
-     "done": "ai/serve/server.py (FastAPI · micro-batching MAX_BATCH=32 รอ 5 ms · X-Model: baseline · schema raw/answer ตาม DESIGN.md ข้อ 5) · cluster.sh เปิด 4 process ต่อ GPU บนพอร์ต 8101–8104 (GPU 0) และ 8201–8204 (GPU 1) · nginx.conf nginx_c1.conf nginx_c2.conf ตาม DESIGN.md ข้อ 5 · py_compile · bash -n และ nginx -t ผ่าน",
-     "detail": "NGINX ตรวจ Bearer · max_fails=1 fail_timeout=10s · log_format hw มี STUDENT_TAG · ล็อกลง ~/hw/results/serving/ · upstream ทุกตัวเป็น 127.0.0.1"},
-    {"id": "B11", "title": "วัดผลชุดลับ + loadgen + failover", "size": "M", "depends_on": ["B08", "B10"], "skill": "cyolo", "difficulty": 3,
-     "output": "ai/loadgen/loadgen.py",
-     "done": "ai/eval/eval_hidden.py (Baseline + รุ่นที่เทรน · เรียงตาม ORDER · 4 คำขอพร้อมกัน · predictions ตาม schema แทร็ก A) · ai/loadgen/loadgen.py (c1 c2 c3 · latency · throughput) · failover.py · summarize.py ใช้นิยามเดียวกับโจทย์กลาง · py_compile ผ่าน และทดสอบกับ mock-ai ได้",
-     "detail": "อ่านหัวข้อการวัด Serving ของแทร็ก A ใน spec/README.md · ภาพวนตาม ORDER[(u + j) % 200]"},
-    {"id": "B12", "title": "Live Training Dashboard + capture", "size": "M", "depends_on": ["B09"], "skill": "cyolo", "difficulty": 2,
-     "output": "dashboard/server.py",
-     "done": "dashboard/server.py แสดงหน้า 1280×720 อ่าน train-log.csv val-log.csv และ nvidia-smi แบบสด · capture.js บันทึกภาพทุก 20 วินาทีและเบลอข้อมูลส่วนตัว · ตรงตามข้อกำหนด Dashboard ใน spec/README.md",
-     "detail": "แสดงป้ายเครื่อง STUDENT_TAG · phase ปัจจุบัน · loss/mAP ล่าสุด · GPU util/VRAM ทั้ง 2 ใบ · ไม่แสดง token หรือ key"},
-    {"id": "B13", "title": "รวมระบบ + ทดสอบโหมดจำลอง", "size": "M", "depends_on": ["B04", "B05", "B07", "B09", "B11", "B12"], "skill": "cyolo", "difficulty": 2, "exclusive": true,
-     "output": "TEST.md",
-     "done": "cp .env.example .env && docker compose up -d --build สำเร็จ · /api/health ตอบ 200 ภายใน 600 วินาที · ชุด 30 ภาพ c5_b0_t0 ครบใน 60 วินาที · ค่าขอบ R1–R4 ใน TEST-DATA.md ผ่าน · G5 (fail2/poison) ผ่าน · upstream ทั้ง 2 มี data-count > 0 · TEST.md บันทึกคำสั่งและผลจริง",
-     "detail": "แก้ไฟล์ของบล็อกอื่นได้เมื่อจำเป็นเพื่อให้ระบบรวมทำงาน · บันทึกทุกการแก้ใน TEST.md"}
-  ]
+ "goal": "สร้างระบบ RoadCount ครบชุด (โจทย์ 1 · แทร็ก A · ผู้สอบเลข 2 · ป้ายเครื่องอ่านจาก env STUDENT_TAG = hw-2a-<nonce6> · nonce อ่านจาก env NONCE หรือไฟล์ hw/nonce.txt ห้าม hard-code): เว็บ Next.js + TypeScript พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 (POST /v1/detect) ใน docker compose, ชุดเตรียมข้อมูลและ fine-tune YOLO11s (3 คลาส car/bus/truck) ใต้ ai/train/, ชุด Serving FastAPI micro-batching 4 process ต่อ GPU × 2 GPU + NGINX ใต้ ai/serve/, ชุดวัดผล/loadgen/failover ใต้ ai/eval/ และ ai/loadgen/ และ Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ที่ /workspace/plans/roadcount/docs/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md) และโจทย์ที่ /workspace/plans/roadcount/spec/ (README.md โจทย์กลาง · 01_roadcount.md) · ทำตาม DESIGN.md ข้อ 5–8 เป็นหลัก",
+ "name": "roadcount",
+ "blocks": [
+  {
+   "id": "B01",
+   "title": "โครงโปรเจกต์ Docker Compose + DB schema",
+   "size": "S",
+   "depends_on": [],
+   "skill": "cyolo",
+   "difficulty": 2,
+   "output": "docker-compose.yml",
+   "done": "docker-compose.yml มี 5 service (web db nginx mock-ai-0 mock-ai-1) web พอร์ต 3430 · .env.example ครบตาม DESIGN.md ข้อ 7 ส่วนที่ 1 · web/db/schema.sql มีทุกตารางใน ER ของ DESIGN.md ข้อ 2 (รวม detections) · docker compose config ผ่าน",
+   "detail": "สร้างโครงโฟลเดอร์ตาม DESIGN.md ข้อ 8 (web/ mock-ai/ nginx/ logs/ ai/train ai/serve ai/eval ai/loadgen dashboard/) · web ใช้ Next.js 15 + TypeScript + pg · Dockerfile ของ web · migrate + seed ผู้ใช้ 4 บัญชี (รหัส Hw-test-pass, เก็บเป็น hash) อัตโนมัติตอนเริ่ม · logs/ ถูก mount จาก nginx · ห้ามใส่ความลับจริงในไฟล์ · ไฟล์ของบล็อกนี้ (เขียนได้ทุกไฟล์ในรายการ): docker-compose.yml · .env.example · web/package.json · web/tsconfig.json · web/next.config.mjs · web/Dockerfile · web/db/schema.sql · web/db/migrate.mjs (migrate + seed 4 บัญชี) · logs/.gitkeep · ai/eval/.gitkeep · dashboard/.gitkeep"
+  },
+  {
+   "id": "B02",
+   "title": "โลโก้เว็บ RoadCount",
+   "size": "S",
+   "depends_on": [],
+   "skill": "image",
+   "difficulty": 1,
+   "output": "web/public/logo.png",
+   "done": "PNG โลโก้ถนนมุมสูงมีรถยนต์ รถบัส รถบรรทุก และตัวนับ สีเขียวเทา สไตล์ flat พื้นหลังสว่าง ใช้บนแถบนำทางได้",
+   "detail": "บัญชี Codex ไม่มีเครื่องมือ image_gen: ให้เขียน tools/make_logo.py ด้วย Python + Pillow วาดโลโก้แบบ flat (รูปทรงเรขาคณิต ไม่มีข้อความยาว) แล้วรันสคริปต์ให้ได้ PNG 512×512 ที่ web/public/logo.png · ไม่ใช้ CLI สร้างภาพหรือ API ภายนอก · ไฟล์ของบล็อกนี้ (เขียนได้ทุกไฟล์ในรายการ): web/public/logo.png · tools/make_logo.py (สคริปต์วาดโลโก้)"
+  },
+  {
+   "id": "B03",
+   "title": "โมดูลกติกา R1–R4 · G1–G12 · BUG_MODE + unit test",
+   "size": "M",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "review",
+   "difficulty": 3,
+   "output": "web/lib/rules.ts",
+   "done": "web/lib/rules.ts · report.ts (rate10) · access.ts · image.ts (อ่าน width × height จริงของ JPG/PNG) และ unit test ผ่านครบทุกค่าขอบใน TEST-DATA.md หัวข้อ 2–3 ทั้ง BUG_MODE=0 และ BUG_MODE=1",
+   "detail": "อ่าน DESIGN.md ข้อ 4 · 6 และ TEST-DATA.md · R2 เทียบด้วยจำนวนเต็ม H×100 > 40×T · BUG_MODE ทำตาม /workspace/plans/roadcount/secret/BUGS-SECRET.md เท่านั้น (ห้ามคัดลอกข้อความจากไฟล์นี้ไปไว้ในโค้ด คอมเมนต์ ล็อก หรือข้อความตอบกลับ) · ความยาวข้อความนับ code point หลัง trim · ไฟล์ของบล็อกนี้ (เขียนได้ทุกไฟล์ในรายการ): web/lib/rules.ts · web/lib/report.ts · web/lib/access.ts · web/lib/image.ts · web/lib/*.test.mts · เพิ่ม dependency ที่ต้องใช้ใน web/package.json ได้ (แก้เฉพาะส่วน dependencies)"
+  },
+  {
+   "id": "B04",
+   "title": "Mock AI (/v1/detect) + NGINX โหมดจำลอง",
+   "size": "M",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "cyolo",
+   "difficulty": 2,
+   "output": "mock-ai/server.mjs",
+   "done": "mock-ai/server.mjs + Dockerfile ตอบ POST /v1/detect (multipart field file) และ GET /health ตาม DESIGN.md ข้อ 5 และ ข้อ 7 ส่วนที่ 3 (c<car>_b<bus>_t<truck> · ค่าตั้งต้น c5_b0_t0 · ค่า > 999 ใช้ค่าตั้งต้น · poison · fail2 ตาม X-Attempt · raw.boxes จำนวนตรงกับ answer) · nginx/nginx.conf least_conn + max_fails=1 fail_timeout=10s + proxy_next_upstream error timeout non_idempotent + log_format hw ลง logs/nginx_access.log",
+   "detail": "ตรวจ Authorization: Bearer กับ AI_API_KEY (ผิด → 401) · หน่วง MOCK_DELAY_MS · ใส่ header X-Request-Id และ X-Upstream จาก NGINX (always) · image.width/height ในคำตอบมาจากภาพจริง · ไฟล์ของบล็อกนี้ (เขียนได้ทุกไฟล์ในรายการ): mock-ai/server.mjs · mock-ai/package.json · mock-ai/Dockerfile · nginx/nginx.conf"
+  },
+  {
+   "id": "B05",
+   "title": "Outbox Dispatcher (G4 4:1 · G5 retry · upstream stats)",
+   "size": "M",
+   "depends_on": [
+    "B01",
+    "B03"
+   ],
+   "skill": "review",
+   "difficulty": 3,
+   "output": "web/dispatcher/index.ts",
+   "done": "web/dispatcher/index.ts หยิบงานแบบ atomic ตาม G4 (dispatcher_state) · ลองซ้ำ G5 ไม่เกิน 3 ครั้งรวม JSON ผิดรูป · timeout 60 วินาที · worker 4 ตัว · บันทึก attempts/detections/x_upstream/x_request_id/upstream_stats · unit/integration test ลำดับ G4 ใน TEST-DATA.md ผ่าน",
+   "detail": "อ่าน DESIGN.md ข้อ 3 · 5 · 6 · ส่ง multipart ไปที่ AI_BASE_URL/v1/detect พร้อม X-Item-Id + X-Attempt · ใช้ evaluateStatus จาก web/lib/rules.ts (ห้ามเขียนกติกาซ้ำ) · รองรับ paused จาก /api/test/dispatcher · ไฟล์ของบล็อกนี้ (เขียนได้ทุกไฟล์ในรายการ): web/dispatcher/ (ทุกไฟล์ในโฟลเดอร์นี้) · เพิ่ม dependency ที่ต้องใช้ใน web/package.json ได้ (แก้เฉพาะส่วน dependencies)"
+  },
+  {
+   "id": "B06",
+   "title": "Backend API routes (auth · submit · override · report · telemetry · test API)",
+   "size": "L",
+   "depends_on": [
+    "B01",
+    "B03"
+   ],
+   "skill": "yolo",
+   "difficulty": 3,
+   "output": "web/app/api/health/route.ts",
+   "done": "API ทุกเส้นทางใน DESIGN.md ข้อ 7 ทำงาน: /api/health 200 {status:ok} · login/session · submit ตรวจ G1 G2 G3 และ G6 (advisory lock + 429 + Retry-After) ไม่บันทึกเมื่อปฏิเสธ · override G8 · report + CSV G9–G11 · telemetry · /api/test/reset และ /api/test/dispatcher ตรวจ X-Test-Key · สิทธิ์ G12 ทั้ง page และ API",
+   "detail": "อ่าน REQUIREMENTS.md และ DESIGN.md ข้อ 6–7 · ใช้ web/lib/*.ts จาก B03 · เก็บไฟล์ที่ /data/uploads · อ่าน width × height ตอนรับไฟล์ · ไฟล์ของบล็อกนี้ (เขียนได้ทุกไฟล์ในรายการ): web/app/api/ (ทุก route) · web/middleware.ts · web/lib/db.ts · web/lib/session.ts · web/lib/password.ts · web/lib/uploads.ts · web/lib/test-api.ts · web/lib/report-data.ts · เพิ่ม dependency ที่ต้องใช้ใน web/package.json ได้ (แก้เฉพาะส่วน dependencies)"
+  },
+  {
+   "id": "B07",
+   "title": "หน้าเว็บ + data-testid ครบ",
+   "size": "L",
+   "depends_on": [
+    "B02",
+    "B06"
+   ],
+   "skill": "yolo",
+   "difficulty": 2,
+   "output": "web/app/layout.tsx",
+   "done": "หน้า /login /submit /results /report /telemetry และ build-stamp ท้ายทุกหน้า มี data-testid และ data-* ครบตาม DESIGN.md ข้อ 7 ส่วนที่ 4 (result-row มี data-car data-bus data-truck) · ตัวอักษรไทยแสดงถูก",
+   "detail": "ใช้โลโก้ web/public/logo.png · result-row ไม่แบ่งหน้า ใหม่อยู่บน · กล่องแก้ผลสำหรับ reviewer1 เท่านั้น · ไม่มีคำใบ้เรื่อง BUG_MODE ในหน้าเว็บ · ไฟล์ของบล็อกนี้ (เขียนได้ทุกไฟล์ในรายการ): web/app/layout.tsx · web/app/**/page.tsx (ยกเว้น web/app/api/) · web/components/ · web/app/globals.css · เพิ่ม dependency ที่ต้องใช้ใน web/package.json ได้ (แก้เฉพาะส่วน dependencies)"
+  },
+  {
+   "id": "B08",
+   "title": "เตรียมข้อมูล ai/train (class map 3 คลาส · split)",
+   "size": "M",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "cyolo",
+   "difficulty": 2,
+   "output": "ai/train/prepare_data.py",
+   "done": "ai/train/prepare_data.py · common.py (SEED และ ORDER จาก nonce ตามสูตรโจทย์กลาง) · requirements.txt แปลง Francesco/vehicles-q0x2v เป็นรูปแบบ YOLO 3 คลาส (category 5 → car · 1 3 4 7 → bus · 2 6 8 9 10 11 12 → truck) · results/train/split.json มี train 2,634 และ validation 458 · ไม่แตะ split test",
+   "detail": "ห้ามใช้ split test 966 ภาพในการเทรน เลือก checkpoint หรือเลือก conf_threshold · บันทึกจำนวนกรอบต่อคลาสของแต่ละ split สำหรับ DATA-CARD.md · ไฟล์ของบล็อกนี้ (เขียนได้ทุกไฟล์ในรายการ): ai/train/prepare_data.py · ai/train/common.py · ai/train/requirements.txt"
+  },
+  {
+   "id": "B09",
+   "title": "สคริปต์ fine-tune YOLO11s ≤ 60 นาที + วัด validation",
+   "size": "L",
+   "depends_on": [
+    "B08"
+   ],
+   "skill": "review",
+   "difficulty": 3,
+   "output": "ai/train/train.py",
+   "done": "ai/train/train.py fine-tune yolo11s.pt 3 คลาส รองรับ 2 GPU (device=0,1) และมีตัวตัดเวลาหยุดเองก่อน 60 นาที (ตรวจจากโค้ด · เทรนจริงทำบนเครื่องที่เช่าในระยะ M ไม่ใช่ในบล็อกนี้) · บันทึก train-log.csv val-log.csv train-config.json (ฟิลด์ imgsz) curves.png และ best.pt · eval_val.py เลือก conf_threshold 1 ค่าจาก validation แล้วคำนวณ status_agreement และ wape_car/bus/truck ของ Baseline (COCO 2/5/7) และรุ่นที่เทรน ตรงกับตัวอย่างคำนวณในโจทย์ · py_compile ผ่าน และ dry-run บน CPU ด้วย NONCE=dryrun0000000000 ข้อมูล 8 ภาพ 1 epoch ไม่ error",
+   "detail": "seed = SEED จาก common.py · epoch · imgsz · conf_threshold บันทึกใน train-config.json · สถานะของตัวชี้วัดคิดด้วย R1–R3 + G7 (ไม่ใช้ R4) และ answer null นับเป็นไม่ตรง · ไฟล์ของบล็อกนี้ (เขียนได้ทุกไฟล์ในรายการ): ai/train/train.py · ai/train/eval_val.py · ใช้ SEED/ORDER จาก ai/train/common.py ของ B08"
+  },
+  {
+   "id": "B10",
+   "title": "ชุด Serving FastAPI micro-batch 2 GPU + NGINX (c1 · c2 · c3)",
+   "size": "M",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "cyolo",
+   "difficulty": 2,
+   "output": "ai/serve/server.py",
+   "done": "ai/serve/server.py (FastAPI · micro-batching MAX_BATCH=32 รอ 5 ms · X-Model: baseline · schema raw/answer ตาม DESIGN.md ข้อ 5) · cluster.sh เปิด 4 process ต่อ GPU บนพอร์ต 8101–8104 (GPU 0) และ 8201–8204 (GPU 1) · nginx.conf nginx_c1.conf nginx_c2.conf ตาม DESIGN.md ข้อ 5 · py_compile · bash -n และ nginx -t ผ่าน",
+   "detail": "NGINX ตรวจ Bearer · max_fails=1 fail_timeout=10s · log_format hw มี STUDENT_TAG · ล็อกลง ~/hw/results/serving/ · upstream ทุกตัวเป็น 127.0.0.1 · ไฟล์ของบล็อกนี้ (เขียนได้ทุกไฟล์ในรายการ): ai/serve/server.py · ai/serve/cluster.sh · ai/serve/nginx.conf · ai/serve/nginx_c1.conf · ai/serve/nginx_c2.conf · ai/serve/requirements.txt"
+  },
+  {
+   "id": "B11",
+   "title": "วัดผลชุดลับ + loadgen + failover",
+   "size": "M",
+   "depends_on": [
+    "B08",
+    "B10"
+   ],
+   "skill": "cyolo",
+   "difficulty": 3,
+   "output": "ai/loadgen/loadgen.py",
+   "done": "ai/eval/eval_hidden.py (Baseline + รุ่นที่เทรน · เรียงตาม ORDER · 4 คำขอพร้อมกัน · predictions ตาม schema แทร็ก A) · ai/loadgen/loadgen.py (c1 c2 c3 · latency · throughput) · failover.py · summarize.py ใช้นิยามเดียวกับโจทย์กลาง · py_compile ผ่าน และทดสอบกับ mock-ai ได้",
+   "detail": "อ่านหัวข้อการวัด Serving ของแทร็ก A ใน spec/README.md · ภาพวนตาม ORDER[(u + j) % 200] · ไฟล์ของบล็อกนี้ (เขียนได้ทุกไฟล์ในรายการ): ai/eval/eval_hidden.py · ai/loadgen/loadgen.py · ai/loadgen/failover.py · ai/loadgen/summarize.py"
+  },
+  {
+   "id": "B12",
+   "title": "Live Training Dashboard + capture",
+   "size": "M",
+   "depends_on": [
+    "B09"
+   ],
+   "skill": "cyolo",
+   "difficulty": 2,
+   "output": "dashboard/server.py",
+   "done": "dashboard/server.py แสดงหน้า 1280×720 อ่าน train-log.csv val-log.csv และ nvidia-smi แบบสด · capture.js บันทึกภาพทุก 20 วินาทีและเบลอข้อมูลส่วนตัว · ตรงตามข้อกำหนด Dashboard ใน spec/README.md",
+   "detail": "แสดงป้ายเครื่อง STUDENT_TAG · phase ปัจจุบัน · loss/mAP ล่าสุด · GPU util/VRAM ทั้ง 2 ใบ · ไม่แสดง token หรือ key · ไฟล์ของบล็อกนี้ (เขียนได้ทุกไฟล์ในรายการ): dashboard/server.py · dashboard/index.html · dashboard/capture.js"
+  },
+  {
+   "id": "B13",
+   "title": "รวมระบบ + ทดสอบโหมดจำลอง",
+   "size": "M",
+   "depends_on": [
+    "B04",
+    "B05",
+    "B07",
+    "B09",
+    "B11",
+    "B12"
+   ],
+   "skill": "cyolo",
+   "difficulty": 2,
+   "exclusive": true,
+   "output": "TEST.md",
+   "done": "cp .env.example .env && docker compose up -d --build สำเร็จ · /api/health ตอบ 200 ภายใน 600 วินาที · ชุด 30 ภาพ c5_b0_t0 ครบใน 60 วินาที · ค่าขอบ R1–R4 ใน TEST-DATA.md ผ่าน · G5 (fail2/poison) ผ่าน · upstream ทั้ง 2 มี data-count > 0 · TEST.md บันทึกคำสั่งและผลจริง",
+   "detail": "แก้ไฟล์ของบล็อกอื่นได้เมื่อจำเป็นเพื่อให้ระบบรวมทำงาน · บันทึกทุกการแก้ใน TEST.md"
+  }
+ ]
 }
