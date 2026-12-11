@@ -8,6 +8,7 @@
 | A1 User Story | 2026-12-11T04:29Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A1-user-stories.md](results/answers/A1-user-stories.md) |
 | A2 Requirement | 2026-12-11T04:30Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A2-requirements.md](results/answers/A2-requirements.md) |
 | A3 Design | 2026-12-11T04:38Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A3-design.md](results/answers/A3-design.md) |
+| A4 Test data + bugs | 2026-12-11T05:08Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A4-test-data-bugs.md](results/answers/A4-test-data-bugs.md) |
 
 ---
 
@@ -35,3 +36,12 @@
 งานที่สั่งต่อให้ AI ทำ:
 
 > เขียน docs/DESIGN.md จาก REQUIREMENTS.md และหัวข้อ "ระบบที่ต้องสร้าง" · "การวัด Serving" · "ข้อกำหนดของเว็บเพื่อการตรวจ" ใน README โจทย์กลาง: Mermaid 4 ภาพ (Architecture · ER · Sequence · State) ที่ GitHub แสดงผลได้ · API contract ระหว่าง Dispatcher กับ NGINX (request · response · header · error) ตาม schema แทร็ก A · การออกแบบ Outbox และ Dispatcher ที่บอกวิธีทำ G3 · G4 · G5 · G6 ครบ · ข้อกำหนดของเว็บเพื่อการตรวจครบ 5 ส่วน · ห้ามระบุว่า BUG_MODE ทำให้กติกาไหนผิด (เก็บไว้ใน BUGS-SECRET.md เท่านั้น) · จากนั้น render Mermaid ทั้ง 4 ภาพด้วย mermaid@11 ในเบราว์เซอร์เพื่อยืนยันว่าแสดงผลได้ แล้วเก็บภาพหน้าจอ
+
+## A4 · Test data และ BUG_MODE
+
+พรอมต์จากผู้ใช้ (ข้อความจริง): "ทำ A4 ต่อเลย"
+
+งานที่สั่งต่อให้ AI ทำ:
+
+> เขียน docs/TEST-DATA.md: ข้อมูลทดสอบของทุกค่าขอบของ R1–R4 (ตามตารางค่าขอบของโจทย์ + Test Case ขั้นต่ำ TC-R1-1…TC-MOCK-1 ในหัวข้อ 9) · G7 · รูปแบบจำลอง · กติกากลาง G1–G12 (รวมชุดที่ทำให้อัตราปกติเป็น 69.9 / 70.0 / 70.1 ด้วยจำนวนรายการน้อยที่สุด) · ข้อมูลโหลด/Failover/Dataset · วิธีสร้างไฟล์ทดสอบ · ตรวจทุกตัวเลขด้วยสคริปต์ก่อนบันทึก
+> เขียน docs/BUGS-SECRET.md: BUG_MODE=1 ทำให้ 3 กติกาในกลุ่ม R1–R4 และ G3–G6 ผิดที่ค่าขอบพอดี (เลือกไม่ซ้ำกับข้อตัวอย่าง) · ระบุค่าขอบที่ผิด ค่าขอบที่ยังถูก และ Test Case ที่ควรจับได้
