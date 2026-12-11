@@ -1,0 +1,15 @@
+OK แผน roadcount · 13 บล็อก · สายวิกฤต B01 → B03 → B06 → B07 → B13 · agent พร้อมกันสูงสุด 3/6 · ≈ 90.0 นาที
+  B01    cyolo    → cyolo2(ทำ)  0.0–7.5 นาที
+  B02    image    → cyolo2(ทำ)  0.0–7.5 นาที
+  B03    review   → yolo1(ทำ), cyolo2(ตรวจ)  71.2–89.4 นาที
+  B04    cyolo    → cyolo2(ทำ)  7.5–26.2 นาที
+  B05    review   → ❌ unassigned
+  B06    yolo     → ❌ unassigned
+  B07    yolo     → ❌ blocked
+  B08    cyolo    → cyolo2(ทำ)  7.5–26.2 นาที
+  B09    review   → cyolo2(ทำ), yolo1(ตรวจ)  26.2–71.2 นาที
+  B10    cyolo    → cyolo2(ทำ)  7.5–26.2 นาที
+  B11    cyolo    → cyolo2(ทำ)  26.2–45.0 นาที
+  B12    cyolo    → cyolo2(ทำ)  71.2–90.0 นาที
+  B13    cyolo    → ❌ blocked
+ผลลัพธ์: /workspace/plans/roadcount/PLAN.md · /workspace/plans/roadcount/dag.png · /workspace/plans/roadcount/gantt-plan.png
