@@ -9,6 +9,7 @@
 | A2 Requirement | 2026-12-11T04:30Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A2-requirements.md](results/answers/A2-requirements.md) |
 | A3 Design | 2026-12-11T04:38Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A3-design.md](results/answers/A3-design.md) |
 | A4 Test data + bugs | 2026-12-11T05:08Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A4-test-data-bugs.md](results/answers/A4-test-data-bugs.md) |
+| B1 แตกงานเป็นบล็อก (dag-planner) | 2026-12-11T06:24Z | Claude Code (VS Code) · Claude Opus 5.5 + สกิล dag-planner ใน container multi-account-devtool | [answers/B1-blocks.md](results/answers/B1-blocks.md) |
 
 ---
 
@@ -45,3 +46,11 @@
 
 > เขียน docs/TEST-DATA.md: ข้อมูลทดสอบของทุกค่าขอบของ R1–R4 (ตามตารางค่าขอบของโจทย์ + Test Case ขั้นต่ำ TC-R1-1…TC-MOCK-1 ในหัวข้อ 9) · G7 · รูปแบบจำลอง · กติกากลาง G1–G12 (รวมชุดที่ทำให้อัตราปกติเป็น 69.9 / 70.0 / 70.1 ด้วยจำนวนรายการน้อยที่สุด) · ข้อมูลโหลด/Failover/Dataset · วิธีสร้างไฟล์ทดสอบ · ตรวจทุกตัวเลขด้วยสคริปต์ก่อนบันทึก
 > เขียน docs/BUGS-SECRET.md: BUG_MODE=1 ทำให้ 3 กติกาในกลุ่ม R1–R4 และ G3–G6 ผิดที่ค่าขอบพอดี (เลือกไม่ซ้ำกับข้อตัวอย่าง) · ระบุค่าขอบที่ผิด ค่าขอบที่ยังถูก และ Test Case ที่ควรจับได้
+
+## B1 · แตกงานเป็นบล็อก (dag-planner)
+
+พรอมต์จากผู้ใช้ (ข้อความจริง): "ทำ B1/B2 ของข้อ 1 ต่อเลย"
+
+งานที่สั่งต่อให้ AI ทำ:
+
+> แตกงาน RoadCount เป็น 10–14 บล็อกตามกติกาของสกิล dag-planner (บล็อกแรก = โครงโปรเจกต์ · บล็อกสุดท้าย = รวม + ทดสอบ exclusive · ใช้ ≥ 4 สกิล · มีบล็อก review ≥ 1) โครงไฟล์ตรงกับ DESIGN.md ข้อ 8 · copy docs + spec เข้า /workspace/plans/roadcount/ (BUGS-SECRET แยกไว้ใน secret/ ให้เฉพาะบล็อกกติกาใช้) · รัน doctor และ dag จนไม่มี ERROR

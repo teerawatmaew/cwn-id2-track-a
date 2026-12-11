@@ -11,3 +11,4 @@
 | 5 | 2026-12-11T04:38:42Z | A3 | AI เขียน DESIGN.md · render Mermaid 4 ภาพผ่านทั้งหมด | [answers/A3-design.md](results/answers/A3-design.md) · [ภาพ render](results/answers/A3-mermaid/design-mermaid-render.png) · commit A3 |
 | 6 | 2026-12-11T05:08:26Z | A4 | AI เขียน TEST-DATA.md · ตรวจตัวเลข 23 กรณีด้วยสคริปต์ (ผ่านทั้งหมด) | [answers/A4-test-data-bugs.md](results/answers/A4-test-data-bugs.md) · commit A4 |
 | 7 | 2026-12-11T05:08:43Z | A4 | AI เขียน BUGS-SECRET.md (R2 · R3 · G6) | [answers/A4-test-data-bugs.md](results/answers/A4-test-data-bugs.md) · commit A4 |
+| 8 | 2026-12-11T06:24:22Z | B1 | แตก 13 บล็อก · dag ผ่าน | [answers/B1-blocks.md](results/answers/B1-blocks.md) · [plan/dag.png](plan/dag.png) · commit B1 |
