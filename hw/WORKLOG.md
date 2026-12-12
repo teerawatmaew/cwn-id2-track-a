@@ -22,3 +22,5 @@
 | 16 | 2026-12-12T15:10:00Z | D1-D5 | ทีมทดสอบรอบ 2 ok 4/4 · ผ่าน 48/48 × 3 · รันซ้ำ TC-FO-1 พบไม่คงที่ (โหมดปกติ 2/3) | [D-run/round2/run-r2.log](results/answers/D-run/round2/run-r2.log) · [test/evidence/round2/bughunt/fo1-recheck/](test/evidence/round2/bughunt/fo1-recheck/) |
 | 17 | 2026-12-12T15:10:00Z | D1-D5 | ทีมทดสอบรอบ 3 ok 2/2 · TC-FO-1 5/5 · ผ่าน 48/48 × 3 · แก้ GIF ให้ 10 fps ครบ 48 ไฟล์ · ล่าบั๊กจับได้ 5 TC | [test/TEST-REPORT.md](test/TEST-REPORT.md) · [test/BUG-HUNT.md](test/BUG-HUNT.md) · commit 51bcf2c |
 | 18 | 2026-12-12T15:10:00Z | D1-D5 | เทียบ BUGS-SECRET หลัง commit ผล: จับได้ 3 จาก 3 · สรุประยะ D | [answers/D-final.md](results/answers/D-final.md) · commit D เทียบเฉลย |
+| 19 | 2026-12-12T16:30:00Z | E | ตรวจตัวเองแทน precheck: เปิดจากโค้ดที่ commit ในโฟลเดอร์ใหม่ · health 88 วินาที · ผ่าน 30/30 | [answers/E-run/selfcheck.txt](results/answers/E-run/selfcheck.txt) |
+| 20 | 2026-12-12T16:30:00Z | E | DELIVERY.md ฉบับระหว่างทาง: ตาราง US → Requirement → TC → ผล · ผล Serving รอระยะ C · ข้อสรุปตาม Exit Criteria | [DELIVERY.md](DELIVERY.md) · [answers/E-delivery.md](results/answers/E-delivery.md) · commit E |

@@ -16,6 +16,7 @@
 | D0 เตรียมระยะ D · แก้ reset deadlock · กราฟทีมทดสอบ 10 บล็อก | 2026-12-12T11:41Z | Claude Code (VS Code) · Claude Opus 5.5 + agent-team · ทีม: yolo1 (Claude) + cyolo2 (Codex) | [answers/D0-prep.md](results/answers/D0-prep.md) |
 | D1-D5 รอบ 1 ทีมทดสอบรอบ 1 + แก้ระบบตามข้อบกพร่องที่พบ | 2026-12-12T13:33Z | Claude Code (VS Code) · Claude Opus 5.5 + agent-team · ทีม: yolo1 (Claude) + cyolo2 (Codex) | [answers/D-round1.md](results/answers/D-round1.md) |
 | D1-D5 ทีมทดสอบรอบ 2–3 · สรุประยะ D · เทียบเฉลยบั๊ก | 2026-12-12T15:10Z | Claude Code (VS Code) · Claude Opus 5.5 + agent-team · ทีม: yolo1 (Claude) + cyolo2 (Codex) | [answers/D-final.md](results/answers/D-final.md) |
+| E ระยะ E ฉบับระหว่างทาง · DELIVERY.md · ตรวจตัวเอง | 2026-12-12T16:30Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/E-delivery.md](results/answers/E-delivery.md) |
 
 ---
 
@@ -108,3 +109,11 @@
 งานที่สั่งต่อให้ AI ทำ:
 
 > ตรวจผลรอบ 2 · รันซ้ำ TC-FO-1 ยืนยันว่าไม่คงที่ → รอบ 3 แก้สคริปต์ รันใหม่ ล่าบั๊กใหม่ · ตรวจผลรอบ 3 · แก้ GIF 3 ไฟล์ให้เป็น 10 fps · คัดลอกเข้า repo · สแกนข้อมูลลับ · commit ผลแบบไม่ดูเฉลยก่อน แล้วเติมการเทียบ BUGS-SECRET
+
+## E · ระยะ E ฉบับระหว่างทาง · DELIVERY.md · ตรวจตัวเอง
+
+พรอมต์จากผู้ใช้ (ข้อความจริง): "เริ่มระยะ E กับ DELIVERY.md ต่อเลย"
+
+งานที่สั่งต่อให้ AI ทำ:
+
+> อ่านข้อกำหนดระยะ E และเกณฑ์ E3a/E3b · สร้างตาราง US → Requirement → TC → ผลด้วยสคริปต์ · เขียน DELIVERY.md · ตรวจตัวเองจาก clone ใหม่แทน hw_checker ที่ยังไม่ได้แจก · บันทึกขั้นที่ยังทำไม่ได้
