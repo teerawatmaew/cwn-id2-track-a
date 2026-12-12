@@ -13,6 +13,7 @@
 | B2 DAG + Gantt + What-if (dag-planner KC-QUEST) | 2026-12-11T06:24Z | Claude Code (VS Code) · Claude Opus 5.5 + สกิล dag-planner · agent-team ใน container multi-account-devtool | [answers/B2-plan.md](results/answers/B2-plan.md) |
 | B3-r1 ทีม AI รันจริง รอบ 1 + แก้แผน | 2026-12-11T07:08Z | Claude Code (VS Code) · Claude Opus 5.5 + dag-planner/agent-team · ทีม: yolo1 (Claude) + cyolo2 (Codex) | [answers/B3-run1.md](results/answers/B3-run1.md) |
 | B3 ทีม AI รันจริง รอบ 2 + REPORT | 2026-12-11T07:34Z | Claude Code (VS Code) · Claude Opus 5.5 + dag-planner/agent-team · ทีม: yolo1 (Claude) + cyolo2 (Codex) | [answers/B3-report.md](results/answers/B3-report.md) |
+| D0 เตรียมระยะ D · แก้ reset deadlock · กราฟทีมทดสอบ 10 บล็อก | 2026-12-12T11:41Z | Claude Code (VS Code) · Claude Opus 5.5 + agent-team · ทีม: yolo1 (Claude) + cyolo2 (Codex) | [answers/D0-prep.md](results/answers/D0-prep.md) |
 
 ---
 
@@ -81,3 +82,11 @@
 งานที่สั่งต่อให้ AI ทำ:
 
 > รันทีมรอบ 2 ด้วย graph.json ที่แก้แล้ว (team.py run --workers cyolo2,yolo1 --threshold 98 · บันทึกใน run.json) · เมื่อจบตรวจไฟล์ครบตามรายการของแต่ละบล็อก · dagplan.py report → REPORT.md gantt-actual.png compare.png calib.json · คัดลอก agent-team/ (board.md state.json ledger.jsonl) และ app/ เข้า repo (ไม่รวม node_modules .next .env) · ตรวจว่าไม่มี email/key/ข้อความจาก BUGS-SECRET · เพิ่มใน REPORT.md: รอบการรันทั้งหมด · บล็อกที่คลาดจากแผนมากที่สุด · ผลทดสอบ B13
+
+## D0 · เตรียมระยะ D · แก้ reset deadlock · กราฟทีมทดสอบ 10 บล็อก
+
+พรอมต์จากผู้ใช้ (ข้อความจริง): "เริ่มระยะ D ของ Track A ต่อเลย"
+
+งานที่สั่งต่อให้ AI ทำ:
+
+> ลบ BUGS-SECRET ของข้อ 1 ใน container · หยุดเว็บ Track B (พอร์ตชน) · เปิดเว็บ RoadCount ชื่อโปรเจกต์ roadcount · ตรวจ API ทดสอบ พบ reset deadlock → แก้ลำดับล็อก · สร้างพื้นที่ทำงานแยก · เขียนกราฟ 10 บล็อกพร้อมบทเรียนจาก Track B · dry-run · เริ่มรัน

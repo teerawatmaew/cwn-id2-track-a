@@ -1,0 +1,53 @@
+# env-check Track A D0
+2026-12-12T11:41:46Z
+## compose (project roadcount)
+roadcount-db-1 Up 5 minutes (healthy) 5432/tcp
+roadcount-mock-ai-0-1 Up 5 minutes 8101/tcp
+roadcount-mock-ai-1-1 Up 5 minutes 8101/tcp
+roadcount-nginx-1 Up 5 minutes 80/tcp, 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+roadcount-web-1 Up 3 minutes 0.0.0.0:3430->3430/tcp, [::]:3430->3430/tcp
+## Track B stack (stopped)
+app-web-1 Exited (0) 6 minutes ago
+app-nginx-1 Exited (0) 6 minutes ago
+app-db-1 Exited (0) 6 minutes ago
+app-mock-ai-1-1 Exited (137) 5 minutes ago
+app-mock-ai-0-1 Exited (137) 5 minutes ago
+## health
+{"status":"ok"} 200
+## reset x20 (after lock-order fix)
+200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 
+## BUGS-SECRET files under /workspace/plans
+0
+## workspace
+work/.playwright/cli.config.json
+work/docs/DESIGN.md
+work/docs/REQUIREMENTS.md
+work/docs/TEST-DATA.md
+work/docs/USER-STORIES.md
+work/spec/01_roadcount.md
+work/spec/README.md
+work/sut/ai/eval/.gitkeep
+work/sut/ai/eval/eval_hidden.py
+work/sut/ai/loadgen/failover.py
+work/sut/ai/loadgen/loadgen.py
+work/sut/ai/loadgen/summarize.py
+work/sut/ai/serve/cluster.sh
+work/sut/ai/serve/nginx.conf
+work/sut/ai/serve/nginx_c1.conf
+work/sut/ai/serve/nginx_c2.conf
+work/sut/ai/serve/requirements.txt
+work/sut/ai/serve/server.py
+work/sut/ai/train/common.py
+work/sut/ai/train/eval_val.py
+work/sut/ai/train/prepare_data.py
+work/sut/ai/train/requirements.txt
+work/sut/ai/train/train.py
+work/sut/dashboard/.gitkeep
+work/sut/dashboard/capture.js
+work/sut/dashboard/index.html
+work/sut/dashboard/server.py
+## tools
+ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+npm notice run npx
+npm notice run 'playwright' --version
+Version 1.65.0

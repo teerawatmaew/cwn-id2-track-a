@@ -14,6 +14,9 @@ export async function POST(req: Request) {
 
   await withTx(async (c) => {
     await c.query('SELECT pg_advisory_xact_lock($1)', [SUBMIT_LOCK_KEY]);
+    // Same lock order as the Dispatcher claim (dispatcher_state row first, then items):
+    // taking TRUNCATE's lock on items first deadlocked against a claim holding this row.
+    await c.query('SELECT 1 FROM dispatcher_state WHERE id = 1 FOR UPDATE');
     await c.query('TRUNCATE detections, overrides, attempts, items, batches');
     // Pre-registered upstream rows (mock-ai-0 / mock-ai-1) keep existing so telemetry still lists them.
     await c.query(
