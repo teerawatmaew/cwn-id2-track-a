@@ -1,0 +1,1081 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/workspace/plans/roadcount-test/work/test/e2e/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "test/e2e/playwright.config.ts",
+      "test/e2e/specs/group-a-status.spec.ts"
+    ],
+    "configFile": "/workspace/plans/roadcount-test/work/test/e2e/playwright.config.ts",
+    "rootDir": "/workspace/plans/roadcount-test/work/test/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/workspace/plans/roadcount-test/work/test/e2e/global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/plans/roadcount-test/work/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/workspace/plans/roadcount-test/work/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/workspace/plans/roadcount-test/work/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/workspace/plans/roadcount-test/work/test/e2e",
+        "snapshotDir": "/workspace/plans/roadcount-test/work/test/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "http://localhost:3430",
+          "viewport": {
+            "width": 960,
+            "height": 540
+          },
+          "screenshot": "on",
+          "video": {
+            "mode": "on",
+            "size": {
+              "width": 960,
+              "height": 540
+            }
+          },
+          "launchOptions": {
+            "chromiumSandbox": false
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/workspace/plans/roadcount-test/work/test/e2e/results/group-a.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "specs/group-a-status.spec.ts",
+      "file": "specs/group-a-status.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "กลุ่ม A · กติกาสถานะ R1–R4 · G7 · mock",
+          "file": "specs/group-a-status.spec.ts",
+          "line": 94,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-R1-1 c15_b0_t0 → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2822,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:14:45.966Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-dff04-mock-TC-R1-1-c15-b0-t0-→-OK/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-dff04-mock-TC-R1-1-c15-b0-t0-→-OK/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e44dff657c39b2751272-8b8c3987f1b16c1ec5c7",
+              "file": "specs/group-a-status.spec.ts",
+              "line": 101,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-2 c16_b0_t0 → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2730,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:14:48.886Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-93991-ck-TC-R1-2-c16-b0-t0-→-WARN/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-93991-ck-TC-R1-2-c16-b0-t0-→-WARN/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e44dff657c39b2751272-6a043a9af7fa12b94804",
+              "file": "specs/group-a-status.spec.ts",
+              "line": 101,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-3 c17_b0_t0 → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2693,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:14:51.627Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-7184c-ck-TC-R1-3-c17-b0-t0-→-WARN/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-7184c-ck-TC-R1-3-c17-b0-t0-→-WARN/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e44dff657c39b2751272-1142efe315fdbdcb2e52",
+              "file": "specs/group-a-status.spec.ts",
+              "line": 101,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-4 c30_b0_t0 → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2719,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:14:54.336Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-71c1c-ck-TC-R1-4-c30-b0-t0-→-WARN/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-71c1c-ck-TC-R1-4-c30-b0-t0-→-WARN/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e44dff657c39b2751272-c1fe45a86f9fb2b046f2",
+              "file": "specs/group-a-status.spec.ts",
+              "line": 101,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-5 c31_b0_t0 → ALERT",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2731,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:14:57.070Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-733bb-k-TC-R1-5-c31-b0-t0-→-ALERT/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-733bb-k-TC-R1-5-c31-b0-t0-→-ALERT/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e44dff657c39b2751272-65b6349982b061b4786c",
+              "file": "specs/group-a-status.spec.ts",
+              "line": 101,
+              "column": 5
+            },
+            {
+              "title": "TC-R1-6 c32_b0_t0 → ALERT",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2742,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:14:59.812Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-2556f-k-TC-R1-6-c32-b0-t0-→-ALERT/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-2556f-k-TC-R1-6-c32-b0-t0-→-ALERT/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e44dff657c39b2751272-b4f59993b4ac72ea1f21",
+              "file": "specs/group-a-status.spec.ts",
+              "line": 101,
+              "column": 5
+            },
+            {
+              "title": "TC-R2-1 c7_b3_t0 → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2699,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:15:02.567Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-75195--mock-TC-R2-1-c7-b3-t0-→-OK/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-75195--mock-TC-R2-1-c7-b3-t0-→-OK/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e44dff657c39b2751272-249cc75d9540ab6db218",
+              "file": "specs/group-a-status.spec.ts",
+              "line": 101,
+              "column": 5
+            },
+            {
+              "title": "TC-R2-2 c6_b4_t0 → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2682,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:15:05.278Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-72e4c--mock-TC-R2-2-c6-b4-t0-→-OK/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-72e4c--mock-TC-R2-2-c6-b4-t0-→-OK/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e44dff657c39b2751272-ee22b708552cb1f63bc0",
+              "file": "specs/group-a-status.spec.ts",
+              "line": 101,
+              "column": 5
+            },
+            {
+              "title": "TC-R2-3 c5_b5_t0 → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2745,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:15:07.973Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-6c568-ock-TC-R2-3-c5-b5-t0-→-WARN/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-6c568-ock-TC-R2-3-c5-b5-t0-→-WARN/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e44dff657c39b2751272-e797976385077ef3dc48",
+              "file": "specs/group-a-status.spec.ts",
+              "line": 101,
+              "column": 5
+            },
+            {
+              "title": "TC-R2-4 T=0 และ T=1 → OK · WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2939,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:15:10.731Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-d1890-2-4-T-0-และ-T-1-→-OK-·-WARN/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-d1890-2-4-T-0-และ-T-1-→-OK-·-WARN/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e44dff657c39b2751272-118e0ca8958beb0a6f60",
+              "file": "specs/group-a-status.spec.ts",
+              "line": 101,
+              "column": 5
+            },
+            {
+              "title": "TC-R3-1 c9_b0_t7 → WARN",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2756,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:15:13.683Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-14608-ock-TC-R3-1-c9-b0-t7-→-WARN/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-14608-ock-TC-R3-1-c9-b0-t7-→-WARN/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e44dff657c39b2751272-e80030fc7c9b41ba24ef",
+              "file": "specs/group-a-status.spec.ts",
+              "line": 101,
+              "column": 5
+            },
+            {
+              "title": "TC-R3-2 c8_b0_t8 → ALERT",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2720,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:15:16.450Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-df4b8-ck-TC-R3-2-c8-b0-t8-→-ALERT/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-df4b8-ck-TC-R3-2-c8-b0-t8-→-ALERT/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e44dff657c39b2751272-cf766cbbd55a8ef5765e",
+              "file": "specs/group-a-status.spec.ts",
+              "line": 101,
+              "column": 5
+            },
+            {
+              "title": "TC-R3-3 c7_b0_t9 → ALERT",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2719,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:15:19.183Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-2cbec-ck-TC-R3-3-c7-b0-t9-→-ALERT/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-2cbec-ck-TC-R3-3-c7-b0-t9-→-ALERT/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e44dff657c39b2751272-8cc15c6ab04607cf379b",
+              "file": "specs/group-a-status.spec.ts",
+              "line": 101,
+              "column": 5
+            },
+            {
+              "title": "TC-R4-1 640×319 → INVALID",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2700,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:15:21.914Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-17a39-k-TC-R4-1-640×319-→-INVALID/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-17a39-k-TC-R4-1-640×319-→-INVALID/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e44dff657c39b2751272-eb893d5255fe706e880f",
+              "file": "specs/group-a-status.spec.ts",
+              "line": 101,
+              "column": 5
+            },
+            {
+              "title": "TC-R4-2 640×320 → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2692,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:15:24.626Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-625d2-·-mock-TC-R4-2-640×320-→-OK/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-625d2-·-mock-TC-R4-2-640×320-→-OK/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e44dff657c39b2751272-973147bb30d97a6cc742",
+              "file": "specs/group-a-status.spec.ts",
+              "line": 101,
+              "column": 5
+            },
+            {
+              "title": "TC-R4-3 640×321 → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2707,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:15:27.327Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-30412-·-mock-TC-R4-3-640×321-→-OK/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-30412-·-mock-TC-R4-3-640×321-→-OK/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e44dff657c39b2751272-4d86574bdae46efb2181",
+              "file": "specs/group-a-status.spec.ts",
+              "line": 101,
+              "column": 5
+            },
+            {
+              "title": "TC-R4-4 ภาพแนวตั้งและ PNG: INVALID · OK · INVALID",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3142,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:15:30.045Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-0e514--PNG-INVALID-·-OK-·-INVALID/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-0e514--PNG-INVALID-·-OK-·-INVALID/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e44dff657c39b2751272-05ede46da76d5161ae9a",
+              "file": "specs/group-a-status.spec.ts",
+              "line": 101,
+              "column": 5
+            },
+            {
+              "title": "TC-PRI-1 c2_b0_t8_s319 → INVALID",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2802,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:15:33.198Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-61cef-I-1-c2-b0-t8-s319-→-INVALID/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-61cef-I-1-c2-b0-t8-s319-→-INVALID/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e44dff657c39b2751272-05386abc32bcd8573163",
+              "file": "specs/group-a-status.spec.ts",
+              "line": 101,
+              "column": 5
+            },
+            {
+              "title": "TC-PRI-2 ชน R3+R2 · R1+R2 · R1+R2+R3",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3178,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:15:36.018Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-d5767-ชน-R3-R2-·-R1-R2-·-R1-R2-R3/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-d5767-ชน-R3-R2-·-R1-R2-·-R1-R2-R3/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e44dff657c39b2751272-ea68918eba7882740885",
+              "file": "specs/group-a-status.spec.ts",
+              "line": 101,
+              "column": 5
+            },
+            {
+              "title": "TC-MOCK-1 photo.jpg → ค่าเริ่มต้น c5_b0_t0 → OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2721,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:15:39.207Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-f1461-→-ค่าเริ่มต้น-c5-b0-t0-→-OK/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-f1461-→-ค่าเริ่มต้น-c5-b0-t0-→-OK/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e44dff657c39b2751272-3617706aeb2696ad561f",
+              "file": "specs/group-a-status.spec.ts",
+              "line": 101,
+              "column": 5
+            },
+            {
+              "title": "TC-MOCK-2 ส่วนต่อท้ายและค่าเกิน 999 → WARN · OK",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2917,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:15:41.943Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-93566-ยและค่าเกิน-999-→-WARN-·-OK/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-a-status-กลุ่ม-93566-ยและค่าเกิน-999-→-WARN-·-OK/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e44dff657c39b2751272-af94f132f3c1c79515c5",
+              "file": "specs/group-a-status.spec.ts",
+              "line": 101,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-12T12:14:45.550Z",
+    "duration": 59397.595,
+    "expected": 21,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

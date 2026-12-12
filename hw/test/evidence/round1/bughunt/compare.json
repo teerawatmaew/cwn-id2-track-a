@@ -1,0 +1,439 @@
+[
+ {
+  "tc": "TC-AI-1",
+  "title": "TC-AI-1 FR-15 selftest, compute_metrics และ 10 status edges",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-c-ai-cli-TC-AI-14eab-metrics-และ-10-status-edges/video.webm"
+ },
+ {
+  "tc": "TC-AI-2",
+  "title": "TC-AI-2 summarize สูตร p95 · error rate · capacity · failover",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-c-ai-cli-TC-AI-6d2ce--rate-·-capacity-·-failover/video.webm"
+ },
+ {
+  "tc": "TC-AI-3",
+  "title": "TC-AI-3 loadgen/eval ยิง NGINX mock และสคริปต์ช่วย",
+  "normal": "failed",
+  "bugmode": "failed",
+  "caught": false,
+  "bug_error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n  66 |   const access=fs.readFileSync(logPath,'utf8').slice(logStart);\n  67 |   await evidence(page,'TC-AI-3 · loadgen/eval_hidden',`python3 ${args.join(' ')}\\npython3 sut/ai/loadgen/summarize.py ...\\npython3 sut/ai/eval/eval_hidden.py --model trained ...`,[load,summary,evalResult,...helps,{code:0,stdout:access,stderr:''}]);\n> 68 |   expect(load.code).toBe(0); const rows=fs.readFileSync(path.join(EVIDENCE,'loadgen_raw.jsonl'),'utf8').trim().split(/\\r?\\n/).map(x=>JSON.parse(x)); expect(rows.length).toB",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-c-ai-cli-TC-AI-56fcf-ง-NGINX-mock-และสคริปต์ช่วย/video.webm"
+ },
+ {
+  "tc": "TC-AI-4",
+  "title": "TC-AI-4 prepare_data arguments, class map, split test isolation, minimum count",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-c-ai-cli-TC-AI-e7a7c-est-isolation-minimum-count/video.webm"
+ },
+ {
+  "tc": "TC-AI-5",
+  "title": "TC-AI-5 dashboard has four cards and live API",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-c-ai-cli-TC-AI-cd0fd-has-four-cards-and-live-API/video.webm"
+ },
+ {
+  "tc": "TC-FO-1",
+  "title": "TC-FO-1 V16 Failover: หยุด mock-ai-1 แล้วส่ง 20 ภาพ",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-b-upstream-กลุ-2ab58-ุด-mock-ai-1-แล้วส่ง-20-ภาพ/video.webm"
+ },
+ {
+  "tc": "TC-G1-1",
+  "title": "TC-G1-1 G1 ขนาดชุด 0 · 1 · 2 · 29 · 30 · 31",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-b-batch-กลุ่ม--fdef5-ุด-0-·-1-·-2-·-29-·-30-·-31/video.webm"
+ },
+ {
+  "tc": "TC-G10-1",
+  "title": "TC-G10-1 สีแดงที่ 69.9 · 70.0 · 70.1",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-c-access-repor-17a22-สีแดงที่-69-9-·-70-0-·-70-1/video.webm"
+ },
+ {
+  "tc": "TC-G11-1",
+  "title": "TC-G11-1 CSV header, data, and report-row values",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-c-access-repor-fc414--data-and-report-row-values/video.webm"
+ },
+ {
+  "tc": "TC-G12-1",
+  "title": "TC-G12-1 แยกเขต: staff2 ซ่อน U1 และ reviewer เห็นทั้งคู่",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-c-access-repor-b9a8d-U1-และ-reviewer-เห็นทั้งคู่/video.webm"
+ },
+ {
+  "tc": "TC-G12-2",
+  "title": "TC-G12-2 เมทริกซ์สิทธิ์หน้าและ API",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-c-access-repor-3923a-2-เมทริกซ์สิทธิ์หน้าและ-API/video.webm"
+ },
+ {
+  "tc": "TC-G2-1",
+  "title": "TC-G2-1 G2 ขนาดไฟล์ 5,242,879 · 5,242,880 · 5,242,881 ไบต์",
+  "normal": "failed",
+  "bugmode": "failed",
+  "caught": false,
+  "bug_error": "Error: c5_b0_t0_sz5242880.jpg status\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: \"OK\"\nReceived: \"ERROR\"\n\n  51 |     const rows = await waitAllFinal(page, 2);\n  52 |     expect(rows.map((row) => row.item).sort()).toEqual(['c5_b0_t0_sz5242879.jpg', 'c5_b0_t0_sz5242880.jpg']);\n> 53 |     for (const row of rows) expect(row.status, `${row.item} status`).toBe('OK');\n     |                                                                      ^\n  54 |   });\n  55 |\n  56 |   test('TC-G2-2 G2 ชนิดไฟล์จาก magic bytes · ปฏิเสธทั้งชุด (atomic)', async ({ page }) => {\n    at /workspace/",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-b-batch-กลุ่ม--8d904--5-242-880-·-5-242-881-ไบต์/video.webm"
+ },
+ {
+  "tc": "TC-G2-2",
+  "title": "TC-G2-2 G2 ชนิดไฟล์จาก magic bytes · ปฏิเสธทั้งชุด (atomic)",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-b-batch-กลุ่ม--74cd3-tes-·-ปฏิเสธทั้งชุด-atomic-/video.webm"
+ },
+ {
+  "tc": "TC-G3-1",
+  "title": "TC-G3-1 G3 ชุดด่วน 4 · 5 · 6 และ data-urgent",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-b-batch-กลุ่ม--b4a36-น-4-·-5-·-6-และ-data-urgent/video.webm"
+ },
+ {
+  "tc": "TC-G4-1",
+  "title": "TC-G4-1 G4 ลำดับ 4 : 1 (V9) และกรณีไม่มีปกติรอ · สถานะ Outbox ก่อนหยิบ",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-b-queue-กลุ่ม--3e1fe-ิรอ-·-สถานะ-Outbox-ก่อนหยิบ/video.webm"
+ },
+ {
+  "tc": "TC-G5-1",
+  "title": "TC-G5-1 G5 ลองซ้ำ ≤ 3 ครั้ง: ok · fail2 · poison · ส่ง poison ซ้ำ",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-b-queue-กลุ่ม--1563b-2-·-poison-·-ส่ง-poison-ซ้ำ/video.webm"
+ },
+ {
+  "tc": "TC-G6-1",
+  "title": "TC-G6-1 G6 คิวปกติ 199 · 200 · 201 → 429 Retry-After: 60 · ด่วนยังรับ (V11)",
+  "normal": "passed",
+  "bugmode": "failed",
+  "caught": true,
+  "bug_error": "Error: API 1 files (normal) → 2xx: {\"error\":\"คิวเต็ม (200 รายการ) ลองใหม่ในอีก 60 วินาที\",\"code\":\"G6\",\"retryAfter\":60}\n\nexpect(received).toBeLessThan(expected)\n\nExpected: < 300\nReceived:   429\n\n  12 | async function sendApiOk(request: APIRequestContext, names: string[], urgent = false) {\n  13 |   const { response, body } = await sendBatchViaApi(request, names.map(uploadFile), urgent);\n> 14 |   expect(response.status(), `API ${names.length} files (${urgent ? 'urgent' : 'normal'}) → 2xx: ${body}`).toBeLessThan(300);\n     |                                                                          ",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-b-queue-กลุ่ม--6cffa--After-60-·-ด่วนยังรับ-V11-/video.webm",
+  "gif": "evidence/bughunt/gif/TC-G6-1.gif"
+ },
+ {
+  "tc": "TC-G6-2",
+  "title": "TC-G6-2 G6 สูตร Retry-After ที่ส่วนเกิน 8 · 9 · 16 · 17",
+  "normal": "passed",
+  "bugmode": "failed",
+  "caught": true,
+  "bug_error": "Error: API 20 files (normal) → 2xx: {\"error\":\"คิวเต็ม (200 รายการ) ลองใหม่ในอีก 60 วินาที\",\"code\":\"G6\",\"retryAfter\":60}\n\nexpect(received).toBeLessThan(expected)\n\nExpected: < 300\nReceived:   429\n\n  12 | async function sendApiOk(request: APIRequestContext, names: string[], urgent = false) {\n  13 |   const { response, body } = await sendBatchViaApi(request, names.map(uploadFile), urgent);\n> 14 |   expect(response.status(), `API ${names.length} files (${urgent ? 'urgent' : 'normal'}) → 2xx: ${body}`).toBeLessThan(300);\n     |                                                                         ",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-b-queue-กลุ่ม--457b6-ที่ส่วนเกิน-8-·-9-·-16-·-17/video.webm",
+  "gif": "evidence/bughunt/gif/TC-G6-2.gif"
+ },
+ {
+  "tc": "TC-G8-1",
+  "title": "TC-G8-1 G8 เหตุผล 9 · 10 trim · 11 code point และสถานะเดิม",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-c-access-repor-e2b48--11-code-point-และสถานะเดิม/video.webm"
+ },
+ {
+  "tc": "TC-G9-1",
+  "title": "TC-G9-1 รายงานรายวัน · ตัวหาร · INVALID/ERROR · วันก่อน",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-c-access-repor-cdd65-ร-·-INVALID-ERROR-·-วันก่อน/video.webm"
+ },
+ {
+  "tc": "TC-G9-2",
+  "title": "TC-G9-2 รายงานเปลี่ยนตาม override และปัดครึ่งขึ้น",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-c-access-repor-d7a3a-าม-override-และปัดครึ่งขึ้น/video.webm"
+ },
+ {
+  "tc": "TC-LB-1",
+  "title": "TC-LB-1 V15 กระจาย 2 upstream + ความเร็วชุด 30 ภาพ ≤ 60 วินาที",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-b-upstream-กลุ-966a9-มเร็วชุด-30-ภาพ-≤-60-วินาที/video.webm"
+ },
+ {
+  "tc": "TC-LOGIN-1",
+  "title": "TC-LOGIN-1 V1 health · 4 บัญชี · build-stamp · logout",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-c-access-repor-79e8b-ัญชี-·-build-stamp-·-logout/video.webm"
+ },
+ {
+  "tc": "TC-LOGIN-2",
+  "title": "TC-LOGIN-2 รหัสผิด · ผู้ใช้ไม่มี · ไม่ล็อกอิน",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-c-access-repor-7cf2c--·-ผู้ใช้ไม่มี-·-ไม่ล็อกอิน/video.webm"
+ },
+ {
+  "tc": "TC-MOCK-1",
+  "title": "TC-MOCK-1 photo.jpg → ค่าเริ่มต้น c5_b0_t0 → OK",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-a-status-กลุ่ม-f1461-→-ค่าเริ่มต้น-c5-b0-t0-→-OK/video.webm"
+ },
+ {
+  "tc": "TC-MOCK-2",
+  "title": "TC-MOCK-2 ส่วนต่อท้ายและค่าเกิน 999 → WARN · OK",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-a-status-กลุ่ม-93566-ยและค่าเกิน-999-→-WARN-·-OK/video.webm"
+ },
+ {
+  "tc": "TC-PRI-1",
+  "title": "TC-PRI-1 c2_b0_t8_s319 → INVALID",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-a-status-กลุ่ม-61cef-I-1-c2-b0-t8-s319-→-INVALID/video.webm"
+ },
+ {
+  "tc": "TC-PRI-2",
+  "title": "TC-PRI-2 ชน R3+R2 · R1+R2 · R1+R2+R3",
+  "normal": "passed",
+  "bugmode": "failed",
+  "caught": true,
+  "bug_error": "Error: c2_b0_t8.jpg status\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: \"ALERT\"\nReceived: \"WARN\"\n\n  73 |   const row = await waitForFinalResult(page, filename);\n  74 |   const data = await readRowData(row);\n> 75 |   expect(data.status, `${filename} status`).toBe(status);\n     |                                             ^\n  76 |   expect(data['original-status'], `${filename} original status`).toBe(status);\n  77 |   expect(data.attempts, `${filename} attempts`).toBe('1');\n  78 |   expect(data.urgent, `${filename} urgent`).toBe('false');\n    at assertGeneral (/workspace/pla",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-a-status-กลุ่ม-d5767-ชน-R3-R2-·-R1-R2-·-R1-R2-R3/video.webm",
+  "gif": "evidence/bughunt/gif/TC-PRI-2.gif"
+ },
+ {
+  "tc": "TC-R1-1",
+  "title": "TC-R1-1 c15_b0_t0 → OK",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-a-status-กลุ่ม-dff04-mock-TC-R1-1-c15-b0-t0-→-OK/video.webm"
+ },
+ {
+  "tc": "TC-R1-2",
+  "title": "TC-R1-2 c16_b0_t0 → WARN",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-a-status-กลุ่ม-93991-ck-TC-R1-2-c16-b0-t0-→-WARN/video.webm"
+ },
+ {
+  "tc": "TC-R1-3",
+  "title": "TC-R1-3 c17_b0_t0 → WARN",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-a-status-กลุ่ม-7184c-ck-TC-R1-3-c17-b0-t0-→-WARN/video.webm"
+ },
+ {
+  "tc": "TC-R1-4",
+  "title": "TC-R1-4 c30_b0_t0 → WARN",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-a-status-กลุ่ม-71c1c-ck-TC-R1-4-c30-b0-t0-→-WARN/video.webm"
+ },
+ {
+  "tc": "TC-R1-5",
+  "title": "TC-R1-5 c31_b0_t0 → ALERT",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-a-status-กลุ่ม-733bb-k-TC-R1-5-c31-b0-t0-→-ALERT/video.webm"
+ },
+ {
+  "tc": "TC-R1-6",
+  "title": "TC-R1-6 c32_b0_t0 → ALERT",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-a-status-กลุ่ม-2556f-k-TC-R1-6-c32-b0-t0-→-ALERT/video.webm"
+ },
+ {
+  "tc": "TC-R2-1",
+  "title": "TC-R2-1 c7_b3_t0 → OK",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-a-status-กลุ่ม-75195--mock-TC-R2-1-c7-b3-t0-→-OK/video.webm"
+ },
+ {
+  "tc": "TC-R2-2",
+  "title": "TC-R2-2 c6_b4_t0 → OK",
+  "normal": "passed",
+  "bugmode": "failed",
+  "caught": true,
+  "bug_error": "Error: c6_b4_t0.jpg status\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: \"OK\"\nReceived: \"WARN\"\n\n  73 |   const row = await waitForFinalResult(page, filename);\n  74 |   const data = await readRowData(row);\n> 75 |   expect(data.status, `${filename} status`).toBe(status);\n     |                                             ^\n  76 |   expect(data['original-status'], `${filename} original status`).toBe(status);\n  77 |   expect(data.attempts, `${filename} attempts`).toBe('1');\n  78 |   expect(data.urgent, `${filename} urgent`).toBe('false');\n    at assertGeneral (/workspace/plans/",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-a-status-กลุ่ม-72e4c--mock-TC-R2-2-c6-b4-t0-→-OK/video.webm",
+  "gif": "evidence/bughunt/gif/TC-R2-2.gif"
+ },
+ {
+  "tc": "TC-R2-3",
+  "title": "TC-R2-3 c5_b5_t0 → WARN",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-a-status-กลุ่ม-6c568-ock-TC-R2-3-c5-b5-t0-→-WARN/video.webm"
+ },
+ {
+  "tc": "TC-R2-4",
+  "title": "TC-R2-4 T=0 และ T=1 → OK · WARN",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-a-status-กลุ่ม-d1890-2-4-T-0-และ-T-1-→-OK-·-WARN/video.webm"
+ },
+ {
+  "tc": "TC-R3-1",
+  "title": "TC-R3-1 c9_b0_t7 → WARN",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-a-status-กลุ่ม-14608-ock-TC-R3-1-c9-b0-t7-→-WARN/video.webm"
+ },
+ {
+  "tc": "TC-R3-2",
+  "title": "TC-R3-2 c8_b0_t8 → ALERT",
+  "normal": "passed",
+  "bugmode": "failed",
+  "caught": true,
+  "bug_error": "Error: c8_b0_t8.jpg status\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: \"ALERT\"\nReceived: \"WARN\"\n\n  73 |   const row = await waitForFinalResult(page, filename);\n  74 |   const data = await readRowData(row);\n> 75 |   expect(data.status, `${filename} status`).toBe(status);\n     |                                             ^\n  76 |   expect(data['original-status'], `${filename} original status`).toBe(status);\n  77 |   expect(data.attempts, `${filename} attempts`).toBe('1');\n  78 |   expect(data.urgent, `${filename} urgent`).toBe('false');\n    at assertGeneral (/workspace/pla",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-a-status-กลุ่ม-df4b8-ck-TC-R3-2-c8-b0-t8-→-ALERT/video.webm",
+  "gif": "evidence/bughunt/gif/TC-R3-2.gif"
+ },
+ {
+  "tc": "TC-R3-3",
+  "title": "TC-R3-3 c7_b0_t9 → ALERT",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-a-status-กลุ่ม-2cbec-ck-TC-R3-3-c7-b0-t9-→-ALERT/video.webm"
+ },
+ {
+  "tc": "TC-R4-1",
+  "title": "TC-R4-1 640×319 → INVALID",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-a-status-กลุ่ม-17a39-k-TC-R4-1-640×319-→-INVALID/video.webm"
+ },
+ {
+  "tc": "TC-R4-2",
+  "title": "TC-R4-2 640×320 → OK",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-a-status-กลุ่ม-625d2-·-mock-TC-R4-2-640×320-→-OK/video.webm"
+ },
+ {
+  "tc": "TC-R4-3",
+  "title": "TC-R4-3 640×321 → OK",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-a-status-กลุ่ม-30412-·-mock-TC-R4-3-640×321-→-OK/video.webm"
+ },
+ {
+  "tc": "TC-R4-4",
+  "title": "TC-R4-4 ภาพแนวตั้งและ PNG: INVALID · OK · INVALID",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-a-status-กลุ่ม-0e514--PNG-INVALID-·-OK-·-INVALID/video.webm"
+ },
+ {
+  "tc": "TC-RES-1",
+  "title": "TC-RES-1 results 301 rows · newest first · complete data · reviewer filter",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-c-access-repor-b762f-lete-data-·-reviewer-filter/video.webm"
+ },
+ {
+  "tc": "TC-SEC-1",
+  "title": "TC-SEC-1 NGINX ตรวจ Authorization: Bearer · X-Request-Id/X-Upstream ตรงกับล็อกและแถวผล",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-b-upstream-กลุ-50b0d-Upstream-ตรงกับล็อกและแถวผล/video.webm"
+ },
+ {
+  "tc": "TC-TEL-1",
+  "title": "TC-TEL-1 /telemetry นับคิวปกติสด · อัปเดตเอง · ชื่อ upstream ตรง X-Upstream",
+  "normal": "passed",
+  "bugmode": "passed",
+  "caught": false,
+  "bug_error": "",
+  "bug_video": "/workspace/plans/roadcount-test/work/test/evidence/bughunt/pw-output/specs-group-b-upstream-กลุ-5865d-ื่อ-upstream-ตรง-X-Upstream/video.webm"
+ }
+]

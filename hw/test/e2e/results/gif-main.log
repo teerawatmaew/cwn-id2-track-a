@@ -1,0 +1,52 @@
+2069555 bytes · 2.600000s · 960px
+2375518 bytes · 2.600000s · 960px
+2201980 bytes · 16.000000s · 960px
+1529855 bytes · 2.800000s · 960px
+1807264 bytes · 1.400000s · 960px
+2939297 bytes · 19.000000s · 960px
+1884590 bytes · 5.900000s · 960px
+2746402 bytes · 16.000000s · 960px
+2726366 bytes · 10.800000s · 960px
+678833 bytes · 6.200000s · 960px
+761714 bytes · 7.400000s · 960px
+567844 bytes · 2.100000s · 960px
+536698 bytes · 2.000000s · 960px
+1065888 bytes · 3.200000s · 960px
+2654827 bytes · 5.800000s · 960px
+1269944 bytes · 5.000000s · 960px
+897881 bytes · 3.200000s · 960px
+918140 bytes · 3.600000s · 960px
+1403250 bytes · 4.900000s · 960px
+2874554 bytes · 10.800000s · 960px
+2938141 bytes · 12.260000s · 960px
+1876149 bytes · 5.600000s · 960px
+904033 bytes · 3.100000s · 960px
+353607 bytes · 2.100000s · 960px
+699645 bytes · 4.500000s · 960px
+796244 bytes · 3.800000s · 960px
+743289 bytes · 4.600000s · 960px
+608333 bytes · 2.100000s · 960px
+680622 bytes · 4.600000s · 960px
+750510 bytes · 4.600000s · 960px
+727269 bytes · 4.500000s · 960px
+723739 bytes · 4.500000s · 960px
+734569 bytes · 4.600000s · 960px
+646194 bytes · 4.400000s · 960px
+757408 bytes · 4.500000s · 960px
+758054 bytes · 4.500000s · 960px
+744390 bytes · 4.600000s · 960px
+789138 bytes · 3.900000s · 960px
+739298 bytes · 4.500000s · 960px
+722569 bytes · 4.500000s · 960px
+709933 bytes · 4.500000s · 960px
+744541 bytes · 4.500000s · 960px
+767306 bytes · 4.500000s · 960px
+764078 bytes · 4.600000s · 960px
+893939 bytes · 4.000000s · 960px
+GIF is not below 3000000 bytes: /workspace/plans/roadcount-test/work/evidence/gif/TC-RES-1.gif
+Traceback (most recent call last):
+  File "/workspace/plans/roadcount-test/work/test/e2e/tools/collect_gifs.py", line 40, in <module>
+    subprocess.run([str(converter), str(video), str(gif)], check=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/workspace/plans/roadcount-test/work/test/e2e/tools/to_gif.sh', '/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-b762f-lete-data-·-reviewer-filter/video.webm', '/workspace/plans/roadcount-test/work/evidence/gif/TC-RES-1.gif']' returned non-zero exit status 1.

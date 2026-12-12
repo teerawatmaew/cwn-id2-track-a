@@ -1,0 +1,10 @@
+npm notice run npx
+npm notice run 'playwright' test -g TC-FO-1 --repeat-each 3 --output /tmp/fo1-out
+
+Running 3 tests using 1 worker
+
+  ✓  1 specs/group-b-upstream.spec.ts:170:3 › กลุ่ม B · telemetry · security · upstream · failover › TC-FO-1 V16 Failover: หยุด mock-ai-1 แล้วส่ง 20 ภาพ (30.1s)
+  ✓  2 specs/group-b-upstream.spec.ts:170:3 › กลุ่ม B · telemetry · security · upstream · failover › TC-FO-1 V16 Failover: หยุด mock-ai-1 แล้วส่ง 20 ภาพ (29.8s)
+  ✓  3 specs/group-b-upstream.spec.ts:170:3 › กลุ่ม B · telemetry · security · upstream · failover › TC-FO-1 V16 Failover: หยุด mock-ai-1 แล้วส่ง 20 ภาพ (32.2s)
+
+  3 passed (1.6m)

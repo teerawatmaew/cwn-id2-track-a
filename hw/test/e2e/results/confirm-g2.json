@@ -1,0 +1,209 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/workspace/plans/roadcount-test/work/test/e2e/node_modules/.bin/playwright",
+      "test",
+      "--grep",
+      "TC-G2-1"
+    ],
+    "configFile": "/workspace/plans/roadcount-test/work/test/e2e/playwright.config.ts",
+    "rootDir": "/workspace/plans/roadcount-test/work/test/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/workspace/plans/roadcount-test/work/test/e2e/global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/plans/roadcount-test/work/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/workspace/plans/roadcount-test/work/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/workspace/plans/roadcount-test/work/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/workspace/plans/roadcount-test/work/test/e2e",
+        "snapshotDir": "/workspace/plans/roadcount-test/work/test/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "http://localhost:3430",
+          "viewport": {
+            "width": 960,
+            "height": 540
+          },
+          "screenshot": "on",
+          "video": {
+            "mode": "on",
+            "size": {
+              "width": 960,
+              "height": 540
+            }
+          },
+          "launchOptions": {
+            "chromiumSandbox": false
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/workspace/plans/roadcount-test/work/test/e2e/results/confirm-g2.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "specs/group-b-batch.spec.ts",
+      "file": "specs/group-b-batch.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "กลุ่ม B · การส่งชุด G1–G3",
+          "file": "specs/group-b-batch.spec.ts",
+          "line": 29,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G2-1 G2 ขนาดไฟล์ 5,242,879 · 5,242,880 · 5,242,881 ไบต์",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2635,
+                      "error": {
+                        "message": "Error: c5_b0_t0_sz5242880.jpg status\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"OK\"\u001b[39m\nReceived: \u001b[31m\"ERROR\"\u001b[39m",
+                        "stack": "Error: c5_b0_t0_sz5242880.jpg status\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"OK\"\u001b[39m\nReceived: \u001b[31m\"ERROR\"\u001b[39m\n    at /workspace/plans/roadcount-test/work/test/e2e/specs/group-b-batch.spec.ts:53:70",
+                        "location": {
+                          "file": "/workspace/plans/roadcount-test/work/test/e2e/specs/group-b-batch.spec.ts",
+                          "column": 70,
+                          "line": 53
+                        },
+                        "snippet": " \u001b[90m 51 |\u001b[39m     \u001b[36mconst\u001b[39m rows \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m waitAllFinal(page\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 52 |\u001b[39m     expect(rows\u001b[33m.\u001b[39mmap((row) \u001b[33m=>\u001b[39m row\u001b[33m.\u001b[39mitem)\u001b[33m.\u001b[39msort())\u001b[33m.\u001b[39mtoEqual([\u001b[32m'c5_b0_t0_sz5242879.jpg'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'c5_b0_t0_sz5242880.jpg'\u001b[39m])\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 53 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m row \u001b[36mof\u001b[39m rows) expect(row\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m`${row.item} status`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m'OK'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 54 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 55 |\u001b[39m\n \u001b[90m 56 |\u001b[39m   test(\u001b[32m'TC-G2-2 G2 ชนิดไฟล์จาก magic bytes · ปฏิเสธทั้งชุด (atomic)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/workspace/plans/roadcount-test/work/test/e2e/specs/group-b-batch.spec.ts",
+                            "column": 70,
+                            "line": 53
+                          },
+                          "message": "Error: c5_b0_t0_sz5242880.jpg status\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"OK\"\u001b[39m\nReceived: \u001b[31m\"ERROR\"\u001b[39m\n\n  51 |     const rows = await waitAllFinal(page, 2);\n  52 |     expect(rows.map((row) => row.item).sort()).toEqual(['c5_b0_t0_sz5242879.jpg', 'c5_b0_t0_sz5242880.jpg']);\n> 53 |     for (const row of rows) expect(row.status, `${row.item} status`).toBe('OK');\n     |                                                                      ^\n  54 |   });\n  55 |\n  56 |   test('TC-G2-2 G2 ชนิดไฟล์จาก magic bytes · ปฏิเสธทั้งชุด (atomic)', async ({ page }) => {\n    at /workspace/plans/roadcount-test/work/test/e2e/specs/group-b-batch.spec.ts:53:70"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T13:19:51.867Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-batch-กลุ่ม--8d904--5-242-880-·-5-242-881-ไบต์/test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-batch-กลุ่ม--8d904--5-242-880-·-5-242-881-ไบต์/video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-batch-กลุ่ม--8d904--5-242-880-·-5-242-881-ไบต์/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/workspace/plans/roadcount-test/work/test/e2e/specs/group-b-batch.spec.ts",
+                        "column": 70,
+                        "line": 53
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "45b6a19bea73f497b113-0996cfa08ee5a9bfea15",
+              "file": "specs/group-b-batch.spec.ts",
+              "line": 46,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-12T13:19:51.328Z",
+    "duration": 3346.686,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

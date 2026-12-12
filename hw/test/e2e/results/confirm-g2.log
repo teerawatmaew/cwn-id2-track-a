@@ -1,0 +1,40 @@
+npm notice run npx
+npm notice run 'playwright' test --grep TC-G2-1
+
+Running 1 test using 1 worker
+
+(node:39513) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 specs/group-b-batch.spec.ts:46:3 › กลุ่ม B · การส่งชุด G1–G3 › TC-G2-1 G2 ขนาดไฟล์ 5,242,879 · 5,242,880 · 5,242,881 ไบต์ (2.6s)
+
+
+  1) specs/group-b-batch.spec.ts:46:3 › กลุ่ม B · การส่งชุด G1–G3 › TC-G2-1 G2 ขนาดไฟล์ 5,242,879 · 5,242,880 · 5,242,881 ไบต์ 
+
+    Error: c5_b0_t0_sz5242880.jpg status
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "OK"
+    Received: "ERROR"
+
+      51 |     const rows = await waitAllFinal(page, 2);
+      52 |     expect(rows.map((row) => row.item).sort()).toEqual(['c5_b0_t0_sz5242879.jpg', 'c5_b0_t0_sz5242880.jpg']);
+    > 53 |     for (const row of rows) expect(row.status, `${row.item} status`).toBe('OK');
+         |                                                                      ^
+      54 |   });
+      55 |
+      56 |   test('TC-G2-2 G2 ชนิดไฟล์จาก magic bytes · ปฏิเสธทั้งชุด (atomic)', async ({ page }) => {
+        at /workspace/plans/roadcount-test/work/test/e2e/specs/group-b-batch.spec.ts:53:70
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/specs-group-b-batch-กลุ่ม--8d904--5-242-880-·-5-242-881-ไบต์/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/specs-group-b-batch-กลุ่ม--8d904--5-242-880-·-5-242-881-ไบต์/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/specs-group-b-batch-กลุ่ม--8d904--5-242-880-·-5-242-881-ไบต์/error-context.md
+
+  1 failed
+    specs/group-b-batch.spec.ts:46:3 › กลุ่ม B · การส่งชุด G1–G3 › TC-G2-1 G2 ขนาดไฟล์ 5,242,879 · 5,242,880 · 5,242,881 ไบต์ 

@@ -1,0 +1,7 @@
+{"config":"failover","n":2,"run":1,"level_start":"2026-12-12T13:00:00Z","t_start":"2026-12-12T13:00:05Z","t_end":"2026-12-12T13:00:05.100Z","status":200,"error":null}
+{"config":"failover","n":2,"run":1,"level_start":"2026-12-12T13:00:00Z","t_start":"2026-12-12T13:00:29.900Z","t_end":"2026-12-12T13:00:30Z","status":500,"error":"synthetic"}
+{"config":"failover","n":2,"run":1,"level_start":"2026-12-12T13:00:00Z","t_start":"2026-12-12T13:00:30Z","t_end":"2026-12-12T13:00:30.100Z","status":500,"error":"synthetic"}
+{"config":"failover","n":2,"run":1,"level_start":"2026-12-12T13:00:00Z","t_start":"2026-12-12T13:00:39.900Z","t_end":"2026-12-12T13:00:40Z","status":500,"error":"synthetic"}
+{"config":"failover","n":2,"run":1,"level_start":"2026-12-12T13:00:00Z","t_start":"2026-12-12T13:00:45Z","t_end":"2026-12-12T13:00:45.100Z","status":200,"error":null}
+{"config":"failover","n":2,"run":1,"level_start":"2026-12-12T13:00:00Z","t_start":"2026-12-12T13:01:29Z","t_end":"2026-12-12T13:01:29.100Z","status":200,"error":null}
+{"config":"failover","n":2,"run":1,"level_start":"2026-12-12T13:00:00Z","t_start":"2026-12-12T13:00:40Z","t_end":"2026-12-12T13:00:40.100Z","status":500,"error":"at boundary"}

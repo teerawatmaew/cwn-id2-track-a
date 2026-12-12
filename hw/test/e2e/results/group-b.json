@@ -1,0 +1,764 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/workspace/plans/roadcount-test/work/test/e2e/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "test/e2e/playwright.config.ts",
+      "specs/group-b-"
+    ],
+    "configFile": "/workspace/plans/roadcount-test/work/test/e2e/playwright.config.ts",
+    "rootDir": "/workspace/plans/roadcount-test/work/test/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/workspace/plans/roadcount-test/work/test/e2e/global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/plans/roadcount-test/work/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/workspace/plans/roadcount-test/work/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/workspace/plans/roadcount-test/work/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/workspace/plans/roadcount-test/work/test/e2e",
+        "snapshotDir": "/workspace/plans/roadcount-test/work/test/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "http://localhost:3430",
+          "viewport": {
+            "width": 960,
+            "height": 540
+          },
+          "screenshot": "on",
+          "video": {
+            "mode": "on",
+            "size": {
+              "width": 960,
+              "height": 540
+            }
+          },
+          "launchOptions": {
+            "chromiumSandbox": false
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/workspace/plans/roadcount-test/work/test/e2e/results/group-b.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "specs/group-b-batch.spec.ts",
+      "file": "specs/group-b-batch.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "กลุ่ม B · การส่งชุด G1–G3",
+          "file": "specs/group-b-batch.spec.ts",
+          "line": 29,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G1-1 G1 ขนาดชุด 0 · 1 · 2 · 29 · 30 · 31",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5192,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:22:06.522Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-batch-กลุ่ม--fdef5-ุด-0-·-1-·-2-·-29-·-30-·-31/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-batch-กลุ่ม--fdef5-ุด-0-·-1-·-2-·-29-·-30-·-31/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "45b6a19bea73f497b113-4af6ccff3378c4ecdeac",
+              "file": "specs/group-b-batch.spec.ts",
+              "line": 36,
+              "column": 3
+            },
+            {
+              "title": "TC-G2-1 G2 ขนาดไฟล์ 5,242,879 · 5,242,880 · 5,242,881 ไบต์",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2505,
+                      "error": {
+                        "message": "Error: c5_b0_t0_sz5242880.jpg status\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"OK\"\u001b[39m\nReceived: \u001b[31m\"ERROR\"\u001b[39m",
+                        "stack": "Error: c5_b0_t0_sz5242880.jpg status\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"OK\"\u001b[39m\nReceived: \u001b[31m\"ERROR\"\u001b[39m\n    at /workspace/plans/roadcount-test/work/test/e2e/specs/group-b-batch.spec.ts:53:70",
+                        "location": {
+                          "file": "/workspace/plans/roadcount-test/work/test/e2e/specs/group-b-batch.spec.ts",
+                          "column": 70,
+                          "line": 53
+                        },
+                        "snippet": "  51 |     const rows = await waitAllFinal(page, 2);\n  52 |     expect(rows.map((row) => row.item).sort()).toEqual(['c5_b0_t0_sz5242879.jpg', 'c5_b0_t0_sz5242880.jpg']);\n> 53 |     for (const row of rows) expect(row.status, `${row.item} status`).toBe('OK');\n     |                                                                      ^\n  54 |   });\n  55 |\n  56 |   test('TC-G2-2 G2 ชนิดไฟล์จาก magic bytes · ปฏิเสธทั้งชุด (atomic)', async ({ page }) => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/workspace/plans/roadcount-test/work/test/e2e/specs/group-b-batch.spec.ts",
+                            "column": 70,
+                            "line": 53
+                          },
+                          "message": "Error: c5_b0_t0_sz5242880.jpg status\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"OK\"\u001b[39m\nReceived: \u001b[31m\"ERROR\"\u001b[39m\n\n  51 |     const rows = await waitAllFinal(page, 2);\n  52 |     expect(rows.map((row) => row.item).sort()).toEqual(['c5_b0_t0_sz5242879.jpg', 'c5_b0_t0_sz5242880.jpg']);\n> 53 |     for (const row of rows) expect(row.status, `${row.item} status`).toBe('OK');\n     |                                                                      ^\n  54 |   });\n  55 |\n  56 |   test('TC-G2-2 G2 ชนิดไฟล์จาก magic bytes · ปฏิเสธทั้งชุด (atomic)', async ({ page }) => {\n    at /workspace/plans/roadcount-test/work/test/e2e/specs/group-b-batch.spec.ts:53:70"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:22:11.806Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-batch-กลุ่ม--8d904--5-242-880-·-5-242-881-ไบต์/test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-batch-กลุ่ม--8d904--5-242-880-·-5-242-881-ไบต์/video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-batch-กลุ่ม--8d904--5-242-880-·-5-242-881-ไบต์/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/workspace/plans/roadcount-test/work/test/e2e/specs/group-b-batch.spec.ts",
+                        "column": 70,
+                        "line": 53
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "45b6a19bea73f497b113-0996cfa08ee5a9bfea15",
+              "file": "specs/group-b-batch.spec.ts",
+              "line": 46,
+              "column": 3
+            },
+            {
+              "title": "TC-G2-2 G2 ชนิดไฟล์จาก magic bytes · ปฏิเสธทั้งชุด (atomic)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1328,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:22:14.707Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-batch-กลุ่ม--74cd3-tes-·-ปฏิเสธทั้งชุด-atomic-/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-batch-กลุ่ม--74cd3-tes-·-ปฏิเสธทั้งชุด-atomic-/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "45b6a19bea73f497b113-2a5e0cd2724dda47f7ce",
+              "file": "specs/group-b-batch.spec.ts",
+              "line": 56,
+              "column": 3
+            },
+            {
+              "title": "TC-G3-1 G3 ชุดด่วน 4 · 5 · 6 และ data-urgent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2502,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:22:16.130Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-batch-กลุ่ม--b4a36-น-4-·-5-·-6-และ-data-urgent/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-batch-กลุ่ม--b4a36-น-4-·-5-·-6-และ-data-urgent/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "45b6a19bea73f497b113-753a6de58df6314c118a",
+              "file": "specs/group-b-batch.spec.ts",
+              "line": 67,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "specs/group-b-queue.spec.ts",
+      "file": "specs/group-b-queue.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "กลุ่ม B · คิว Dispatcher G4–G6",
+          "file": "specs/group-b-queue.spec.ts",
+          "line": 30,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-G4-1 G4 ลำดับ 4 : 1 (V9) และกรณีไม่มีปกติรอ · สถานะ Outbox ก่อนหยิบ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5135,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:22:18.657Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-queue-กลุ่ม--3e1fe-ิรอ-·-สถานะ-Outbox-ก่อนหยิบ/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-queue-กลุ่ม--3e1fe-ิรอ-·-สถานะ-Outbox-ก่อนหยิบ/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c1171bb838dd0c443bc2-9021af3db1091025bfbc",
+              "file": "specs/group-b-queue.spec.ts",
+              "line": 39,
+              "column": 3
+            },
+            {
+              "title": "TC-G5-1 G5 ลองซ้ำ ≤ 3 ครั้ง: ok · fail2 · poison · ส่ง poison ซ้ำ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4154,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:22:23.811Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-queue-กลุ่ม--1563b-2-·-poison-·-ส่ง-poison-ซ้ำ/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-queue-กลุ่ม--1563b-2-·-poison-·-ส่ง-poison-ซ้ำ/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c1171bb838dd0c443bc2-7006d271bf4eb0ccfe80",
+              "file": "specs/group-b-queue.spec.ts",
+              "line": 98,
+              "column": 3
+            },
+            {
+              "title": "TC-G6-1 G6 คิวปกติ 199 · 200 · 201 → 429 Retry-After: 60 · ด่วนยังรับ (V11)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2429,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:22:27.977Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-queue-กลุ่ม--6cffa--After-60-·-ด่วนยังรับ-V11-/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-queue-กลุ่ม--6cffa--After-60-·-ด่วนยังรับ-V11-/video.webm"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-queue-กลุ่ม--6cffa--After-60-·-ด่วนยังรับ-V11-/test-finished-2.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c1171bb838dd0c443bc2-f3beafd9659db3b4f8da",
+              "file": "specs/group-b-queue.spec.ts",
+              "line": 134,
+              "column": 3
+            },
+            {
+              "title": "TC-G6-2 G6 สูตร Retry-After ที่ส่วนเกิน 8 · 9 · 16 · 17",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2115,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:22:30.421Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-queue-กลุ่ม--457b6-ที่ส่วนเกิน-8-·-9-·-16-·-17/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-queue-กลุ่ม--457b6-ที่ส่วนเกิน-8-·-9-·-16-·-17/video.webm"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-queue-กลุ่ม--457b6-ที่ส่วนเกิน-8-·-9-·-16-·-17/test-finished-2.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c1171bb838dd0c443bc2-b0e3561ed79a9c71f3da",
+              "file": "specs/group-b-queue.spec.ts",
+              "line": 173,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "specs/group-b-upstream.spec.ts",
+      "file": "specs/group-b-upstream.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "กลุ่ม B · telemetry · security · upstream · failover",
+          "file": "specs/group-b-upstream.spec.ts",
+          "line": 34,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-TEL-1 /telemetry นับคิวปกติสด · อัปเดตเอง · ชื่อ upstream ตรง X-Upstream",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "Q-1",
+                      "description": "upstream-row ใช้ชื่อ mock-ai-0, mock-ai-1 ไม่ใช่ ip:port (ไม่นับเป็น fail)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5814,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:22:32.556Z",
+                      "annotations": [
+                        {
+                          "type": "Q-1",
+                          "description": "upstream-row ใช้ชื่อ mock-ai-0, mock-ai-1 ไม่ใช่ ip:port (ไม่นับเป็น fail)"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-upstream-กลุ-5865d-ื่อ-upstream-ตรง-X-Upstream/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-upstream-กลุ-5865d-ื่อ-upstream-ตรง-X-Upstream/video.webm"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-upstream-กลุ-5865d-ื่อ-upstream-ตรง-X-Upstream/test-finished-2.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "37b4bdcf34448d52a130-79d339332a7d0f527ade",
+              "file": "specs/group-b-upstream.spec.ts",
+              "line": 43,
+              "column": 3
+            },
+            {
+              "title": "TC-SEC-1 NGINX ตรวจ Authorization: Bearer · X-Request-Id/X-Upstream ตรงกับล็อกและแถวผล",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2762,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:22:38.383Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-upstream-กลุ-50b0d-Upstream-ตรงกับล็อกและแถวผล/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-upstream-กลุ-50b0d-Upstream-ตรงกับล็อกและแถวผล/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "37b4bdcf34448d52a130-db973ecc099458ea3da1",
+              "file": "specs/group-b-upstream.spec.ts",
+              "line": 93,
+              "column": 3
+            },
+            {
+              "title": "TC-LB-1 V15 กระจาย 2 upstream + ความเร็วชุด 30 ภาพ ≤ 60 วินาที",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4211,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:22:41.155Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-upstream-กลุ-966a9-มเร็วชุด-30-ภาพ-≤-60-วินาที/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-upstream-กลุ-966a9-มเร็วชุด-30-ภาพ-≤-60-วินาที/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "37b4bdcf34448d52a130-bef020fe82562cc96dec",
+              "file": "specs/group-b-upstream.spec.ts",
+              "line": 132,
+              "column": 3
+            },
+            {
+              "title": "TC-FO-1 V16 Failover: หยุด mock-ai-1 แล้วส่ง 20 ภาพ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 32029,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T12:22:45.380Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-upstream-กลุ-2ab58-ุด-mock-ai-1-แล้วส่ง-20-ภาพ/test-finished-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-b-upstream-กลุ-2ab58-ุด-mock-ai-1-แล้วส่ง-20-ภาพ/video.webm"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "37b4bdcf34448d52a130-e159db5bec007fccec9c",
+              "file": "specs/group-b-upstream.spec.ts",
+              "line": 170,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-12T12:22:06.125Z",
+    "duration": 71361.686,
+    "expected": 11,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

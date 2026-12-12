@@ -1,0 +1,26 @@
+{
+  "slo": {
+    "p95_ms": 500.0,
+    "error_rate_pct_lt": 1.0
+  },
+  "track": "A",
+  "c1": {
+    "capacity": 0,
+    "levels": []
+  },
+  "c2": {
+    "capacity": 0,
+    "levels": []
+  },
+  "c3": {
+    "capacity": 0,
+    "levels": []
+  },
+  "failover": {
+    "n_users": 2,
+    "errors_0_30": 1,
+    "errors_30_40": 2,
+    "errors_40_90": 1,
+    "pass": false
+  }
+}

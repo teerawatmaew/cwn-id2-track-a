@@ -1,0 +1,20 @@
+[
+ {
+  "id": "R05",
+  "title": "แก้ TC-FO-1 ที่ไม่คงที่ + รันชุดเต็ม 3 รอบ + GIF + TEST-REPORT รอบ 3 (D4)",
+  "skill": "cyolo",
+  "depends_on": [],
+  "output": "test/TEST-REPORT.md",
+  "done": "fo1-x5.json ผ่าน 5/5 · ทุก TC ใน TEST-PLAN.md มีผลใน TEST-REPORT.md และมี GIF ตามเพดาน · จำนวนในรายงานตรงกับ results.json repeat-2.json repeat-3.json · ผลรอบ 2 อยู่ใน test/evidence/round2/"
+ },
+ {
+  "id": "R06",
+  "title": "ล่าบั๊กกับเว็บ BUG_MODE=1 รอบ 3 แบบไม่ดูเฉลย (D5)",
+  "skill": "yolo",
+  "depends_on": [
+   "R05"
+  ],
+  "output": "test/BUG-HUNT.md",
+  "done": "results-bugmode.json และ run-bugmode.log มีจริง · BUG-HUNT.md มี TC ที่จับได้ตรงกับ compare.json · ผลรอบ 2 อยู่ใน test/evidence/round2/ · results.json ของโหมดปกติไม่ถูกเขียนทับ · เว็บกลับเป็น BUG_MODE=0 และ smoke ผ่าน"
+ }
+]

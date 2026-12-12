@@ -1,0 +1,40 @@
+[
+ {
+  "id": "R01",
+  "title": "ปรับ Test Plan ตามผลรอบ 1 (TC-AI-3 · TC-G8-1)",
+  "skill": "yolo",
+  "depends_on": [],
+  "output": "test/TEST-PLAN.md",
+  "done": "TC-AI-3 และ TC-G8-1 มีผลที่คาดใหม่ตามรายละเอียด · ประวัติการแก้มีแถวรอบ 2 · เกณฑ์ D2 ยังครบ"
+ },
+ {
+  "id": "R02",
+  "title": "แก้สคริปต์ TC-AI-3 · TC-G8-1 ตามแผนรอบ 2",
+  "skill": "cyolo",
+  "depends_on": [
+   "R01"
+  ],
+  "output": "test/e2e/NOTES-R2.md",
+  "done": "TC-AI-3 · TC-G8-1 · TC-G2-1 รันแล้วไม่มีข้อที่ล้มเพราะสคริปต์ · NOTES-R2.md สรุปผล 3 ข้อ"
+ },
+ {
+  "id": "R03",
+  "title": "รันทุก TC 3 รอบ + GIF + TEST-REPORT.md รอบ 2 (D4)",
+  "skill": "cyolo",
+  "depends_on": [
+   "R02"
+  ],
+  "output": "test/TEST-REPORT.md",
+  "done": "ทุก TC ใน TEST-PLAN.md มีผลใน TEST-REPORT.md และมี GIF < 3,000,000 ไบต์ ≤ 20 วินาที · จำนวนในรายงานตรงกับ results.json repeat-2.json repeat-3.json · ทุกข้อที่ไม่ผ่าน (รวมของรอบ 1) มีการจัดสาเหตุพร้อมหลักฐาน"
+ },
+ {
+  "id": "R04",
+  "title": "ล่าบั๊กกับเว็บ BUG_MODE=1 รอบ 2 แบบไม่ดูเฉลย (D5)",
+  "skill": "yolo",
+  "depends_on": [
+   "R03"
+  ],
+  "output": "test/BUG-HUNT.md",
+  "done": "results-bugmode.json และ run-bugmode.log มีจริง · BUG-HUNT.md มี TC ที่จับได้ตรงกับ compare.json · test/e2e/results/results.json ยังเป็นผลชุดเต็มของ R03 · เว็บกลับเป็น BUG_MODE=0 และ smoke ผ่าน"
+ }
+]

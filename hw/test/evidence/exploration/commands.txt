@@ -1,0 +1,65 @@
+# reset: curl -s -X POST localhost:3430/api/test/reset -H 'X-Test-Key: hw-test-key'  (ก่อนเริ่มแต่ละ Charter)
+[CH-1] playwright-cli -s=s1 open http://localhost:3430/login
+[CH-1] playwright-cli -s=s1 fill [data-testid=login-username] staff1
+[CH-1] playwright-cli -s=s1 fill [data-testid=login-password] Hw-test-pass
+[CH-1] playwright-cli -s=s1 click [data-testid=login-submit]
+[CH-1] playwright-cli -s=s1 goto http://localhost:3430/submit
+[CH-1] playwright-cli -s=s1 snapshot
+[CH-1] playwright-cli -s=s1 click [data-testid=submit-files]
+[CH-1] playwright-cli -s=s1 upload /workspace/plans/roadcount-test/work/test/fixtures/files/c15_b0_t0.jpg
+[CH-1] playwright-cli -s=s1 click [data-testid=submit-send]
+[CH-1] playwright-cli -s=s1 goto http://localhost:3430/results
+[CH-1] playwright-cli -s=s1 eval Array.from(document.querySelectorAll('[data-testid=result-row]')).map(r=>[...r.attributes].map(a=>a.name+'='+a.value).join(' '))
+[CH-1] playwright-cli run-code --filename test/evidence/exploration/submit_each.js  # FILES=['c16_b0_t0.jpg','c17_b0_t0.jpg','c30_b0_t0.jpg','c31_b0_t0.jpg','c32_b0_t0.jpg','c7_b3_t0.jpg','c6_b4_t0.jpg','c5_b5_t0.jpg','c9_b0_t7.jpg','c8_b0_t8.jpg','c7_b0_t9.jpg','c5_b0_t0_s319.jpg','c5_b0_t0_s320.jpg','c5_b0_t0_s321.jpg','c2_b0_t8_s319.jpg','photo.jpg','c1000_b0_t0.jpg','c16_b0_t0_a.jpg','c0_b0_t0.jpg','c0_b1_t0.jpg','c5_b0_t0_p319.jpg','c5_b0_t0_p320.jpg','c5_b0_t0_s319.png','c2_b0_t8.jpg','c11_b10_t10.jpg']
+[CH-1] playwright-cli run-code --filename test/evidence/exploration/read_rows.js
+[CH-1] playwright-cli -s=s1 screenshot --filename=test/evidence/exploration/CH-1.png --full-page
+[CH-1] playwright-cli -s=s1 eval document.querySelector('[data-testid=build-stamp]')?.textContent
+[CH-2] reset
+[CH-2] playwright-cli run-code --filename test/evidence/exploration/submit_batches.js  # G1: 0/1/2/29/30/31 ภาพ
+[CH-2] playwright-cli run-code --filename test/evidence/exploration/submit_batches.js  # G1: 0/1/2/29/30/31 ภาพ (สร้างด้วย mk.py)
+[CH-2] runcases.sh G2 (ขนาดพอดีไบต์/PNG/ปลอม/GIF) และ G3 (ด่วน 4/5/6)
+[CH-2] reset + dispatcher paused (curl)
+[CH-2] G6: เติมคิวปกติ 199 → 200 → 201 (staff1 ด้วย s1, staff2 ด้วย s2)
+[CH-2] playwright-cli -s=s2 open http://localhost:3430/login
+[CH-2] playwright-cli -s=s2 fill [data-testid=login-username] staff2
+[CH-2] playwright-cli -s=s2 fill [data-testid=login-password] Hw-test-pass
+[CH-2] playwright-cli -s=s2 click [data-testid=login-submit]
+[CH-2] playwright-cli -s=s1 goto http://localhost:3430/telemetry
+[CH-2] playwright-cli -s=s1 eval document.querySelector('[data-testid=telemetry-pending]')?.textContent
+[CH-2] playwright-cli -s=s3 open http://localhost:3430/login
+[CH-2] playwright-cli -s=s3 fill [data-testid=login-username] admin1
+[CH-2] playwright-cli -s=s3 fill [data-testid=login-password] Hw-test-pass
+[CH-2] playwright-cli -s=s3 click [data-testid=login-submit]
+[CH-2] playwright-cli -s=s3 goto http://localhost:3430/telemetry
+[CH-2] playwright-cli -s=s3 eval document.querySelector('[data-testid=telemetry-pending]')?.textContent
+[CH-2] playwright-cli -s=s3 screenshot --filename=test/evidence/exploration/CH-2.png
+[CH-2] reset+pause; G6 Retry-After: เติม 200 แล้วส่ง n=8,9,16,17
+[CH-3] reset+pause; G4: n01..n10, u01..u05, u06..u10 แล้ว resume (curl dispatcher paused:false)
+[CH-3] reset; G5 ok/fail2/poison + poison ซ้ำ; V15 lb01..lb30; telemetry admin1
+[CH-3] playwright-cli -s=s3 goto http://localhost:3430/telemetry
+[CH-3] playwright-cli -s=s3 eval ({pending: document.querySelector('[data-testid=telemetry-pending]')?.textContent, up: [...document.querySelectorAll('[data-testid=upstream-row]')].map(r=>r.getAttribute('data-upstream')+' '+r.getAttribute('data-state')+' '+r.getAttribute('data-count'))})
+[CH-3] playwright-cli -s=s3 screenshot --filename=test/evidence/exploration/CH-3.png
+[CH-4] reset; สิทธิ์: เข้าทุกหน้าด้วย 4 บัญชี; login ผิด
+[CH-4] playwright-cli -s=s4 open http://localhost:3430/login
+[CH-4] playwright-cli -s=s4 fill [data-testid=login-username] reviewer1
+[CH-4] playwright-cli -s=s4 fill [data-testid=login-password] Hw-test-pass
+[CH-4] playwright-cli -s=s4 click [data-testid=login-submit]
+[CH-4] playwright-cli -s=s1 run-code --filename test/evidence/exploration/access.js
+[CH-4] playwright-cli -s=s2 run-code --filename test/evidence/exploration/access.js
+[CH-4] playwright-cli -s=s3 run-code --filename test/evidence/exploration/access.js
+[CH-4] playwright-cli -s=s4 run-code --filename test/evidence/exploration/access.js
+[CH-4] playwright-cli -s=s4 run-code --filename test/evidence/exploration/override.js  # เหตุผล 9 / 10(trim) / 11 ตัวอักษร
+[CH-4] (ต่อ) พิมพ์เหตุผล '  1234567890  ' ในกล่องที่ค้างอยู่ แล้วกดบันทึก ตามด้วยแถว WARN ถัดไปกับ 'นับรถบัสเกิน'
+[CH-4] staff1: override-open count + POST /api/items/:id/override ; admin1 POST /api/submit ; override-history ; login ผิด
+[CH-4] playwright-cli -s=s4 screenshot --filename=test/evidence/exploration/CH-4.png
+[CH-4] playwright-cli -s=s5 : login hw-test-pass / staff9 / ไม่ล็อกอินแล้วเข้า /results
+[CH-5] reset; G9 ข้อมูล U1 (7/2/1/3/1) และ U2 (INVALID1+ERROR1)
+[CH-5] playwright-cli -s=s4 run-code --filename test/evidence/exploration/report.js
+[CH-5] export CSV ด้วย run-code (waitForEvent download) ที่ s4
+[CH-5] playwright-cli -s=s4 screenshot --filename=test/evidence/exploration/CH-5.png
+[CH-5] override.js แก้ WARN 1 แถวเป็น OK แล้วอ่าน report.js ซ้ำ
+[CH-5] reset; G10 OK 51 + WARN 22
+[CH-5] reset; G10 OK 7 + WARN 3
+[CH-5] reset; G10 OK 47 + WARN 20
+[CH-5] reset; G10 OK 1 + WARN 15
+# ปิดเบราว์เซอร์: playwright-cli -s=s1..s5 close

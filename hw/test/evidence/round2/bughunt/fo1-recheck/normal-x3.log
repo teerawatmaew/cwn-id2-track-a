@@ -1,0 +1,41 @@
+npm notice run npx
+npm notice run 'playwright' test -g TC-FO-1 --repeat-each 3 --output /tmp/fo1-out
+
+Running 3 tests using 1 worker
+
+  ✓  1 specs/group-b-upstream.spec.ts:170:3 › กลุ่ม B · telemetry · security · upstream · failover › TC-FO-1 V16 Failover: หยุด mock-ai-1 แล้วส่ง 20 ภาพ (30.1s)
+  ✓  2 specs/group-b-upstream.spec.ts:170:3 › กลุ่ม B · telemetry · security · upstream · failover › TC-FO-1 V16 Failover: หยุด mock-ai-1 แล้วส่ง 20 ภาพ (32.2s)
+  ✘  3 specs/group-b-upstream.spec.ts:170:3 › กลุ่ม B · telemetry · security · upstream · failover › TC-FO-1 V16 Failover: หยุด mock-ai-1 แล้วส่ง 20 ภาพ (20.1s)
+
+
+  1) specs/group-b-upstream.spec.ts:170:3 › กลุ่ม B · telemetry · security · upstream · failover › TC-FO-1 V16 Failover: หยุด mock-ai-1 แล้วส่ง 20 ภาพ 
+
+    Error: หลังเปิดคืน 2 upstream
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 1
+
+      212 |     const after = await waitAllFinal(page, 2);
+      213 |     for (const row of after) expect(row.status).toBe('OK');
+    > 214 |     expect(new Set(after.map((row) => row.upstream)).size, 'หลังเปิดคืน 2 upstream').toBe(2);
+          |                                                                                      ^
+      215 |   });
+      216 | });
+      217 |
+        at /workspace/plans/roadcount-test/work/test/e2e/specs/group-b-upstream.spec.ts:214:86
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../tmp/fo1-out/specs-group-b-upstream-กลุ-2ab58-ุด-mock-ai-1-แล้วส่ง-20-ภาพ-repeat2/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../../../../../../tmp/fo1-out/specs-group-b-upstream-กลุ-2ab58-ุด-mock-ai-1-แล้วส่ง-20-ภาพ-repeat2/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../tmp/fo1-out/specs-group-b-upstream-กลุ-2ab58-ุด-mock-ai-1-แล้วส่ง-20-ภาพ-repeat2/error-context.md
+
+  1 failed
+    specs/group-b-upstream.spec.ts:170:3 › กลุ่ม B · telemetry · security · upstream · failover › TC-FO-1 V16 Failover: หยุด mock-ai-1 แล้วส่ง 20 ภาพ 
+  2 passed (1.4m)

@@ -1,0 +1,28 @@
+▶ run roadcount-test2-20261212-133255 · run directory /workspace/.agent-team/roadcount-test2-20261212-133255
+· บัญชีที่อนุญาต: cyolo2, yolo1
+· ใช้ผลตรวจความพร้อม (เรียกจริง) จาก cache ≤10 นาที: cyolo2=พร้อม@20:33:02, yolo1=พร้อม@20:33:04
+· แผน: R01→yolo1, R02→cyolo2, R03→cyolo2, R04→yolo1
+▶ R01 → yolo1 (sonnet/medium)
+✔ R01 ← yolo1 38.1s in=8 out=4075 
+▶ R02 → cyolo2 (gpt-6-luna/high)
+✔ R02 ← cyolo2 430.9s in=3268811 out=12234 
+▶ R03 → cyolo2 (gpt-6-luna/high)
+✔ R03 ← cyolo2 2068.6s in=13137637 out=38406 
+▶ R04 → yolo1 (sonnet/medium)
+✔ R04 ← yolo1 289.9s in=18 out=5698 
+
+## สรุป run roadcount-test2-20261212-133255
+run directory: /workspace/.agent-team/roadcount-test2-20261212-133255
+
+| งาน | บัญชี | รุ่น/effort | เวลา s | input tokens | output tokens | สถานะ |
+|---|---|---|---|---|---|---|
+| R01 | yolo1 | sonnet/medium | 38.1 | 8 | 4075 | ok |
+| R02 | cyolo2 | gpt-6-luna/high | 430.9 | 3268811 | 12234 | ok |
+| R03 | cyolo2 | gpt-6-luna/high | 2068.6 | 13137637 | 38406 | ok |
+| R04 | yolo1 | sonnet/medium | 290.0 | 18 | 5698 | ok |
+
+โควตาของบัญชีที่ใช้:
+| บัญชี | โควตาล่าสุด |
+|---|---|
+| cyolo2 | week 28% (ข้อมูล 2026-12-12 08:57) |
+| yolo1 | session 44% · week 49% (ข้อมูล 2026-12-12 21:20) |

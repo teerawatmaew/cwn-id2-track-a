@@ -1,0 +1,1538 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/workspace/plans/roadcount-test/work/test/e2e/node_modules/.bin/playwright",
+      "test",
+      "specs/group-c-access-report.spec.ts",
+      "specs/group-c-ai-cli.spec.ts"
+    ],
+    "configFile": "/workspace/plans/roadcount-test/work/test/e2e/playwright.config.ts",
+    "rootDir": "/workspace/plans/roadcount-test/work/test/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/workspace/plans/roadcount-test/work/test/e2e/global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/plans/roadcount-test/work/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/workspace/plans/roadcount-test/work/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/workspace/plans/roadcount-test/work/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/workspace/plans/roadcount-test/work/test/e2e",
+        "snapshotDir": "/workspace/plans/roadcount-test/work/test/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "http://localhost:3430",
+          "viewport": {
+            "width": 960,
+            "height": 540
+          },
+          "screenshot": "on",
+          "video": {
+            "mode": "on",
+            "size": {
+              "width": 960,
+              "height": 540
+            }
+          },
+          "launchOptions": {
+            "chromiumSandbox": false
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/workspace/plans/roadcount-test/work/test/e2e/results/group-c.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "specs/group-c-access-report.spec.ts",
+      "file": "specs/group-c-access-report.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-LOGIN-1 V1 health · 4 บัญชี · build-stamp · logout",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2395,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T12:59:30.161Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-79e8b-ัญชี-·-build-stamp-·-logout/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-79e8b-ัญชี-·-build-stamp-·-logout/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9b55ed1a54c7712a53d7-4b7a0a86c44adc38207f",
+          "file": "specs/group-c-access-report.spec.ts",
+          "line": 83,
+          "column": 1
+        },
+        {
+          "title": "TC-LOGIN-2 รหัสผิด · ผู้ใช้ไม่มี · ไม่ล็อกอิน",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 976,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T12:59:32.656Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-7cf2c--·-ผู้ใช้ไม่มี-·-ไม่ล็อกอิน/test-finished-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-7cf2c--·-ผู้ใช้ไม่มี-·-ไม่ล็อกอิน/test-finished-2.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-7cf2c--·-ผู้ใช้ไม่มี-·-ไม่ล็อกอิน/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9b55ed1a54c7712a53d7-de8b8617f9515c73b880",
+          "file": "specs/group-c-access-report.spec.ts",
+          "line": 97,
+          "column": 1
+        },
+        {
+          "title": "TC-G12-1 แยกเขต: staff2 ซ่อน U1 และ reviewer เห็นทั้งคู่",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4522,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T12:59:33.642Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-b9a8d-U1-และ-reviewer-เห็นทั้งคู่/test-finished-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-b9a8d-U1-และ-reviewer-เห็นทั้งคู่/test-finished-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-b9a8d-U1-และ-reviewer-เห็นทั้งคู่/test-finished-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-b9a8d-U1-และ-reviewer-เห็นทั้งคู่/test-finished-4.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-b9a8d-U1-และ-reviewer-เห็นทั้งคู่/test-finished-5.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-b9a8d-U1-และ-reviewer-เห็นทั้งคู่/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9b55ed1a54c7712a53d7-151a5d8ea9d2ba95532c",
+          "file": "specs/group-c-access-report.spec.ts",
+          "line": 105,
+          "column": 1
+        },
+        {
+          "title": "TC-G12-2 เมทริกซ์สิทธิ์หน้าและ API",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5721,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T12:59:38.176Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-3923a-2-เมทริกซ์สิทธิ์หน้าและ-API/test-finished-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-3923a-2-เมทริกซ์สิทธิ์หน้าและ-API/test-finished-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-3923a-2-เมทริกซ์สิทธิ์หน้าและ-API/test-finished-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-3923a-2-เมทริกซ์สิทธิ์หน้าและ-API/test-finished-4.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-3923a-2-เมทริกซ์สิทธิ์หน้าและ-API/test-finished-6.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-3923a-2-เมทริกซ์สิทธิ์หน้าและ-API/test-finished-8.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-3923a-2-เมทริกซ์สิทธิ์หน้าและ-API/test-finished-5.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-3923a-2-เมทริกซ์สิทธิ์หน้าและ-API/test-finished-7.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-3923a-2-เมทริกซ์สิทธิ์หน้าและ-API/test-finished-9.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-3923a-2-เมทริกซ์สิทธิ์หน้าและ-API/test-finished-10.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-3923a-2-เมทริกซ์สิทธิ์หน้าและ-API/test-finished-11.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-3923a-2-เมทริกซ์สิทธิ์หน้าและ-API/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9b55ed1a54c7712a53d7-ca38f57a63e957281d2b",
+          "file": "specs/group-c-access-report.spec.ts",
+          "line": 116,
+          "column": 1
+        },
+        {
+          "title": "TC-G8-1 G8 เหตุผล 9 · 10 trim · 11 code point และสถานะเดิม",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "history-channel",
+                  "description": "ตรวจ UI/API แล้วไม่พบช่องทางที่มองเห็นสำหรับผู้แก้/เวลา/เหตุผลก่อน-หลัง; จำกัดการตรวจตาม TEST-PLAN"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4147,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T12:59:43.911Z",
+                  "annotations": [
+                    {
+                      "type": "history-channel",
+                      "description": "ตรวจ UI/API แล้วไม่พบช่องทางที่มองเห็นสำหรับผู้แก้/เวลา/เหตุผลก่อน-หลัง; จำกัดการตรวจตาม TEST-PLAN"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-e2b48--11-code-point-และสถานะเดิม/test-finished-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-e2b48--11-code-point-และสถานะเดิม/test-finished-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-e2b48--11-code-point-และสถานะเดิม/test-finished-4.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-e2b48--11-code-point-และสถานะเดิม/test-finished-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-e2b48--11-code-point-และสถานะเดิม/test-finished-5.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-e2b48--11-code-point-และสถานะเดิม/test-finished-6.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-e2b48--11-code-point-และสถานะเดิม/test-finished-7.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-e2b48--11-code-point-และสถานะเดิม/test-finished-8.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-e2b48--11-code-point-และสถานะเดิม/test-finished-9.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-e2b48--11-code-point-และสถานะเดิม/test-finished-10.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-e2b48--11-code-point-และสถานะเดิม/test-finished-11.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-e2b48--11-code-point-และสถานะเดิม/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9b55ed1a54c7712a53d7-8fee1a05a156d9102947",
+          "file": "specs/group-c-access-report.spec.ts",
+          "line": 137,
+          "column": 1
+        },
+        {
+          "title": "TC-G9-1 รายงานรายวัน · ตัวหาร · INVALID/ERROR · วันก่อน",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8386,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T12:59:48.081Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-cdd65-ร-·-INVALID-ERROR-·-วันก่อน/test-finished-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-cdd65-ร-·-INVALID-ERROR-·-วันก่อน/test-finished-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-cdd65-ร-·-INVALID-ERROR-·-วันก่อน/test-finished-4.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-cdd65-ร-·-INVALID-ERROR-·-วันก่อน/test-finished-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-cdd65-ร-·-INVALID-ERROR-·-วันก่อน/test-finished-5.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-cdd65-ร-·-INVALID-ERROR-·-วันก่อน/test-finished-13.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-cdd65-ร-·-INVALID-ERROR-·-วันก่อน/test-finished-6.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-cdd65-ร-·-INVALID-ERROR-·-วันก่อน/test-finished-7.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-cdd65-ร-·-INVALID-ERROR-·-วันก่อน/test-finished-8.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-cdd65-ร-·-INVALID-ERROR-·-วันก่อน/test-finished-10.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-cdd65-ร-·-INVALID-ERROR-·-วันก่อน/test-finished-9.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-cdd65-ร-·-INVALID-ERROR-·-วันก่อน/test-finished-11.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-cdd65-ร-·-INVALID-ERROR-·-วันก่อน/test-finished-12.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-cdd65-ร-·-INVALID-ERROR-·-วันก่อน/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9b55ed1a54c7712a53d7-fafe4771382d064453e7",
+          "file": "specs/group-c-access-report.spec.ts",
+          "line": 152,
+          "column": 1
+        },
+        {
+          "title": "TC-G9-2 รายงานเปลี่ยนตาม override และปัดครึ่งขึ้น",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11362,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T12:59:56.487Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-d7a3a-าม-override-และปัดครึ่งขึ้น/test-finished-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-d7a3a-าม-override-และปัดครึ่งขึ้น/test-finished-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-d7a3a-าม-override-และปัดครึ่งขึ้น/test-finished-4.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-d7a3a-าม-override-และปัดครึ่งขึ้น/test-finished-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-d7a3a-าม-override-และปัดครึ่งขึ้น/test-finished-13.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-d7a3a-าม-override-และปัดครึ่งขึ้น/test-finished-5.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-d7a3a-าม-override-และปัดครึ่งขึ้น/test-finished-7.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-d7a3a-าม-override-และปัดครึ่งขึ้น/test-finished-8.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-d7a3a-าม-override-และปัดครึ่งขึ้น/test-finished-6.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-d7a3a-าม-override-และปัดครึ่งขึ้น/test-finished-10.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-d7a3a-าม-override-และปัดครึ่งขึ้น/test-finished-9.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-d7a3a-าม-override-และปัดครึ่งขึ้น/test-finished-12.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-d7a3a-าม-override-และปัดครึ่งขึ้น/test-finished-11.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-d7a3a-าม-override-และปัดครึ่งขึ้น/test-finished-14.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-d7a3a-าม-override-และปัดครึ่งขึ้น/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9b55ed1a54c7712a53d7-ebb8f8dfdd04a5a93e2a",
+          "file": "specs/group-c-access-report.spec.ts",
+          "line": 161,
+          "column": 1
+        },
+        {
+          "title": "TC-G10-1 สีแดงที่ 69.9 · 70.0 · 70.1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15389,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:00:07.866Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-17a22-สีแดงที่-69-9-·-70-0-·-70-1/test-finished-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-17a22-สีแดงที่-69-9-·-70-0-·-70-1/test-finished-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-17a22-สีแดงที่-69-9-·-70-0-·-70-1/test-finished-14.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-17a22-สีแดงที่-69-9-·-70-0-·-70-1/test-finished-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-17a22-สีแดงที่-69-9-·-70-0-·-70-1/test-finished-4.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-17a22-สีแดงที่-69-9-·-70-0-·-70-1/test-finished-5.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-17a22-สีแดงที่-69-9-·-70-0-·-70-1/test-finished-7.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-17a22-สีแดงที่-69-9-·-70-0-·-70-1/test-finished-6.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-17a22-สีแดงที่-69-9-·-70-0-·-70-1/test-finished-8.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-17a22-สีแดงที่-69-9-·-70-0-·-70-1/test-finished-9.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-17a22-สีแดงที่-69-9-·-70-0-·-70-1/test-finished-10.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-17a22-สีแดงที่-69-9-·-70-0-·-70-1/test-finished-12.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-17a22-สีแดงที่-69-9-·-70-0-·-70-1/test-finished-11.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-17a22-สีแดงที่-69-9-·-70-0-·-70-1/test-finished-13.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-17a22-สีแดงที่-69-9-·-70-0-·-70-1/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9b55ed1a54c7712a53d7-99d1a81a0d979b9d9546",
+          "file": "specs/group-c-access-report.spec.ts",
+          "line": 168,
+          "column": 1
+        },
+        {
+          "title": "TC-G11-1 CSV header, data, and report-row values",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8583,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:00:23.274Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-fc414--data-and-report-row-values/test-finished-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-fc414--data-and-report-row-values/test-finished-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-fc414--data-and-report-row-values/test-finished-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-fc414--data-and-report-row-values/test-finished-5.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-fc414--data-and-report-row-values/test-finished-4.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-fc414--data-and-report-row-values/test-finished-6.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-fc414--data-and-report-row-values/test-finished-7.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-fc414--data-and-report-row-values/test-finished-9.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-fc414--data-and-report-row-values/test-finished-8.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-fc414--data-and-report-row-values/test-finished-10.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-fc414--data-and-report-row-values/test-finished-11.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-fc414--data-and-report-row-values/test-finished-12.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-fc414--data-and-report-row-values/test-finished-13.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-fc414--data-and-report-row-values/test-finished-15.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-fc414--data-and-report-row-values/test-finished-14.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-fc414--data-and-report-row-values/test-finished-16.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-fc414--data-and-report-row-values/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9b55ed1a54c7712a53d7-2e37ee580996059db185",
+          "file": "specs/group-c-access-report.spec.ts",
+          "line": 175,
+          "column": 1
+        },
+        {
+          "title": "TC-RES-1 results 301 rows · newest first · complete data · reviewer filter",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 32153,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:00:31.876Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-b762f-lete-data-·-reviewer-filter/test-finished-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-b762f-lete-data-·-reviewer-filter/test-finished-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-b762f-lete-data-·-reviewer-filter/test-finished-4.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-b762f-lete-data-·-reviewer-filter/test-finished-6.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-b762f-lete-data-·-reviewer-filter/test-finished-7.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-b762f-lete-data-·-reviewer-filter/test-finished-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-b762f-lete-data-·-reviewer-filter/test-finished-5.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-b762f-lete-data-·-reviewer-filter/test-finished-8.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-b762f-lete-data-·-reviewer-filter/test-finished-9.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-b762f-lete-data-·-reviewer-filter/test-finished-10.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-b762f-lete-data-·-reviewer-filter/test-finished-15.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-b762f-lete-data-·-reviewer-filter/test-finished-16.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-b762f-lete-data-·-reviewer-filter/test-finished-11.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-b762f-lete-data-·-reviewer-filter/test-finished-12.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-b762f-lete-data-·-reviewer-filter/test-finished-14.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-b762f-lete-data-·-reviewer-filter/test-finished-13.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-access-repor-b762f-lete-data-·-reviewer-filter/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9b55ed1a54c7712a53d7-afdf9d27ba348f268397",
+          "file": "specs/group-c-access-report.spec.ts",
+          "line": 183,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "specs/group-c-ai-cli.spec.ts",
+      "file": "specs/group-c-ai-cli.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-AI-1 FR-15 selftest, compute_metrics และ 10 status edges",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1338,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:01:04.059Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-14eab-metrics-และ-10-status-edges/test-finished-5.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-14eab-metrics-และ-10-status-edges/test-finished-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-14eab-metrics-และ-10-status-edges/test-finished-7.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-14eab-metrics-และ-10-status-edges/test-finished-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-14eab-metrics-และ-10-status-edges/test-finished-4.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-14eab-metrics-และ-10-status-edges/test-finished-8.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-14eab-metrics-และ-10-status-edges/test-finished-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-14eab-metrics-และ-10-status-edges/test-finished-6.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-14eab-metrics-และ-10-status-edges/test-finished-10.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-14eab-metrics-และ-10-status-edges/test-finished-9.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-14eab-metrics-และ-10-status-edges/test-finished-12.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-14eab-metrics-และ-10-status-edges/test-finished-13.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-14eab-metrics-และ-10-status-edges/test-finished-15.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-14eab-metrics-และ-10-status-edges/test-finished-14.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-14eab-metrics-และ-10-status-edges/test-finished-16.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-14eab-metrics-และ-10-status-edges/test-finished-11.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-14eab-metrics-และ-10-status-edges/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7b7ad60ece624f456bf1-41ad34662106a0c83bd0",
+          "file": "specs/group-c-ai-cli.spec.ts",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "TC-AI-2 summarize สูตร p95 · error rate · capacity · failover",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1339,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:01:05.416Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-6d2ce--rate-·-capacity-·-failover/test-finished-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-6d2ce--rate-·-capacity-·-failover/test-finished-6.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-6d2ce--rate-·-capacity-·-failover/test-finished-5.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-6d2ce--rate-·-capacity-·-failover/test-finished-7.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-6d2ce--rate-·-capacity-·-failover/test-finished-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-6d2ce--rate-·-capacity-·-failover/test-finished-8.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-6d2ce--rate-·-capacity-·-failover/test-finished-12.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-6d2ce--rate-·-capacity-·-failover/test-finished-9.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-6d2ce--rate-·-capacity-·-failover/test-finished-10.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-6d2ce--rate-·-capacity-·-failover/test-finished-11.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-6d2ce--rate-·-capacity-·-failover/test-finished-13.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-6d2ce--rate-·-capacity-·-failover/test-finished-14.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-6d2ce--rate-·-capacity-·-failover/test-finished-15.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-6d2ce--rate-·-capacity-·-failover/test-finished-4.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-6d2ce--rate-·-capacity-·-failover/test-finished-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-6d2ce--rate-·-capacity-·-failover/test-finished-16.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-6d2ce--rate-·-capacity-·-failover/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7b7ad60ece624f456bf1-8acc78407ceb3c67e2fc",
+          "file": "specs/group-c-ai-cli.spec.ts",
+          "line": 33,
+          "column": 1
+        },
+        {
+          "title": "TC-AI-3 loadgen/eval ยิง NGINX mock และสคริปต์ช่วย",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 14094,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /workspace/plans/roadcount-test/work/test/e2e/specs/group-c-ai-cli.spec.ts:68:506",
+                    "location": {
+                      "file": "/workspace/plans/roadcount-test/work/test/e2e/specs/group-c-ai-cli.spec.ts",
+                      "column": 506,
+                      "line": 68
+                    },
+                    "snippet": " \u001b[90m 66 |\u001b[39m   \u001b[36mconst\u001b[39m access\u001b[33m=\u001b[39mfs\u001b[33m.\u001b[39mreadFileSync(logPath\u001b[33m,\u001b[39m\u001b[32m'utf8'\u001b[39m)\u001b[33m.\u001b[39mslice(logStart)\u001b[33m;\u001b[39m\n \u001b[90m 67 |\u001b[39m   \u001b[36mawait\u001b[39m evidence(page\u001b[33m,\u001b[39m\u001b[32m'TC-AI-3 · loadgen/eval_hidden'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m`python3 ${args.join(' ')}\\npython3 sut/ai/loadgen/summarize.py ...\\npython3 sut/ai/eval/eval_hidden.py --model trained ...`\u001b[39m\u001b[33m,\u001b[39m[load\u001b[33m,\u001b[39msummary\u001b[33m,\u001b[39mevalResult\u001b[33m,\u001b[39m\u001b[33m...\u001b[39mhelps\u001b[33m,\u001b[39m{code\u001b[33m:\u001b[39m\u001b[35m0\u001b[39m\u001b[33m,\u001b[39mstdout\u001b[33m:\u001b[39maccess\u001b[33m,\u001b[39mstderr\u001b[33m:\u001b[39m\u001b[32m''\u001b[39m}])\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 68 |\u001b[39m   expect(load\u001b[33m.\u001b[39mcode)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m rows\u001b[33m=\u001b[39mfs\u001b[33m.\u001b[39mreadFileSync(path\u001b[33m.\u001b[39mjoin(\u001b[33mEVIDENCE\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'loadgen_raw.jsonl'\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m'utf8'\u001b[39m)\u001b[33m.\u001b[39mtrim()\u001b[33m.\u001b[39msplit(\u001b[35m/\\r?\\n/\u001b[39m)\u001b[33m.\u001b[39mmap(x\u001b[33m=>\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mparse(x))\u001b[33m;\u001b[39m expect(rows\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m expect(rows\u001b[33m.\u001b[39mevery((x\u001b[33m:\u001b[39many)\u001b[33m=>\u001b[39mx\u001b[33m.\u001b[39mstatus\u001b[33m===\u001b[39m\u001b[35m200\u001b[39m\u001b[33m&&\u001b[39mx\u001b[33m.\u001b[39merror\u001b[33m===\u001b[39m\u001b[36mnull\u001b[39m\u001b[33m&&\u001b[39mx\u001b[33m.\u001b[39mtag\u001b[33m===\u001b[39m\u001b[32m'hw-2a-test01'\u001b[39m))\u001b[33m.\u001b[39mtoBeTruthy()\u001b[33m;\u001b[39m expect(\u001b[36mnew\u001b[39m \u001b[33mSet\u001b[39m(rows\u001b[33m.\u001b[39mmap((x\u001b[33m:\u001b[39many)\u001b[33m=>\u001b[39mx\u001b[33m.\u001b[39mx_upstream))\u001b[33m.\u001b[39msize)\u001b[33m.\u001b[39mtoBe(\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m loggedIds\u001b[33m=\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mSet\u001b[39m(access\u001b[33m.\u001b[39msplit(\u001b[35m/\\r?\\n/\u001b[39m)\u001b[33m.\u001b[39mfilter(\u001b[33mBoolean\u001b[39m)\u001b[33m.\u001b[39mmap(line\u001b[33m=>\u001b[39mline\u001b[33m.\u001b[39msplit(\u001b[32m'|'\u001b[39m)[\u001b[35m0\u001b[39m]))\u001b[33m;\u001b[39m expect(rows\u001b[33m.\u001b[39mevery((row\u001b[33m:\u001b[39many)\u001b[33m=>\u001b[39mloggedIds\u001b[33m.\u001b[39mhas(row\u001b[33m.\u001b[39mrequest_id)))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m expect(access)\u001b[33m.\u001b[39mtoContain(\u001b[32m'hw-2a-test01'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 69 |\u001b[39m   expect(summary\u001b[33m.\u001b[39mcode)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m s\u001b[33m=\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mparse(fs\u001b[33m.\u001b[39mreadFileSync(path\u001b[33m.\u001b[39mjoin(\u001b[33mEVIDENCE\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'loadgen_summary.json'\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m'utf8'\u001b[39m))\u001b[33m;\u001b[39m expect(s\u001b[33m.\u001b[39mc3\u001b[33m.\u001b[39mcapacity)\u001b[33m.\u001b[39mtoBe(\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m expect(s\u001b[33m.\u001b[39mc3\u001b[33m.\u001b[39mlevels\u001b[33m.\u001b[39mevery((x\u001b[33m:\u001b[39many)\u001b[33m=>\u001b[39mx\u001b[33m.\u001b[39merrors\u001b[33m===\u001b[39m\u001b[35m0\u001b[39m\u001b[33m&&\u001b[39mx\u001b[33m.\u001b[39mp95_ms\u001b[33m<=\u001b[39m\u001b[35m500\u001b[39m\u001b[33m&&\u001b[39mx\u001b[33m.\u001b[39mpass))\u001b[33m.\u001b[39mtoBeTruthy()\u001b[33m;\u001b[39m\n \u001b[90m 70 |\u001b[39m   expect(evalResult\u001b[33m.\u001b[39mcode)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m expect(evalResult\u001b[33m.\u001b[39mstdout)\u001b[33m.\u001b[39mtoContain(\u001b[32m'wrote 4 ordered predictions'\u001b[39m)\u001b[33m;\u001b[39m expect(evalResult\u001b[33m.\u001b[39mstdout)\u001b[33m.\u001b[39mtoContain(\u001b[32m'errors=0'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m h \u001b[36mof\u001b[39m helps) expect(h\u001b[33m.\u001b[39mcode)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 71 |\u001b[39m   \u001b[36mconst\u001b[39m preds\u001b[33m=\u001b[39mfs\u001b[33m.\u001b[39mreadFileSync(path\u001b[33m.\u001b[39mjoin(\u001b[33mEVIDENCE\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'predictions.jsonl'\u001b[39m)\u001b[33m,\u001b[39m\u001b[32m'utf8'\u001b[39m)\u001b[33m.\u001b[39mtrim()\u001b[33m.\u001b[39msplit(\u001b[35m/\\r?\\n/\u001b[39m)\u001b[33m.\u001b[39mmap(x\u001b[33m=>\u001b[39m\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mparse(x))\u001b[33m;\u001b[39m expect(preds)\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m4\u001b[39m)\u001b[33m;\u001b[39m expect(preds\u001b[33m.\u001b[39mmap((x\u001b[33m:\u001b[39many)\u001b[33m=>\u001b[39mx\u001b[33m.\u001b[39manswer))\u001b[33m.\u001b[39mtoContainEqual({car\u001b[33m:\u001b[39m\u001b[35m7\u001b[39m\u001b[33m,\u001b[39mbus\u001b[33m:\u001b[39m\u001b[35m3\u001b[39m\u001b[33m,\u001b[39mtruck\u001b[33m:\u001b[39m\u001b[35m0\u001b[39m})\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/plans/roadcount-test/work/test/e2e/specs/group-c-ai-cli.spec.ts",
+                        "column": 506,
+                        "line": 68
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  66 |   const access=fs.readFileSync(logPath,'utf8').slice(logStart);\n  67 |   await evidence(page,'TC-AI-3 · loadgen/eval_hidden',`python3 ${args.join(' ')}\\npython3 sut/ai/loadgen/summarize.py ...\\npython3 sut/ai/eval/eval_hidden.py --model trained ...`,[load,summary,evalResult,...helps,{code:0,stdout:access,stderr:''}]);\n> 68 |   expect(load.code).toBe(0); const rows=fs.readFileSync(path.join(EVIDENCE,'loadgen_raw.jsonl'),'utf8').trim().split(/\\r?\\n/).map(x=>JSON.parse(x)); expect(rows.length).toBeGreaterThan(0); expect(rows.every((x:any)=>x.status===200&&x.error===null&&x.tag==='hw-2a-test01')).toBeTruthy(); expect(new Set(rows.map((x:any)=>x.x_upstream)).size).toBe(2); const loggedIds=new Set(access.split(/\\r?\\n/).filter(Boolean).map(line=>line.split('|')[0])); expect(rows.every((row:any)=>loggedIds.has(row.request_id))).toBe(true); expect(access).toContain('hw-2a-test01');\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ^\n  69 |   expect(summary.code).toBe(0); const s=JSON.parse(fs.readFileSync(path.join(EVIDENCE,'loadgen_summary.json'),'utf8')); expect(s.c3.capacity).toBe(2); expect(s.c3.levels.every((x:any)=>x.errors===0&&x.p95_ms<=500&&x.pass)).toBeTruthy();\n  70 |   expect(evalResult.code).toBe(0); expect(evalResult.stdout).toContain('wrote 4 ordered predictions'); expect(evalResult.stdout).toContain('errors=0'); for(const h of helps) expect(h.code).toBe(0);\n  71 |   const preds=fs.readFileSync(path.join(EVIDENCE,'predictions.jsonl'),'utf8').trim().split(/\\r?\\n/).map(x=>JSON.parse(x)); expect(preds).toHaveLength(4); expect(preds.map((x:any)=>x.answer)).toContainEqual({car:7,bus:3,truck:0});\n    at /workspace/plans/roadcount-test/work/test/e2e/specs/group-c-ai-cli.spec.ts:68:506"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:01:06.775Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-56fcf-ง-NGINX-mock-และสคริปต์ช่วย/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-56fcf-ง-NGINX-mock-และสคริปต์ช่วย/test-failed-7.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-56fcf-ง-NGINX-mock-และสคริปต์ช่วย/test-failed-4.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-56fcf-ง-NGINX-mock-และสคริปต์ช่วย/test-failed-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-56fcf-ง-NGINX-mock-และสคริปต์ช่วย/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-56fcf-ง-NGINX-mock-และสคริปต์ช่วย/test-failed-5.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-56fcf-ง-NGINX-mock-และสคริปต์ช่วย/test-failed-6.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-56fcf-ง-NGINX-mock-และสคริปต์ช่วย/test-failed-8.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-56fcf-ง-NGINX-mock-และสคริปต์ช่วย/test-failed-9.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-56fcf-ง-NGINX-mock-และสคริปต์ช่วย/test-failed-10.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-56fcf-ง-NGINX-mock-และสคริปต์ช่วย/test-failed-11.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-56fcf-ง-NGINX-mock-และสคริปต์ช่วย/test-failed-13.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-56fcf-ง-NGINX-mock-และสคริปต์ช่วย/test-failed-12.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-56fcf-ง-NGINX-mock-และสคริปต์ช่วย/test-failed-14.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-56fcf-ง-NGINX-mock-และสคริปต์ช่วย/test-failed-15.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-56fcf-ง-NGINX-mock-และสคริปต์ช่วย/test-failed-16.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-56fcf-ง-NGINX-mock-และสคริปต์ช่วย/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-56fcf-ง-NGINX-mock-และสคริปต์ช่วย/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/plans/roadcount-test/work/test/e2e/specs/group-c-ai-cli.spec.ts",
+                    "column": 506,
+                    "line": 68
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7b7ad60ece624f456bf1-df29231c3c259baf8532",
+          "file": "specs/group-c-ai-cli.spec.ts",
+          "line": 58,
+          "column": 1
+        },
+        {
+          "title": "TC-AI-4 prepare_data arguments, class map, split test isolation, minimum count",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1436,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:01:21.444Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-e7a7c-est-isolation-minimum-count/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-e7a7c-est-isolation-minimum-count/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7b7ad60ece624f456bf1-cc1476e17ec8407191ba",
+          "file": "specs/group-c-ai-cli.spec.ts",
+          "line": 74,
+          "column": 1
+        },
+        {
+          "title": "TC-AI-5 dashboard has four cards and live API",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1318,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:01:22.969Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-cd0fd-has-four-cards-and-live-API/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/roadcount-test/work/test/e2e/test-results/specs-group-c-ai-cli-TC-AI-cd0fd-has-four-cards-and-live-API/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7b7ad60ece624f456bf1-31a172f72ea0a4731994",
+          "file": "specs/group-c-ai-cli.spec.ts",
+          "line": 87,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-12T12:59:29.327Z",
+    "duration": 115035.39600000001,
+    "expected": 14,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
