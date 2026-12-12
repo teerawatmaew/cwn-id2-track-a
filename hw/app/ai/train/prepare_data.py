@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import hashlib
+import os
 import random
 import shutil
 import sys
@@ -154,34 +155,52 @@ def convert_coco(source: Path, images: list[Path]) -> dict[Path, tuple[list[str]
     return result
 
 
-def prepare(source: Path, output: Path) -> None:
+def prepare(source: Path, output: Path, results: Path) -> None:
     seed, order = load_common()
     # The published HF dataset is parquet-backed. Materialize only its public
     # train and validation splits; never request or iterate its test split.
+    # Images are written with their ORIGINAL bytes (no re-encode) so the
+    # sha256 in split.json is the sha256 of the dataset's own image file.
     if not source.exists():
         try:
-            from datasets import load_dataset  # type: ignore
-            dataset = load_dataset("Francesco/vehicles-q0x2v")
+            from datasets import Image as HFImage, load_dataset  # type: ignore
+            from PIL import Image as PILImage
         except Exception as exc:
             raise SystemExit(f"Cannot load Francesco/vehicles-q0x2v; install ai/train/requirements.txt: {exc}") from exc
+        import io
         for split in ("train", "validation"):
-            rows = dataset[split]
+            try:
+                # data_files limits the download to this split's parquet: the test parquet is never fetched.
+                rows = load_dataset("Francesco/vehicles-q0x2v", split=split,
+                                    data_files={split: f"data/{split}-*.parquet"})
+            except Exception as exc:
+                raise SystemExit(f"Cannot load Francesco/vehicles-q0x2v split {split}: {exc}") from exc
+            rows = rows.cast_column("image", HFImage(decode=False))
+            image_dir = source / split / "images"
+            label_dir = source / split / "labels"
+            image_dir.mkdir(parents=True, exist_ok=True)
+            label_dir.mkdir(parents=True, exist_ok=True)
             for row in rows:
-                image = row["image"].convert("RGB")
-                stem = f"{int(row['image_id']):06d}"
-                image_dir = source / split / "images"
-                label_dir = source / split / "labels"
-                image_dir.mkdir(parents=True, exist_ok=True)
-                label_dir.mkdir(parents=True, exist_ok=True)
-                image.save(image_dir / f"{stem}.jpg", format="JPEG", quality=95)
-                width, height = image.size
+                data = row["image"].get("bytes")
+                if data is None and row["image"].get("path"):
+                    data = Path(row["image"]["path"]).read_bytes()
+                with PILImage.open(io.BytesIO(data)) as probe:
+                    width, height = probe.size
+                    suffix = ".png" if (probe.format or "").upper() == "PNG" else ".jpg"
+                # image_id restarts at 0 in every split: prefix it so ids are unique across train and val.
+                stem = f"{'train' if split == 'train' else 'val'}_{int(row['image_id']):06d}"
+                (image_dir / f"{stem}{suffix}").write_bytes(data)
                 labels: list[str] = []
                 for category, bbox in zip(row["objects"]["category"], row["objects"]["bbox"]):
                     source_id = int(category)
                     if source_id not in CATEGORY_TO_CLASS:
                         continue
                     x, y, w, h = (float(value) for value in bbox)
-                    labels.append(f"{source_id} {(x + w / 2) / width:.8g} {(y + h / 2) / height:.8g} {w / width:.8g} {h / height:.8g}")
+                    if w <= 0 or h <= 0:
+                        continue
+                    cx = min(1.0, max(0.0, (x + w / 2) / width))
+                    cy = min(1.0, max(0.0, (y + h / 2) / height))
+                    labels.append(f"{source_id} {cx:.8g} {cy:.8g} {min(1.0, w / width):.8g} {min(1.0, h / height):.8g}")
                 (label_dir / f"{stem}.txt").write_text("\n".join(labels) + ("\n" if labels else ""), encoding="utf-8")
 
     images = discover_images(source)
@@ -243,7 +262,15 @@ def prepare(source: Path, output: Path) -> None:
         "test_used": False,
     }
     output.mkdir(parents=True, exist_ok=True)
-    (output / "split.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    results.mkdir(parents=True, exist_ok=True)
+    (results / "split.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    class_map = {
+        "dataset": "Francesco/vehicles-q0x2v",
+        "raw_to_train": {str(k): {"id": v, "name": CLASS_NAMES[v]} for k, v in sorted(CATEGORY_TO_CLASS.items())},
+        "train_classes": {str(i): name for i, name in enumerate(CLASS_NAMES)},
+        "discarded": "every other objects.category value (e.g. 0, the 'vehicles' super-category)",
+    }
+    (results / "class-map.json").write_text(json.dumps(class_map, indent=2) + "\n", encoding="utf-8")
     (output / "dataset.yaml").write_text(
         "path: " + str(output.resolve()) + "\n"
         "train: train/images\nval: validation/images\n"
@@ -259,17 +286,22 @@ def prepare(source: Path, output: Path) -> None:
     for split, values in split_counts.items():
         boxes = values["boxes"]
         card.append(f"| {split} | {values['images']} | {boxes['car']} | {boxes['bus']} | {boxes['truck']} |")
-    (output / "DATA-CARD.md").write_text("\n".join(card) + "\n", encoding="utf-8")
+    (results / "DATA-CARD.md").write_text("\n".join(card) + "\n", encoding="utf-8")
     print(json.dumps(manifest, indent=2))
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", type=Path, default=Path(__file__).parent / "vehicles-q0x2v")
-    parser.add_argument("--output", type=Path, default=Path(__file__).parents[2] / "results" / "train")
+    hw_home = Path(os.environ.get("HW_HOME", Path.home() / "hw")).expanduser()
+    parser.add_argument("--source", type=Path, default=hw_home / "data" / "vehicles-q0x2v",
+                        help="raw train/validation download (outside ~/hw/results)")
+    parser.add_argument("--output", type=Path, default=hw_home / "data" / "roadcount",
+                        help="3-class YOLO dataset + dataset.yaml (outside ~/hw/results)")
+    parser.add_argument("--results", type=Path, default=hw_home / "results" / "train",
+                        help="split.json · class-map.json · DATA-CARD.md")
     args = parser.parse_args()
     try:
-        prepare(args.source.resolve(), args.output.resolve())
+        prepare(args.source.resolve(), args.output.resolve(), args.results.resolve())
     except (OSError, ValueError, json.JSONDecodeError) as exc:
         print(f"prepare_data: {exc}", file=sys.stderr)
         raise SystemExit(1) from exc

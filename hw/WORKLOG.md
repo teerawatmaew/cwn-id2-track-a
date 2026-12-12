@@ -24,3 +24,5 @@
 | 18 | 2026-12-12T15:10:00Z | D1-D5 | เทียบ BUGS-SECRET หลัง commit ผล: จับได้ 3 จาก 3 · สรุประยะ D | [answers/D-final.md](results/answers/D-final.md) · commit D เทียบเฉลย |
 | 19 | 2026-12-12T16:30:00Z | E | ตรวจตัวเองแทน precheck: เปิดจากโค้ดที่ commit ในโฟลเดอร์ใหม่ · health 88 วินาที · ผ่าน 30/30 | [answers/E-run/selfcheck.txt](results/answers/E-run/selfcheck.txt) |
 | 20 | 2026-12-12T16:30:00Z | E | DELIVERY.md ฉบับระหว่างทาง: ตาราง US → Requirement → TC → ผล · ผล Serving รอระยะ C · ข้อสรุปตาม Exit Criteria | [DELIVERY.md](DELIVERY.md) · [answers/E-delivery.md](results/answers/E-delivery.md) · commit E |
+| 21 | 2026-12-12T17:30:00Z | M-prep | เตรียมระยะ M/C: ตรวจสคริปต์เทียบสเปก แก้ 24 ข้อ ซ้อมรันบน CPU ด้วย nonce ปลอม ผ่านทุกขั้น · ชุดทดสอบเดิมกลุ่ม TC-AI-1 ถึง TC-AI-5 รันซ้ำกับสคริปต์ใหม่ ผ่าน 5/5 | [answers/M-prep.md](results/answers/M-prep.md) · [M-prep/dryrun/](results/answers/M-prep/dryrun/) |
+| 22 | 2026-12-12T17:30:00Z | M-prep | คู่มือรันวันเช่าเครื่องตามระยะ setup → teardown | [M-prep/RUNBOOK.md](results/answers/M-prep/RUNBOOK.md) |

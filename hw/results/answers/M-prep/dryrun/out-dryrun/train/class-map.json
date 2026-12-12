@@ -1,0 +1,59 @@
+{
+  "dataset": "Francesco/vehicles-q0x2v",
+  "raw_to_train": {
+    "1": {
+      "id": 1,
+      "name": "bus"
+    },
+    "2": {
+      "id": 2,
+      "name": "truck"
+    },
+    "3": {
+      "id": 1,
+      "name": "bus"
+    },
+    "4": {
+      "id": 1,
+      "name": "bus"
+    },
+    "5": {
+      "id": 0,
+      "name": "car"
+    },
+    "6": {
+      "id": 2,
+      "name": "truck"
+    },
+    "7": {
+      "id": 1,
+      "name": "bus"
+    },
+    "8": {
+      "id": 2,
+      "name": "truck"
+    },
+    "9": {
+      "id": 2,
+      "name": "truck"
+    },
+    "10": {
+      "id": 2,
+      "name": "truck"
+    },
+    "11": {
+      "id": 2,
+      "name": "truck"
+    },
+    "12": {
+      "id": 2,
+      "name": "truck"
+    }
+  },
+  "train_classes": {
+    "0": "car",
+    "1": "bus",
+    "2": "truck"
+  },
+  "discarded": "every other objects.category value (e.g. 0, the 'vehicles' super-category)"
+}

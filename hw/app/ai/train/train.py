@@ -4,15 +4,17 @@
 Subcommands (default ``train``):
 
   train     Fine-tune ``yolo11s.pt`` on the 3-class set from prepare_data.py on
-            exactly 2 GPUs (DDP via torchrun) and stop by itself before the
-            time budget: an epoch-level guard stops after the last epoch that
-            fits in ``--budget-min`` (default 52), and a watchdog in the
-            launcher terminates the DDP job at ``--kill-min`` (default 56) and
+            1 GPU (track A) and stop by itself before the time budget: an
+            epoch-level guard stops after the last epoch that fits in
+            ``--budget-min`` (default 52), and a watchdog in the launcher
+            terminates the training child at ``--kill-min`` (default 56) and
             keeps the best.pt saved at the last finished epoch, so the train
             phase always ends before 60 minutes. Writes, under ``--out``
-            (default ``results/train``): train-log.csv (1 row per optimizer
+            (default ``~/hw/results/train``): train-log.csv (1 row per optimizer
             step) · val-log.csv (1 row per epoch) · train-config.json ·
-            curves.png · weights/best.pt · model-card.json.
+            curves.png · weights/best.pt · model-card.json. The dataset
+            (default ``~/hw/data/roadcount``) and the Ultralytics run folder
+            (``~/hw/work/ultralytics``) stay outside ``~/hw/results``.
   eval      Same as ai/train/eval_val.py: run Baseline (COCO 2/5/7 →
             car/bus/truck, untrained) and the trained best.pt on validation,
             pick ONE conf_threshold (0.10–0.90) from validation only, compute
@@ -56,14 +58,18 @@ from typing import Any, Iterable
 
 HERE = Path(__file__).resolve().parent
 APP = HERE.parents[1]
-DEFAULT_OUT = APP / "results" / "train"
-DEFAULT_DATA = DEFAULT_OUT / "dataset.yaml"
+# Rental layout (README "ระบบหลักฐาน"): results are written live under ~/hw/results (recorder --watch);
+# the dataset and Ultralytics scratch files stay outside it so the recorder hashes only result files.
+HW_HOME = Path(os.environ.get("HW_HOME", Path.home() / "hw")).expanduser()
+DEFAULT_OUT = HW_HOME / "results" / "train"
+DEFAULT_DATA = HW_HOME / "data" / "roadcount" / "dataset.yaml"
+WORK_DIR = HW_HOME / "work"
 CLASS_NAMES = ("car", "bus", "truck")
 BASELINE_COCO = {2: "car", 5: "bus", 7: "truck"}  # COCO ids counted by the Baseline
 RAW_MIN_CONF = 0.10  # raw.boxes keeps every box with conf >= 0.10
 THRESHOLDS = [round(0.10 + 0.05 * i, 2) for i in range(17)]  # 0.10 … 0.90
 HARD_LIMIT_MIN = 60.0
-REQUIRED_GPUS = 2
+REQUIRED_GPUS = 1  # track A trains on 1 GPU (README track table); serving uses both
 TRAIN_LOG_FIELDS = ["tag", "ts_utc", "step", "epoch", "train_loss", "lr", "gpu_mem_mb"]
 VAL_LOG_FIELDS = ["tag", "ts_utc", "epoch", "step", "val_loss", "val_metric"]
 STATUS_RANK = {"OK": 0, "WARN": 1, "ALERT": 2, "INVALID": 3}  # G7
@@ -447,15 +453,15 @@ def plot_curves(out: Path) -> None:
 
 
 def resolve_device(device: str | None, dry_run: bool) -> str:
-    """CPU for --dry-run; otherwise exactly REQUIRED_GPUS CUDA devices (default "0,1") or stop."""
+    """CPU for --dry-run; otherwise exactly REQUIRED_GPUS CUDA devices (default "0") or stop."""
     if dry_run:
         return "cpu"
     import torch
     count = torch.cuda.device_count()
     ids = [d.strip() for d in (device or ",".join(str(i) for i in range(REQUIRED_GPUS))).split(",") if d.strip()]
     if len(ids) != REQUIRED_GPUS or not all(d.isdigit() and int(d) < count for d in ids):
-        raise SystemExit(f"train.py: training needs {REQUIRED_GPUS} CUDA GPUs (DDP); found {count}, --device "
-                         f"{device or 'default 0,1'} · use --dry-run for the CPU check")
+        raise SystemExit(f"train.py: training needs {REQUIRED_GPUS} CUDA GPU(s); found {count}, --device "
+                         f"{device or 'default 0'} · use --dry-run for the CPU check")
     return ",".join(ids)
 
 
@@ -473,12 +479,17 @@ def pick_best(run_weights: Path) -> Path:
     raise SystemExit(f"train.py: no usable checkpoint in {run_weights}")
 
 
+def run_dir(out: Path) -> Path:
+    """Ultralytics project/run folder (last.pt, epoch plots): outside ~/hw/results."""
+    return WORK_DIR / "ultralytics" / out.name
+
+
 def finalize(out: Path, t0: float, killed_by_watchdog: bool) -> int:
     """Copy best.pt, draw curves.png, complete train-config.json and model-card.json (main process only)."""
     state_path = out / "train-state.json"
     state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.is_file() else {}
     config = json.loads((out / "train-config.json").read_text(encoding="utf-8"))
-    best_src = pick_best(out / "ultralytics" / "weights")
+    best_src = pick_best(run_dir(out) / "weights")
     (out / "weights").mkdir(exist_ok=True)
     best = out / "weights" / "best.pt"
     shutil.copy2(best_src, best)
@@ -512,12 +523,15 @@ def finalize(out: Path, t0: float, killed_by_watchdog: bool) -> int:
 
 
 def launch_ddp(args: argparse.Namespace, out: Path, t0: float, gpus: int) -> int:
-    """Run this script under torchrun on every GPU; terminate it at --kill-min, then finalize here."""
+    """Run the training in a child process (torchrun when gpus > 1); terminate it at --kill-min, then finalize."""
     import signal
     env = {**os.environ, "B09_T0": str(t0), "B09_LAUNCHER": "1"}
-    cmd = [sys.executable, "-m", "torch.distributed.run", "--standalone", f"--nproc_per_node={gpus}",
-           str(Path(__file__).resolve()), *args.argv]
-    print("[train.py] DDP:", " ".join(cmd), flush=True)
+    if gpus > 1:
+        cmd = [sys.executable, "-m", "torch.distributed.run", "--standalone", f"--nproc_per_node={gpus}",
+               str(Path(__file__).resolve()), *args.argv]
+    else:
+        cmd = [sys.executable, str(Path(__file__).resolve()), *args.argv]
+    print("[train.py] child:", " ".join(cmd), flush=True)
     proc = subprocess.Popen(cmd, env=env, start_new_session=True)
     deadline = t0 + args.kill_min * 60
     killed = False
@@ -541,8 +555,8 @@ def launch_ddp(args: argparse.Namespace, out: Path, t0: float, gpus: int) -> int
 def cmd_train(args: argparse.Namespace) -> int:
     t0 = float(os.environ.get("B09_T0", time.time()))
     if args.dry_run:
-        args.epochs, args.batch, args.workers = 1, min(args.batch, 8), 0
-        args.out = args.out or DEFAULT_OUT.parent / "train-dryrun"
+        args.epochs, args.batch, args.workers = args.dry_run_epochs, min(args.batch, 8), 0
+        args.out = args.out or WORK_DIR / "train-dryrun"
     out: Path = (args.out or DEFAULT_OUT).resolve()
     out.mkdir(parents=True, exist_ok=True)
     if not args.budget_min < args.kill_min <= HARD_LIMIT_MIN - 3:
@@ -557,13 +571,16 @@ def cmd_train(args: argparse.Namespace) -> int:
     if not data_yaml.is_file():
         raise SystemExit(f"train.py: {data_yaml} not found (run ai/train/prepare_data.py first)")
 
-    # Multi-GPU: re-launch this script under torchrun so our callbacks run inside every DDP rank.
-    if gpus > 1 and "LOCAL_RANK" not in os.environ:
+    # GPU: re-launch this script as a child (under torchrun when gpus > 1) so the launcher's watchdog
+    # can terminate it at --kill-min and still finalize best.pt before 60 minutes.
+    # B09_TEST_LAUNCHER=1 exercises the same path on CPU in a dry run.
+    use_launcher = gpus >= 1 or os.environ.get("B09_TEST_LAUNCHER") == "1"
+    if use_launcher and os.environ.get("B09_LAUNCHER") != "1" and "LOCAL_RANK" not in os.environ:
         return launch_ddp(args, out, t0, gpus)
 
     seed_everything(seed)
     if args.dry_run:
-        data_yaml = make_subset(data_yaml, out / "dry-run-data", args.limit)
+        data_yaml = make_subset(data_yaml, WORK_DIR / "dry-run-data", args.limit)
 
     from ultralytics import YOLO
     from ultralytics.utils import RANK
@@ -605,7 +622,7 @@ def cmd_train(args: argparse.Namespace) -> int:
         workers=args.workers, seed=seed, deterministic=True, optimizer=args.optimizer, lr0=args.lr0,
         cos_lr=True, patience=args.epochs, close_mosaic=max(1, min(10, args.epochs // 5)),
         cache=False if str(args.cache).lower() in {"false", "0", "none", ""} else args.cache,
-        project=str(out), name="ultralytics", exist_ok=True, plots=not args.dry_run, amp=not args.dry_run,
+        project=str(run_dir(out).parent), name=run_dir(out).name, exist_ok=True, plots=not args.dry_run, amp=not args.dry_run,
         verbose=True,
     )
     logger.save_state()
@@ -665,7 +682,7 @@ def choose_threshold(rows: list[dict[str, Any]]) -> tuple[float, list[dict[str, 
 
 def cmd_eval(args: argparse.Namespace) -> int:
     if args.dry_run:
-        args.out = args.out or DEFAULT_OUT.parent / "train-dryrun"
+        args.out = args.out or WORK_DIR / "train-dryrun"
     out: Path = (args.out or DEFAULT_OUT).resolve()
     config_path = out / "train-config.json"
     config = json.loads(config_path.read_text(encoding="utf-8")) if config_path.is_file() else {}
@@ -749,16 +766,16 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    p = sub.add_parser("train", help="fine-tune yolo11s.pt (2 GPU DDP, stops before 60 minutes)")
+    p = sub.add_parser("train", help="fine-tune yolo11s.pt (1 GPU, stops before 60 minutes)")
     p.add_argument("--data", default=str(DEFAULT_DATA), help="dataset.yaml written by prepare_data.py")
     p.add_argument("--weights", default="yolo11s.pt")
     p.add_argument("--out", type=Path, default=None, help=f"output dir (default {DEFAULT_OUT})")
     p.add_argument("--epochs", type=int, default=50)
     p.add_argument("--imgsz", type=int, default=640)
-    p.add_argument("--batch", type=int, default=64, help="total batch over all GPUs")
+    p.add_argument("--batch", type=int, default=32, help="batch size (1 GPU)")
     p.add_argument("--lr0", type=float, default=0.001)
     p.add_argument("--optimizer", default="AdamW")
-    p.add_argument("--device", default=None, help="2 CUDA ids, default 0,1 (CPU only with --dry-run)")
+    p.add_argument("--device", default=None, help="1 CUDA id, default 0 (CPU only with --dry-run)")
     p.add_argument("--workers", type=int, default=8)
     p.add_argument("--cache", default=False, help="ultralytics cache: False | ram | disk")
     p.add_argument("--budget-min", type=float, default=52.0, help="epoch guard: no new epoch past this (min)")
@@ -766,6 +783,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--reserve-s", type=float, default=180.0, help="seconds kept for final val/copy/plots")
     p.add_argument("--dry-run", action="store_true", help="CPU · 1 epoch · --limit images per split")
     p.add_argument("--limit", type=int, default=8)
+    p.add_argument("--dry-run-epochs", type=int, default=1, help="epochs in --dry-run (to exercise the time guard)")
     p.set_defaults(func=cmd_train)
 
     p = sub.add_parser("eval", help="Baseline vs trained on validation; pick conf_threshold (eval_val)")

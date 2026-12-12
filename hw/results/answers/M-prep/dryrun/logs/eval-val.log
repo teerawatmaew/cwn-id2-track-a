@@ -1,0 +1,3 @@
+{"conf_threshold": 0.9, "imgsz": 320, "n_images": 16, "delta_status_agreement": -68.8}
+baseline status_agreement 81.3 · wape_car 100.0 · wape_bus 100.0 · wape_truck 100.0
+trained  status_agreement 12.5 · wape_car 61.5 · wape_bus 700.0 · wape_truck 2515.4

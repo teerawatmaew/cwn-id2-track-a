@@ -1,0 +1,6 @@
+datasets==5.2.0
+fastapi==0.168.0
+torch==2.15.0+cpu
+ultralytics==8.4.235
+uvicorn==0.56.0
+nginx version: nginx/1.26.3

@@ -1,5 +1,7 @@
 # Dataset and image tooling used by prepare_data.py
-datasets>=3.0,<5
+datasets>=3.0,<6
 huggingface_hub>=0.26
 Pillow>=10.0
 PyYAML>=6.0
+ultralytics>=8.3   # train.py / eval_val.py (dry-run checked with 8.4.235)
+matplotlib>=3.7   # curves.png

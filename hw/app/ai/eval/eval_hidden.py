@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Evaluate every hidden image through NGINX with four concurrent requests."""
+"""Evaluate every hidden image through NGINX with four concurrent requests.
+
+One request per item in ORDER (sha256(nonce:id)), 4 in flight, no retries. Rows are written
+live to ~/hw/results/quality/{baseline_predictions,predictions}.jsonl in ORDER as they complete.
+A timeout / connection error is recorded with status 0, answer null and the error text.
+The Baseline goes through the same NGINX and workers with header X-Model: baseline.
+"""
 from __future__ import annotations
 
 import argparse
@@ -8,6 +14,7 @@ import csv
 import hashlib
 import json
 import os
+import shutil
 import sys
 import uuid
 from datetime import datetime, timezone
@@ -21,10 +28,13 @@ def timestamp() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
 
+HW = Path(os.getenv("HW_HOME", Path.home() / "hw")).expanduser()
+
+
 def get_nonce(explicit: str | None, root: Path) -> str:
     nonce = explicit or os.getenv("NONCE", "").strip()
     if not nonce:
-        for candidate in (root / "hw/nonce.txt", root.parent / "hw/nonce.txt"):
+        for candidate in (root / "hw/nonce.txt", root.parent / "hw/nonce.txt", HW / "nonce.txt"):
             if candidate.is_file():
                 nonce = candidate.read_text(encoding="utf-8").strip()
                 break
@@ -41,6 +51,7 @@ def load_order(manifest: Path, images: Path, nonce: str) -> list[tuple[str, Path
     ids = [str(row["id"]).strip() for row in rows]
     if any(not x for x in ids) or len(set(ids)) != len(ids):
         raise ValueError("manifest ids must be unique and nonempty")
+    expected_sha = {str(row["id"]).strip(): str(row.get("sha256") or "").strip().lower() for row in rows}
     ordered = sorted(ids, key=lambda item: hashlib.sha256(f"{nonce}:{item}".encode()).hexdigest())
     result = []
     for item in ordered:
@@ -50,6 +61,8 @@ def load_order(manifest: Path, images: Path, nonce: str) -> list[tuple[str, Path
             if len(choices) != 1:
                 raise FileNotFoundError(f"input image not found for id={item}")
             path = choices[0]
+        if expected_sha[item] and hashlib.sha256(path.read_bytes()).hexdigest() != expected_sha[item]:
+            raise ValueError(f"sha256 of {path} does not match manifest.csv (id={item})")
         result.append((item, path))
     return result
 
@@ -80,10 +93,10 @@ def predict(item: tuple[str, Path], *, url: str, key: str, tag: str, model: str,
             response = urlopen(request, timeout=timeout)
         except HTTPError as exc:
             response = exc
-        status = int(response.status)
         request_id = response.headers.get("X-Request-Id")
         upstream = response.headers.get("X-Upstream")
         payload = response.read()
+        status = int(response.status)  # set after the body arrived: a read timeout stays status 0
         recv = timestamp()
         if status != 200:
             error = f"HTTP {status}"
@@ -99,7 +112,7 @@ def predict(item: tuple[str, Path], *, url: str, key: str, tag: str, model: str,
                     and 0 <= box["conf"] <= 1
                     and isinstance(box.get("xyxy"), list)
                     and len(box["xyxy"]) == 4
-                    and all(isinstance(coord, int) for coord in box["xyxy"])
+                    and all(isinstance(coord, (int, float)) for coord in box["xyxy"])
                     for box in candidate_raw["boxes"]
                 )
                 boxes_ok = boxes_ok and isinstance(candidate_raw.get("conf_threshold"), (int, float)) and isinstance(candidate_raw.get("imgsz"), int)
@@ -113,6 +126,8 @@ def predict(item: tuple[str, Path], *, url: str, key: str, tag: str, model: str,
     except (OSError, URLError, TimeoutError, UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
         recv = timestamp()
         error = f"{type(exc).__name__}: {exc}"
+        if not isinstance(exc, (UnicodeDecodeError, json.JSONDecodeError, ValueError)):
+            status = 0  # connection error / timeout
     return {"tag": tag, "id": item_id, "model": "baseline" if model == "baseline" else "trained",
             "request_id": request_id, "x_upstream": upstream, "t_send": sent, "t_recv": recv,
             "status": status, "raw": raw, "answer": answer, "error": error}
@@ -123,26 +138,37 @@ def main() -> int:
     parser.add_argument("--model", choices=("baseline", "trained"), required=True)
     parser.add_argument("--url", default=os.getenv("AI_BASE_URL", "http://127.0.0.1:8080").rstrip("/") + "/v1/detect")
     parser.add_argument("--api-key", default=os.getenv("AI_API_KEY", "hw-mock-key"))
-    parser.add_argument("--manifest", type=Path, default=Path("hidden_eval/manifest.csv"))
-    parser.add_argument("--images", type=Path, default=Path("hidden_eval"))
+    parser.add_argument("--manifest", type=Path, default=HW / "hidden_eval" / "manifest.csv")
+    parser.add_argument("--images", type=Path, default=HW / "hidden_eval")
     parser.add_argument("--nonce")
     parser.add_argument("--tag", default=os.getenv("STUDENT_TAG", ""))
     parser.add_argument("--timeout", type=float, default=60)
-    parser.add_argument("--output", type=Path)
+    parser.add_argument("--output", type=Path, help="default ~/hw/results/quality/<model file>")
+    parser.add_argument("--overwrite", action="store_true", help="replace an aborted earlier run")
     args = parser.parse_args()
     try:
         if not args.tag:
             raise ValueError("set STUDENT_TAG (hw-2a-<nonce6>)")
         items = load_order(args.manifest, args.images, get_nonce(args.nonce, Path.cwd()))
-        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-            futures = [pool.submit(predict, item, url=args.url, key=args.api_key, tag=args.tag,
-                                   model=args.model, timeout=args.timeout) for item in items]
-            rows = [future.result() for future in futures]  # manifest ORDER preserved; no retries
-        output = args.output or Path("results/quality") / ("baseline_predictions.jsonl" if args.model == "baseline" else "predictions.jsonl")
+        output = args.output or HW / "results" / "quality" / (
+            "baseline_predictions.jsonl" if args.model == "baseline" else "predictions.jsonl")
         output.parent.mkdir(parents=True, exist_ok=True)
-        with output.open("w", encoding="utf-8") as f:
-            for row in rows:
+        if output.exists() and output.stat().st_size and not args.overwrite:
+            raise ValueError(f"{output} already has rows; one run per model (no re-sends). Use --overwrite only "
+                             "if the earlier run was aborted before it finished.")
+        manifest_copy = output.parent / "manifest.csv"
+        if not manifest_copy.exists():
+            shutil.copyfile(args.manifest, manifest_copy)  # commit only manifest.csv, never the inputs
+        rows = []
+        with output.open("w", encoding="utf-8") as f, \
+                concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+            # 4 requests in flight; map() yields in ORDER, so each row is written as soon as it and all
+            # earlier items are answered (dashboard panel 4 reads this file live). No retries.
+            for row in pool.map(lambda item: predict(item, url=args.url, key=args.api_key, tag=args.tag,
+                                                     model=args.model, timeout=args.timeout), items):
                 f.write(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n")
+                f.flush()
+                rows.append(row)
         failures = sum(row["error"] is not None for row in rows)
         print(f"wrote {len(rows)} ordered predictions to {output}; errors={failures}")
         return 0

@@ -12,15 +12,16 @@ from typing import Any
 from fastapi import FastAPI, File, Header, HTTPException, UploadFile
 from PIL import Image, UnidentifiedImageError
 
-MAX_BATCH = 32
-BATCH_WAIT_SECONDS = 0.005
+# c1: MAX_BATCH=1 (one image per model call) · c2/c3: micro-batching (lesson default 32 images, 5 ms wait).
+MAX_BATCH = max(1, int(os.getenv("MAX_BATCH", "32")))
+BATCH_WAIT_SECONDS = max(0.0, float(os.getenv("BATCH_WAIT_MS", "5"))) / 1000.0
 RAW_CONFIDENCE = 0.10
 CLASS_NAMES = ("car", "bus", "truck")
 
 
 @dataclass
 class Job:
-    payload: bytes
+    payload: Image.Image
     future: asyncio.Future[dict[str, Any]]
     model_kind: str
 
@@ -35,12 +36,25 @@ class BatchWorker:
         self.model_name = os.getenv("MODEL_PATH", "best.pt")
         self.baseline_model_name = os.getenv("BASELINE_MODEL_PATH", "yolo11s.pt")
         self.device = os.getenv("DEVICE", "")
+        # conf_threshold and imgsz are the values chosen on validation (train-config.json); cluster.sh passes them.
         self.conf_threshold = float(os.getenv("CONF_THRESHOLD", "0.25"))
         if not 0.10 <= self.conf_threshold <= 0.90:
             raise ValueError("CONF_THRESHOLD must be between 0.10 and 0.90")
+        self.imgsz = int(os.getenv("IMGSZ", "640"))
 
     async def start(self) -> None:
+        # Load both checkpoints and run one warm-up prediction before serving, so the first
+        # measured requests do not pay the model load / CUDA init cost.
+        await asyncio.to_thread(self._warmup)
         self.task = asyncio.create_task(self._run())
+
+    def _warmup(self) -> None:
+        blank = Image.new("RGB", (self.imgsz, self.imgsz))
+        for kind in ("custom", "baseline"):
+            options: dict[str, Any] = {"conf": RAW_CONFIDENCE, "verbose": False, "imgsz": self.imgsz}
+            if self.device:
+                options["device"] = self.device
+            self._load_model(kind).predict(source=[blank], **options)
 
     async def stop(self) -> None:
         if self.task:
@@ -50,9 +64,20 @@ class BatchWorker:
             except asyncio.CancelledError:
                 pass
 
+    @staticmethod
+    def decode(payload: bytes) -> Image.Image:
+        """Decode per request, so one bad upload cannot fail the other images of its micro-batch."""
+        try:
+            image = Image.open(io.BytesIO(payload)).convert("RGB")
+            image.load()
+        except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError) as exc:
+            raise ValueError("invalid image") from exc
+        return image
+
     async def submit(self, payload: bytes, model_kind: str) -> dict[str, Any]:
+        image = await asyncio.to_thread(self.decode, payload)
         future: asyncio.Future[dict[str, Any]] = asyncio.get_running_loop().create_future()
-        await self.queue.put(Job(payload, future, model_kind))
+        await self.queue.put(Job(image, future, model_kind))
         return await future
 
     def _load_model(self, model_kind: str) -> Any:
@@ -92,17 +117,10 @@ class BatchWorker:
 
     def _predict(self, batch: list[Job]) -> list[dict[str, Any]]:
         model = self._load_model(batch[0].model_kind)
-        images: list[Image.Image] = []
-        for job in batch:
-            try:
-                image = Image.open(io.BytesIO(job.payload)).convert("RGB")
-                image.load()
-            except (UnidentifiedImageError, OSError, ValueError) as exc:
-                raise ValueError("invalid image") from exc
-            images.append(image)
+        images: list[Image.Image] = [job.payload for job in batch]
 
         started = time.perf_counter()
-        options: dict[str, Any] = {"conf": RAW_CONFIDENCE, "verbose": False}
+        options: dict[str, Any] = {"conf": RAW_CONFIDENCE, "verbose": False, "imgsz": self.imgsz}
         if self.device:
             options["device"] = self.device
         predictions = model.predict(source=images, **options)
@@ -128,9 +146,11 @@ class BatchWorker:
                         cls_name = CLASS_NAMES[class_id]
                 if cls_name is None:
                     continue
-                confidence = float(box.conf.item())
+                confidence = round(float(box.conf.item()), 4)  # answer counts the same 4-decimal conf as raw
+                if confidence < RAW_CONFIDENCE:
+                    continue
                 xyxy = [int(round(float(coord))) for coord in box.xyxy[0].tolist()]
-                boxes.append({"cls": cls_name, "conf": round(confidence, 4), "xyxy": xyxy})
+                boxes.append({"cls": cls_name, "conf": confidence, "xyxy": xyxy})
                 if confidence >= self.conf_threshold:
                     counts[cls_name] += 1
             results.append(
@@ -139,7 +159,7 @@ class BatchWorker:
                     "batch_size": len(batch),
                     "model_ms": round(model_ms, 3),
                     "image": {"width": image.width, "height": image.height},
-                    "raw": {"boxes": boxes, "conf_threshold": self.conf_threshold, "imgsz": int(os.getenv("IMGSZ", "640"))},
+                    "raw": {"boxes": boxes, "conf_threshold": self.conf_threshold, "imgsz": self.imgsz},
                     "answer": counts,
                 }
             )

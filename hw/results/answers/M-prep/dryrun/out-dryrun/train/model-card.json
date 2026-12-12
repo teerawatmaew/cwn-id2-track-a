@@ -1,0 +1,13 @@
+{
+  "tag": "hw-2a-dryrun",
+  "base_model": "yolo11s.pt",
+  "train_seconds": 47.8,
+  "best_epoch": 1,
+  "files": [
+    {
+      "name": "best.pt",
+      "sha256": "ee112a09df965d0da40757c80889c932c62c04e4d7dbb99365224b342a32f7c9",
+      "bytes": 19132250
+    }
+  ]
+}

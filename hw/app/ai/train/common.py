@@ -14,9 +14,10 @@ APP = HERE.parents[1]
 def read_nonce() -> str:
     nonce = os.environ.get("NONCE", "").strip()
     if not nonce:
-        path = APP / "hw" / "nonce.txt"
-        if path.is_file():
-            nonce = path.read_text(encoding="utf-8").strip()
+        for path in (APP / "hw" / "nonce.txt", Path.home() / "hw" / "nonce.txt"):
+            if path.is_file():
+                nonce = path.read_text(encoding="utf-8").strip()
+                break
     if not nonce:
         raise RuntimeError("Set NONCE or provide hw/nonce.txt (the assigned nonce is required).")
     if len(nonce) != 12 or any(c not in "abcdefghijklmnopqrstuvwxyz0123456789" for c in nonce):
@@ -34,7 +35,8 @@ def order_ids(ids: list[str] | tuple[str, ...]) -> list[str]:
 
 
 def _manifest_ids() -> list[str]:
-    candidates = (APP / "hidden_eval" / "manifest.csv", APP / "results" / "eval" / "manifest.csv")
+    candidates = (Path.home() / "hw" / "hidden_eval" / "manifest.csv", APP / "hidden_eval" / "manifest.csv",
+                  APP / "results" / "eval" / "manifest.csv")
     for path in candidates:
         if path.is_file():
             with path.open(newline="", encoding="utf-8") as stream:

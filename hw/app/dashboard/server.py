@@ -19,7 +19,10 @@ from typing import Any
 from urllib.parse import urlparse
 
 APP = Path(__file__).resolve().parents[1]
-OUT = Path(os.environ.get("TRAIN_RESULTS", APP / "results" / "train")).expanduser()
+HW = Path(os.environ.get("HW_HOME", Path.home() / "hw")).expanduser()
+OUT = Path(os.environ.get("TRAIN_RESULTS", HW / "results" / "train")).expanduser()
+QUALITY = Path(os.environ.get("QUALITY_RESULTS", HW / "results" / "quality")).expanduser()
+EVIDENCE = Path(os.environ.get("EVIDENCE_REPO", Path.home() / "evidence")).expanduser()
 HOST = os.environ.get("DASHBOARD_HOST", "127.0.0.1")
 PORT = int(os.environ.get("DASHBOARD_PORT", "8765"))
 INDEX = Path(__file__).with_name("index.html")
@@ -61,41 +64,87 @@ def gpu_status() -> dict[str, Any]:
         return {"available": False, "error": "nvidia-smi unavailable", "gpus": []}
 
 
-def eval_progress() -> dict[str, Any]:
-    path = Path(os.environ.get("EVAL_PREDICTIONS", OUT / "predictions.jsonl")).expanduser()
+def manifest_total() -> int:
     expected = int(os.environ.get("EVAL_TOTAL", "0") or 0)
+    if expected:
+        return expected
+    for path in (HW / "hidden_eval" / "manifest.csv", QUALITY / "manifest.csv"):
+        try:
+            with path.open(newline="", encoding="utf-8-sig") as fh:
+                return sum(1 for row in csv.DictReader(fh) if row.get("id"))
+        except OSError:
+            continue
+    return 0
+
+
+def file_progress(path: Path) -> dict[str, Any]:
     done = errors = 0
+    per_upstream: dict[str, int] = {}
     try:
         with path.open(encoding="utf-8") as fh:
             for line in fh:
-                if line.strip():
-                    done += 1
-                    try:
-                        obj = json.loads(line)
-                        if obj.get("error") or obj.get("answer") is None:
-                            errors += 1
-                    except json.JSONDecodeError:
-                        errors += 1
+                if not line.strip():
+                    continue
+                done += 1
+                try:
+                    obj = json.loads(line)
+                except json.JSONDecodeError:
+                    errors += 1
+                    continue
+                if obj.get("error") or obj.get("answer") is None:
+                    errors += 1
+                upstream = obj.get("x_upstream")
+                if upstream and obj.get("answer") is not None:
+                    per_upstream[upstream] = per_upstream.get(upstream, 0) + 1
     except OSError:
         pass
-    return {"done": done, "total": expected, "errors": errors}
+    return {"name": path.name, "done": done, "errors": errors, "per_upstream": per_upstream}
+
+
+def eval_progress() -> dict[str, Any]:
+    """Panel 4: answered / total · errors · answers per upstream for both hidden-eval files."""
+    files = [file_progress(QUALITY / name) for name in ("baseline_predictions.jsonl", "predictions.jsonl")]
+    return {"total": manifest_total(), "files": files}
+
+
+def read_phase() -> str:
+    try:
+        return (HW / "PHASE").read_text(encoding="utf-8").strip().lower() or "unknown"
+    except OSError:
+        return os.environ.get("PHASE", "unknown").strip().lower()
+
+
+def read_nonce() -> str:
+    nonce = os.environ.get("NONCE", "").strip()
+    for path in (HW / "nonce.txt", APP / "hw" / "nonce.txt"):
+        if not nonce and path.is_file():
+            nonce = path.read_text(encoding="utf-8").strip()
+    return nonce
+
+
+def evidence_sha() -> str:
+    try:
+        proc = subprocess.run(["git", "-C", str(EVIDENCE), "rev-parse", "--short", "HEAD"],
+                              capture_output=True, text=True, timeout=3, check=False)
+        return proc.stdout.strip() if proc.returncode == 0 else "—"
+    except (OSError, subprocess.TimeoutExpired):
+        return "—"
 
 
 def snapshot() -> dict[str, Any]:
     train = tail_csv(Path(os.environ.get("TRAIN_LOG_CSV", OUT / "train-log.csv")))
     val = tail_csv(Path(os.environ.get("VAL_LOG_CSV", OUT / "val-log.csv")))
     latest_train, latest_val = (train[-1] if train else {}), (val[-1] if val else {})
+    nonce = read_nonce()
     tag = os.environ.get("STUDENT_TAG", "").strip()
     if not tag:
-        nonce = os.environ.get("NONCE", "").strip()
-        nonce_file = APP / "hw" / "nonce.txt"
-        if not nonce and nonce_file.is_file():
-            nonce = nonce_file.read_text(encoding="utf-8").strip()
         tag = f"hw-2a-{nonce[:6]}" if nonce else "STUDENT_TAG not set"
     return {
         "updated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "tag": tag,
-        "phase": os.environ.get("PHASE", "train").strip().lower(),
+        "nonce": nonce,
+        "evidence_sha": evidence_sha(),
+        "phase": read_phase(),
         "train": train,
         "validation": val,
         "latest": {"step": latest_train.get("step", "—"), "epoch": latest_val.get("epoch", latest_train.get("epoch", "—")),

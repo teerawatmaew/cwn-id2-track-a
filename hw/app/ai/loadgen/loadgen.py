@@ -3,6 +3,11 @@
 
 All traffic goes through the local NGINX endpoint. A level lasts warmup +
 duration seconds; in-flight requests started before its end are retained.
+Every request (warm-up and errors included) is appended to
+~/hw/results/serving/loadgen_raw.jsonl as soon as it finishes. `run` is
+numbered automatically per (config, n) from the rows already in that file.
+Run one config at a time after `cluster.sh up <config>`; the script checks
+the NGINX profile in /lb/health so c1/c2/c3 cannot be mixed up.
 """
 from __future__ import annotations
 
@@ -26,6 +31,8 @@ DEFAULT_LEVELS = (1, 2, 4, 8, 16, 32, 48, 64, 96, 128, 192, 256)
 DEFAULT_URL = "http://127.0.0.1:8080/v1/detect"
 SLO_P95_MS = 500.0
 SLO_ERROR_PCT = 1.0
+HW = Path(os.environ.get("HW_HOME", Path.home() / "hw")).expanduser()
+DEFAULT_RAW = HW / "results" / "serving" / "loadgen_raw.jsonl"
 
 
 def utc_now() -> str:
@@ -34,7 +41,7 @@ def utc_now() -> str:
 
 def nonce_value(explicit: str | None, root: Path) -> str:
     value = explicit or os.environ.get("NONCE", "").strip()
-    candidates = (root / "hw/nonce.txt", root.parent / "hw/nonce.txt")
+    candidates = (root / "hw/nonce.txt", root.parent / "hw/nonce.txt", HW / "nonce.txt")
     if not value:
         value = next((p.read_text(encoding="utf-8").strip() for p in candidates if p.is_file()), "")
     if len(value) != 12 or any(c not in "abcdefghijklmnopqrstuvwxyz0123456789" for c in value):
@@ -120,13 +127,42 @@ def is_success(row: dict[str, Any]) -> bool:
     return row.get("status") == 200 and row.get("error") is None
 
 
+def existing_runs(path: Path) -> dict[tuple[str, int], int]:
+    """Highest run number already recorded per (config, n), so a repeated level gets run = previous + 1."""
+    runs: dict[tuple[str, int], int] = {}
+    if path.is_file():
+        with path.open(encoding="utf-8") as source:
+            for line in source:
+                try:
+                    row = json.loads(line)
+                    key = (str(row["config"]), int(row["n"]))
+                    runs[key] = max(runs.get(key, 0), int(row.get("run") or 1))
+                except (ValueError, KeyError, TypeError):
+                    continue
+    return runs
+
+
+def check_profile(url: str, config: str) -> None:
+    """Refuse to measure c1 while NGINX runs the c3 config (and so on)."""
+    health = url.rsplit("/v1/", 1)[0] + "/lb/health"
+    try:
+        with urlopen(health, timeout=5) as response:
+            profile = json.loads(response.read().decode("utf-8")).get("profile")
+    except (OSError, ValueError):
+        return  # no profile endpoint (e.g. mock stack): nothing to check
+    if profile and profile != config:
+        raise ValueError(f"NGINX on {health} runs profile {profile!r}, not {config!r}: run cluster.sh up {config}")
+
+
 def run_level(*, config: str, n: int, run: int, items: list[tuple[str, Path]], url: str,
-              api_key: str, timeout: float, warmup: float, duration: float, tag: str
-              ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    started_wall, started_mono = time.time(), time.monotonic()
+              api_key: str, timeout: float, warmup: float, duration: float, tag: str,
+              sink: Any = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     started_iso = utc_now()
+    started_mono = time.monotonic()
+    # The counted window is computed from level_start as written (ms precision), exactly like hw_checker.
+    started_wall = parse_timestamp(started_iso)
     window_start, window_end = started_wall + warmup, started_wall + warmup + duration
-    window_start_mono, window_end_mono = started_mono + warmup, started_mono + warmup + duration
+    window_end_mono = started_mono + warmup + duration
     rows: list[dict[str, Any]] = []
     lock = threading.Lock()
 
@@ -135,9 +171,13 @@ def run_level(*, config: str, n: int, run: int, items: list[tuple[str, Path]], u
         while time.monotonic() < window_end_mono:
             item_id, image = items[(user + j) % len(items)]
             sample = send_one(url, item_id, image, api_key, timeout)
+            row = {"tag": tag, **sample, "config": config, "n": n, "run": run,
+                   "user": user, "item_id": item_id, "level_start": started_iso}
             with lock:
-                rows.append({"tag": tag, **sample, "config": config, "n": n, "run": run,
-                             "user": user, "item_id": item_id, "level_start": started_iso})
+                rows.append(row)
+                if sink is not None:  # written live, one line per finished request
+                    sink.write(json.dumps(row, separators=(",", ":"), ensure_ascii=False) + "\n")
+                    sink.flush()
             j += 1
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=n) as pool:
@@ -161,19 +201,20 @@ def run_level(*, config: str, n: int, run: int, items: list[tuple[str, Path]], u
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", choices=("c1", "c2", "c3", "all"), default="all")
+    parser.add_argument("--config", choices=("c1", "c2", "c3"), required=True,
+                        help="the config currently started with cluster.sh up <config>")
     parser.add_argument("--url", default=os.getenv("AI_BASE_URL", "http://127.0.0.1:8080").rstrip("/") + "/v1/detect")
     parser.add_argument("--api-key", default=os.getenv("AI_API_KEY", "hw-mock-key"))
-    parser.add_argument("--manifest", type=Path, default=Path("hidden_eval/manifest.csv"))
-    parser.add_argument("--images", type=Path, default=Path("hidden_eval"))
+    parser.add_argument("--manifest", type=Path, default=HW / "hidden_eval" / "manifest.csv")
+    parser.add_argument("--images", type=Path, default=HW / "hidden_eval")
     parser.add_argument("--nonce")
     parser.add_argument("--tag", default=os.getenv("STUDENT_TAG", ""))
-    parser.add_argument("--output", type=Path, default=Path("results/serving/loadgen_raw.jsonl"))
+    parser.add_argument("--output", type=Path, default=DEFAULT_RAW)
     parser.add_argument("--levels", default=",".join(map(str, DEFAULT_LEVELS)))
     parser.add_argument("--warmup", type=float, default=10)
     parser.add_argument("--duration", type=float, default=60)
     parser.add_argument("--timeout", type=float, default=60)
-    parser.add_argument("--run", type=int, default=1)
+    parser.add_argument("--run", type=int, default=None, help="default: next run number per (config, n)")
     args = parser.parse_args()
     try:
         if not args.tag:
@@ -183,19 +224,19 @@ def main() -> int:
         levels = [int(x) for x in args.levels.split(",") if x.strip()]
         if not levels or any(n < 1 for n in levels) or args.duration <= 0 or args.warmup < 0:
             raise ValueError("levels must be positive, duration > 0, and warmup >= 0")
-        configs = ("c1", "c2", "c3") if args.config == "all" else (args.config,)
+        configs = (args.config,)
+        check_profile(args.url, args.config)
         args.output.parent.mkdir(parents=True, exist_ok=True)
+        runs = existing_runs(args.output)
         result: dict[str, Any] = {}
         with args.output.open("a", encoding="utf-8") as output:
             for config in configs:
                 levels_summary, capacity, misses = [], 0, 0
                 for n in levels:
-                    records, summary = run_level(config=config, n=n, run=args.run, items=items, url=args.url,
+                    run = args.run if args.run is not None else runs.get((config, n), 0) + 1
+                    records, summary = run_level(config=config, n=n, run=run, items=items, url=args.url,
                         api_key=args.api_key, timeout=args.timeout, warmup=args.warmup,
-                        duration=args.duration, tag=args.tag)
-                    for record in records:
-                        output.write(json.dumps(record, separators=(",", ":"), ensure_ascii=False) + "\n")
-                    output.flush()
+                        duration=args.duration, tag=args.tag, sink=output)
                     levels_summary.append(summary)
                     if summary["pass"]:
                         capacity, misses = n, 0
