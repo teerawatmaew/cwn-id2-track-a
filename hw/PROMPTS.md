@@ -14,6 +14,7 @@
 | B3-r1 ทีม AI รันจริง รอบ 1 + แก้แผน | 2026-12-11T07:08Z | Claude Code (VS Code) · Claude Opus 5.5 + dag-planner/agent-team · ทีม: yolo1 (Claude) + cyolo2 (Codex) | [answers/B3-run1.md](results/answers/B3-run1.md) |
 | B3 ทีม AI รันจริง รอบ 2 + REPORT | 2026-12-11T07:34Z | Claude Code (VS Code) · Claude Opus 5.5 + dag-planner/agent-team · ทีม: yolo1 (Claude) + cyolo2 (Codex) | [answers/B3-report.md](results/answers/B3-report.md) |
 | D0 เตรียมระยะ D · แก้ reset deadlock · กราฟทีมทดสอบ 10 บล็อก | 2026-12-12T11:41Z | Claude Code (VS Code) · Claude Opus 5.5 + agent-team · ทีม: yolo1 (Claude) + cyolo2 (Codex) | [answers/D0-prep.md](results/answers/D0-prep.md) |
+| D1-D5 รอบ 1 ทีมทดสอบรอบ 1 + แก้ระบบตามข้อบกพร่องที่พบ | 2026-12-12T13:33Z | Claude Code (VS Code) · Claude Opus 5.5 + agent-team · ทีม: yolo1 (Claude) + cyolo2 (Codex) | [answers/D-round1.md](results/answers/D-round1.md) |
 
 ---
 
@@ -90,3 +91,11 @@
 งานที่สั่งต่อให้ AI ทำ:
 
 > ลบ BUGS-SECRET ของข้อ 1 ใน container · หยุดเว็บ Track B (พอร์ตชน) · เปิดเว็บ RoadCount ชื่อโปรเจกต์ roadcount · ตรวจ API ทดสอบ พบ reset deadlock → แก้ลำดับล็อก · สร้างพื้นที่ทำงานแยก · เขียนกราฟ 10 บล็อกพร้อมบทเรียนจาก Track B · dry-run · เริ่มรัน
+
+## D1-D5 รอบ 1 · ทีมทดสอบรอบ 1 + แก้ระบบตามข้อบกพร่องที่พบ
+
+พรอมต์จากผู้ใช้ (ข้อความจริง): "รอผลแล้วสรุปต่อเลย"
+
+งานที่สั่งต่อให้ AI ทำ:
+
+> ตรวจผลรอบ 1 (T01–T10): ผ่าน 46/48 ×3 · ไม่ผ่าน TC-G2-1 (NGINX 413) และ TC-AI-3 (tag ในล็อก) · ตรวจกับโจทย์แล้วแก้ nginx.conf (ขนาด body · tag จาก STUDENT_TAG) และผลตอบการแก้ผล (ผู้แก้/เวลา) · build ใหม่ ตรวจผล · เก็บผลรอบ 1 · เริ่มรอบ 2 (R01–R04)

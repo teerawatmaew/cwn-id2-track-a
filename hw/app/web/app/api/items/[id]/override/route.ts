@@ -46,9 +46,9 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       const from = r.rows[0].status;
       const v = validateOverride(auth.user.role, from, to, reason);
       if (!v.ok) throw new Rejected(v.code === 'G12' ? 403 : 400, v.message, v.code);
-      await c.query(
+      const saved = await c.query<{ edited_at: Date }>(
         `INSERT INTO overrides (item_id, edited_by, status_before, status_after, reason, edited_at)
-         VALUES ($1, $2, $3, $4, $5, now())`,
+         VALUES ($1, $2, $3, $4, $5, now()) RETURNING edited_at`,
         [id, auth.user.id, from, to, reason.trim()],
       );
       const u = await c.query(
@@ -56,7 +56,14 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
          RETURNING id, status, original_status AS "originalStatus"`,
         [id, to],
       );
-      return { ...u.rows[0], statusBefore: from };
+      // G8: the history row (who and when) is part of the answer, not only stored.
+      return {
+        ...u.rows[0],
+        statusBefore: from,
+        editedBy: auth.user.username,
+        editedAt: new Date(saved.rows[0].edited_at).toISOString(),
+        reason: reason.trim(),
+      };
     });
     return NextResponse.json({ ok: true, item });
   } catch (err) {

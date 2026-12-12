@@ -1,0 +1,46 @@
+▶ run roadcount-test-20261212-114146 · run directory /workspace/.agent-team/roadcount-test-20261212-114146
+· บัญชีที่อนุญาต: cyolo2, yolo1
+· ใช้ผลตรวจความพร้อม (เรียกจริง) จาก cache ≤10 นาที: cyolo2=พร้อม@18:41:26, yolo1=พร้อม@18:41:28
+· แผน: T01→yolo1, T02→yolo1, T03→cyolo2, T04→yolo1, T05→cyolo2, T06→cyolo2, T07→yolo1, T08→cyolo2, T09→cyolo2, T10→yolo1
+▶ T01 → yolo1 (sonnet/medium)
+✔ T01 ← yolo1 712.2s in=100 out=43720 
+▶ T02 → yolo1 (opus/high)
+✔ T02 ← yolo1 562.3s in=52 out=65301 
+▶ T03 → cyolo2 (gpt-6-luna/medium)
+✔ T03 ← cyolo2 105.7s in=405932 out=3448 
+▶ T04 → yolo1 (sonnet/medium)
+✔ T04 ← yolo1 43.1s in=8 out=5565 
+▶ T05 → cyolo2 (gpt-6-luna/high)
+✔ T05 ← cyolo2 322.2s in=1196930 out=15456 
+▶ T06 → cyolo2 (gpt-6-luna/high)
+✔ T06 ← cyolo2 313.1s in=960081 out=7326 
+▶ T07 → yolo1 (opus/high)
+✔ T07 ← yolo1 458.7s in=66 out=34286 
+▶ T08 → cyolo2 (gpt-6-luna/high)
+✔ T08 ← cyolo2 2318.1s in=10981600 out=47204 
+▶ T09 → cyolo2 (gpt-6-luna/high)
+✔ T09 ← cyolo2 1227.6s in=4875025 out=25587 
+▶ T10 → yolo1 (sonnet/medium)
+✔ T10 ← yolo1 311.1s in=20 out=6073 
+
+## สรุป run roadcount-test-20261212-114146
+run directory: /workspace/.agent-team/roadcount-test-20261212-114146
+
+| งาน | บัญชี | รุ่น/effort | เวลา s | input tokens | output tokens | สถานะ |
+|---|---|---|---|---|---|---|
+| T01 | yolo1 | sonnet/medium | 712.2 | 100 | 43720 | ok |
+| T02 | yolo1 | opus/high | 562.4 | 52 | 65301 | ok |
+| T03 | cyolo2 | gpt-6-luna/medium | 105.8 | 405932 | 3448 | ok |
+| T04 | yolo1 | sonnet/medium | 43.2 | 8 | 5565 | ok |
+| T05 | cyolo2 | gpt-6-luna/high | 322.2 | 1196930 | 15456 | ok |
+| T06 | cyolo2 | gpt-6-luna/high | 313.1 | 960081 | 7326 | ok |
+| T07 | yolo1 | opus/high | 458.8 | 66 | 34286 | ok |
+| T08 | cyolo2 | gpt-6-luna/high | 2318.2 | 10981600 | 47204 | ok |
+| T09 | cyolo2 | gpt-6-luna/high | 1227.6 | 4875025 | 25587 | ok |
+| T10 | yolo1 | sonnet/medium | 311.1 | 20 | 6073 | ok |
+
+โควตาของบัญชีที่ใช้:
+| บัญชี | โควตาล่าสุด |
+|---|---|
+| cyolo2 | week 28% (ข้อมูล 2026-12-12 08:57) |
+| yolo1 | session 38% · week 48% (ข้อมูล 2026-12-12 20:28) |
