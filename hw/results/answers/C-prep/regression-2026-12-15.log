@@ -1,0 +1,581 @@
+# Regression Track A (mock mode) 2026-12-15T07:44:26Z
+# repo https://github.com/teerawatmaew/cwn-id2-track-a.git main, expected commit 4bbefb9
+
+## 1. stop long-lived stack roadcount (stop only, not down) (2026-12-15T07:44:26Z)
+ Container roadcount-nginx-1 Stopping 
+ Container roadcount-web-1 Stopping 
+ Container roadcount-db-1 Stopping 
+ Container roadcount-db-1 Stopped 
+ Container roadcount-web-1 Stopped 
+ Container roadcount-nginx-1 Stopped 
+ Container roadcount-mock-ai-0-1 Stopping 
+ Container roadcount-mock-ai-1-1 Stopping 
+ Container roadcount-mock-ai-1-1 Stopped 
+ Container roadcount-mock-ai-0-1 Stopped 
+roadcount-db-1 exited
+roadcount-mock-ai-0-1 exited
+roadcount-mock-ai-1-1 exited
+roadcount-nginx-1 exited
+roadcount-web-1 exited
+
+## 2. fresh clone (2026-12-15T07:44:28Z)
+HEAD 4bbefb9 branch main
+
+## 3. setup per spec (3 commands, project name regra) (2026-12-15T07:44:40Z)
+$ cp .env.example .env
+$ docker compose -p regra up -d --build
+ Volume regra_postgres-data Created 
+ Network regra_default Created 
+ Network regra_default Created 
+ Container regra-mock-ai-1-1 Creating 
+ Container regra-db-1 Creating 
+ Container regra-mock-ai-0-1 Creating 
+ Container regra-mock-ai-1-1 Created 
+ Container regra-mock-ai-0-1 Created 
+ Container regra-nginx-1 Creating 
+ Container regra-db-1 Created 
+ Container regra-nginx-1 Created 
+ Container regra-web-1 Creating 
+ Container regra-web-1 Created 
+ Container regra-mock-ai-1-1 Starting 
+ Container regra-db-1 Starting 
+ Container regra-mock-ai-0-1 Starting 
+ Container regra-mock-ai-1-1 Started 
+ Container regra-db-1 Started 
+ Container regra-mock-ai-0-1 Started 
+ Container regra-nginx-1 Starting 
+ Container regra-nginx-1 Started 
+ Container regra-db-1 Waiting 
+ Container regra-db-1 Healthy 
+ Container regra-web-1 Starting 
+ Container regra-web-1 Started 
+compose up exit 0, returned after 61 s
+
+## 4. time to /api/health 200 (from start of docker compose up) (2026-12-15T07:45:41Z)
+health HTTP 200 after 63 s from compose-up start (2 s after compose up returned) body: {"status":"ok"}
+regra-db-1 running 5432/tcp
+regra-mock-ai-0-1 running 8101/tcp
+regra-mock-ai-1-1 running 8101/tcp
+regra-nginx-1 running 80/tcp, 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+regra-web-1 running 0.0.0.0:3430->3430/tcp, [::]:3430->3430/tcp
+
+## 5. build-stamp (2026-12-15T07:45:43Z)
+GET /login HTTP 200
+<footer class="stamp" data-testid="build-stamp" data-student-tag="hw-2a-anrv0j" data-ai-mode="mock" data-commit="nogit" data-time-utc="2026-12-15T07:45:43.466Z" data-vast-instance-id="">hw-2a-anrv0j · mock · nogit · 2026-12-15T07:45:43.466Z</footer>
+stamp contains tag hw-2a-anrv0j: YES
+data-ai-mode="mock"
+
+## 6. selfcheck (same script as E-run/selfcheck.txt, from the fresh clone) (2026-12-15T07:45:43Z)
+PASS | health | คาด 200 | ได้ 200
+PASS | login staff1 | คาด 200 | ได้ 200
+PASS | login staff2 | คาด 200 | ได้ 200
+PASS | login reviewer1 | คาด 200 | ได้ 200
+PASS | login admin1 | คาด 200 | ได้ 200
+PASS | รหัสผิด hw-test-pass | คาด True | ได้ True
+PASS | reset | คาด 200 | ได้ 200
+PASS | ส่งชุด 1 | คาด True | ได้ True
+PASS | ส่งชุด 2 | คาด True | ได้ True
+PASS | ค่าขอบ c15_b0_t0.jpg | คาด OK | ได้ OK
+PASS | ค่าขอบ c16_b0_t0.jpg | คาด WARN | ได้ WARN
+PASS | ค่าขอบ c17_b0_t0.jpg | คาด WARN | ได้ WARN
+PASS | ค่าขอบ c30_b0_t0.jpg | คาด WARN | ได้ WARN
+PASS | ค่าขอบ c31_b0_t0.jpg | คาด ALERT | ได้ ALERT
+PASS | ค่าขอบ c32_b0_t0.jpg | คาด ALERT | ได้ ALERT
+PASS | ค่าขอบ c7_b3_t0.jpg | คาด OK | ได้ OK
+PASS | ค่าขอบ c6_b4_t0.jpg | คาด OK | ได้ OK
+PASS | ค่าขอบ c5_b5_t0.jpg | คาด WARN | ได้ WARN
+PASS | ค่าขอบ c9_b0_t7.jpg | คาด WARN | ได้ WARN
+PASS | ค่าขอบ c8_b0_t8.jpg | คาด ALERT | ได้ ALERT
+PASS | ค่าขอบ c7_b0_t9.jpg | คาด ALERT | ได้ ALERT
+PASS | ค่าขอบ c5_b0_t0_s319.jpg | คาด INVALID | ได้ INVALID
+PASS | ค่าขอบ c5_b0_t0_s320.jpg | คาด OK | ได้ OK
+PASS | ค่าขอบ c5_b0_t0_s321.jpg | คาด OK | ได้ OK
+PASS | ค่าขอบ c2_b0_t8_s319.jpg | คาด INVALID | ได้ INVALID
+PASS | ค่าขอบ photo.jpg | คาด OK | ได้ OK
+PASS | reset | คาด 200 | ได้ 200
+PASS | G2 ขนาด 5,242,880 ไบต์ รับ=True | คาด True | ได้ True
+PASS | G2 ขนาด 5,242,881 ไบต์ รับ=False | คาด False | ได้ False
+PASS | G2 ผลของ c5_b0_t0_sz5242880.jpg | คาด OK | ได้ OK
+SUMMARY PASS 30 / 30
+selfcheck exit 0
+
+## 7. e2e Playwright suite (2026-12-15T07:45:54Z)
+harness = copy of /workspace/plans/roadcount-test/work (has node_modules + sut/) so nothing in the workspace is overwritten
+diff harness test code vs fresh clone hw/test (specs, lib, config):
+  specs identical
+  lib identical
+  playwright.config.ts identical
+  global-setup.ts identical
+  package.json identical
+excluded (harness hardcodes the live roadcount stack /workspace/plans/roadcount/app: reads its nginx log, TC-FO-1 runs docker compose stop/start mock-ai-1 there):
+  specs/group-b-upstream.spec.ts (TC-TEL-1, TC-SEC-1, TC-LB-1, TC-FO-1) and TC-AI-3
+$ RESULTS_JSON=/tmp/regr-a-e2e/results.json npx playwright test --workers=1 --output=/tmp/regr-a-e2e/pw-output --grep-invert "TC-AI-3" specs/group-a-status.spec.ts specs/group-b-batch.spec.ts specs/group-b-queue.spec.ts specs/group-c-access-report.spec.ts specs/group-c-ai-cli.spec.ts specs/smoke.spec.ts
+npm notice run npx
+npm notice run 'playwright' test --workers=1 --output=/tmp/regr-a-e2e/pw-output --grep-invert TC-AI-3 specs/group-a-status.spec.ts specs/group-b-batch.spec.ts specs/group-b-queue.spec.ts specs/group-c-access-report.spec.ts specs/group-c-ai-cli.spec.ts specs/smoke.spec.ts
+Running 44 tests using 1 worker
+  ✓   1 specs/group-a-status.spec.ts:101:5 › กลุ่ม A · กติกาสถานะ R1–R4 · G7 · mock › TC-R1-1 c15_b0_t0 → OK (3.2s)
+  ✓   2 specs/group-a-status.spec.ts:101:5 › กลุ่ม A · กติกาสถานะ R1–R4 · G7 · mock › TC-R1-2 c16_b0_t0 → WARN (2.8s)
+  ✓   3 specs/group-a-status.spec.ts:101:5 › กลุ่ม A · กติกาสถานะ R1–R4 · G7 · mock › TC-R1-3 c17_b0_t0 → WARN (2.8s)
+  ✓   4 specs/group-a-status.spec.ts:101:5 › กลุ่ม A · กติกาสถานะ R1–R4 · G7 · mock › TC-R1-4 c30_b0_t0 → WARN (2.7s)
+  ✓   5 specs/group-a-status.spec.ts:101:5 › กลุ่ม A · กติกาสถานะ R1–R4 · G7 · mock › TC-R1-5 c31_b0_t0 → ALERT (2.8s)
+  ✓   6 specs/group-a-status.spec.ts:101:5 › กลุ่ม A · กติกาสถานะ R1–R4 · G7 · mock › TC-R1-6 c32_b0_t0 → ALERT (2.8s)
+  ✓   7 specs/group-a-status.spec.ts:101:5 › กลุ่ม A · กติกาสถานะ R1–R4 · G7 · mock › TC-R2-1 c7_b3_t0 → OK (2.8s)
+  ✓   8 specs/group-a-status.spec.ts:101:5 › กลุ่ม A · กติกาสถานะ R1–R4 · G7 · mock › TC-R2-2 c6_b4_t0 → OK (2.7s)
+  ✓   9 specs/group-a-status.spec.ts:101:5 › กลุ่ม A · กติกาสถานะ R1–R4 · G7 · mock › TC-R2-3 c5_b5_t0 → WARN (2.8s)
+  ✓  10 specs/group-a-status.spec.ts:101:5 › กลุ่ม A · กติกาสถานะ R1–R4 · G7 · mock › TC-R2-4 T=0 และ T=1 → OK · WARN (3.1s)
+  ✓  11 specs/group-a-status.spec.ts:101:5 › กลุ่ม A · กติกาสถานะ R1–R4 · G7 · mock › TC-R3-1 c9_b0_t7 → WARN (2.8s)
+  ✓  12 specs/group-a-status.spec.ts:101:5 › กลุ่ม A · กติกาสถานะ R1–R4 · G7 · mock › TC-R3-2 c8_b0_t8 → ALERT (2.7s)
+  ✓  13 specs/group-a-status.spec.ts:101:5 › กลุ่ม A · กติกาสถานะ R1–R4 · G7 · mock › TC-R3-3 c7_b0_t9 → ALERT (2.8s)
+  ✓  14 specs/group-a-status.spec.ts:101:5 › กลุ่ม A · กติกาสถานะ R1–R4 · G7 · mock › TC-R4-1 640×319 → INVALID (2.7s)
+  ✓  15 specs/group-a-status.spec.ts:101:5 › กลุ่ม A · กติกาสถานะ R1–R4 · G7 · mock › TC-R4-2 640×320 → OK (2.7s)
+  ✓  16 specs/group-a-status.spec.ts:101:5 › กลุ่ม A · กติกาสถานะ R1–R4 · G7 · mock › TC-R4-3 640×321 → OK (2.8s)
+  ✓  17 specs/group-a-status.spec.ts:101:5 › กลุ่ม A · กติกาสถานะ R1–R4 · G7 · mock › TC-R4-4 ภาพแนวตั้งและ PNG: INVALID · OK · INVALID (1.2s)
+  ✓  18 specs/group-a-status.spec.ts:101:5 › กลุ่ม A · กติกาสถานะ R1–R4 · G7 · mock › TC-PRI-1 c2_b0_t8_s319 → INVALID (2.8s)
+  ✓  19 specs/group-a-status.spec.ts:101:5 › กลุ่ม A · กติกาสถานะ R1–R4 · G7 · mock › TC-PRI-2 ชน R3+R2 · R1+R2 · R1+R2+R3 (3.1s)
+  ✓  20 specs/group-a-status.spec.ts:101:5 › กลุ่ม A · กติกาสถานะ R1–R4 · G7 · mock › TC-MOCK-1 photo.jpg → ค่าเริ่มต้น c5_b0_t0 → OK (2.8s)
+  ✓  21 specs/group-a-status.spec.ts:101:5 › กลุ่ม A · กติกาสถานะ R1–R4 · G7 · mock › TC-MOCK-2 ส่วนต่อท้ายและค่าเกิน 999 → WARN · OK (2.9s)
+  ✓  22 specs/group-b-batch.spec.ts:36:3 › กลุ่ม B · การส่งชุด G1–G3 › TC-G1-1 G1 ขนาดชุด 0 · 1 · 2 · 29 · 30 · 31 (5.2s)
+  ✓  23 specs/group-b-batch.spec.ts:46:3 › กลุ่ม B · การส่งชุด G1–G3 › TC-G2-1 G2 ขนาดไฟล์ 5,242,879 · 5,242,880 · 5,242,881 ไบต์ (1.5s)
+  ✓  24 specs/group-b-batch.spec.ts:56:3 › กลุ่ม B · การส่งชุด G1–G3 › TC-G2-2 G2 ชนิดไฟล์จาก magic bytes · ปฏิเสธทั้งชุด (atomic) (1.3s)
+  ✓  25 specs/group-b-batch.spec.ts:67:3 › กลุ่ม B · การส่งชุด G1–G3 › TC-G3-1 G3 ชุดด่วน 4 · 5 · 6 และ data-urgent (2.5s)
+  ✓  26 specs/group-b-queue.spec.ts:39:3 › กลุ่ม B · คิว Dispatcher G4–G6 › TC-G4-1 G4 ลำดับ 4 : 1 (V9) และกรณีไม่มีปกติรอ · สถานะ Outbox ก่อนหยิบ (4.1s)
+  ✘  27 specs/group-b-queue.spec.ts:98:3 › กลุ่ม B · คิว Dispatcher G4–G6 › TC-G5-1 G5 ลองซ้ำ ≤ 3 ครั้ง: ok · fail2 · poison · ส่ง poison ซ้ำ (3.1s)
+  ✓  28 specs/group-b-queue.spec.ts:134:3 › กลุ่ม B · คิว Dispatcher G4–G6 › TC-G6-1 G6 คิวปกติ 199 · 200 · 201 → 429 Retry-After: 60 · ด่วนยังรับ (V11) (2.7s)
+  ✓  29 specs/group-b-queue.spec.ts:173:3 › กลุ่ม B · คิว Dispatcher G4–G6 › TC-G6-2 G6 สูตร Retry-After ที่ส่วนเกิน 8 · 9 · 16 · 17 (2.2s)
+  ✓  30 specs/group-c-access-report.spec.ts:83:1 › TC-LOGIN-1 V1 health · 4 บัญชี · build-stamp · logout (2.3s)
+  ✓  31 specs/group-c-access-report.spec.ts:97:1 › TC-LOGIN-2 รหัสผิด · ผู้ใช้ไม่มี · ไม่ล็อกอิน (1.2s)
+  ✓  32 specs/group-c-access-report.spec.ts:105:1 › TC-G12-1 แยกเขต: staff2 ซ่อน U1 และ reviewer เห็นทั้งคู่ (4.9s)
+  ✓  33 specs/group-c-access-report.spec.ts:119:1 › TC-G12-2 เมทริกซ์สิทธิ์หน้าและ API (6.1s)
+  ✓  34 specs/group-c-access-report.spec.ts:140:1 › TC-G8-1 G8 เหตุผล 9 · 10 trim · 11 code point และสถานะเดิม (4.2s)
+  ✓  35 specs/group-c-access-report.spec.ts:158:1 › TC-G9-1 รายงานรายวัน · ตัวหาร · INVALID/ERROR · วันก่อน (8.5s)
+  ✓  36 specs/group-c-access-report.spec.ts:167:1 › TC-G9-2 รายงานเปลี่ยนตาม override และปัดครึ่งขึ้น (12.0s)
+  ✓  37 specs/group-c-access-report.spec.ts:174:1 › TC-G10-1 สีแดงที่ 69.9 · 70.0 · 70.1 (13.9s)
+  ✓  38 specs/group-c-access-report.spec.ts:181:1 › TC-G11-1 CSV header, data, and report-row values (8.8s)
+  ✓  39 specs/group-c-access-report.spec.ts:189:1 › TC-RES-1 results 301 rows · newest first · complete data · reviewer filter (33.5s)
+  ✓  40 specs/group-c-ai-cli.spec.ts:23:1 › TC-AI-1 FR-15 selftest, compute_metrics และ 10 status edges (1.5s)
+  ✓  41 specs/group-c-ai-cli.spec.ts:33:1 › TC-AI-2 summarize สูตร p95 · error rate · capacity · failover (1.3s)
+  ✓  42 specs/group-c-ai-cli.spec.ts:81:1 › TC-AI-4 prepare_data arguments, class map, split test isolation, minimum count (1.6s)
+  ✓  43 specs/group-c-ai-cli.spec.ts:94:1 › TC-AI-5 dashboard has four cards and live API (1.6s)
+  ✓  44 specs/smoke.spec.ts:4:1 › health endpoint responds and staff1 can log in (674ms)
+  1) specs/group-b-queue.spec.ts:98:3 › กลุ่ม B · คิว Dispatcher G4–G6 › TC-G5-1 G5 ลองซ้ำ ≤ 3 ครั้ง: ok · fail2 · poison · ส่ง poison ซ้ำ 
+    Error: บรรทัดล็อกใหม่ของชุดแรก
+    expect(received).toBe(expected) // Object.is equality
+    Expected: 7
+    Received: 0
+      111 |     await page.waitForTimeout(1_000);
+      112 |     const newLines = readLogLines(logStart);
+    > 113 |     expect(newLines.length, 'บรรทัดล็อกใหม่ของชุดแรก').toBe(7);
+          |                                                        ^
+      114 |     expect(newLines.filter((line) => line.status === 500).length, 'status 500').toBe(5);
+      115 |
+      116 |     const firstPoison = { ...row(files[2]) };
+        at /tmp/regr-a-harness/test/e2e/specs/group-b-queue.spec.ts:113:56
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../regr-a-e2e/pw-output/specs-group-b-queue-กลุ่ม--1563b-2-·-poison-·-ส่ง-poison-ซ้ำ/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../../../regr-a-e2e/pw-output/specs-group-b-queue-กลุ่ม--1563b-2-·-poison-·-ส่ง-poison-ซ้ำ/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+    Error Context: ../../../regr-a-e2e/pw-output/specs-group-b-queue-กลุ่ม--1563b-2-·-poison-·-ส่ง-poison-ซ้ำ/error-context.md
+  1 failed
+    specs/group-b-queue.spec.ts:98:3 › กลุ่ม B · คิว Dispatcher G4–G6 › TC-G5-1 G5 ลองซ้ำ ≤ 3 ครั้ง: ok · fail2 · poison · ส่ง poison ซ้ำ 
+  43 passed (3.1m)
+playwright exit 1
+stats {'startTime': '2026-12-15T07:45:56.867Z', 'duration': 185341.312, 'expected': 43, 'skipped': 0, 'unexpected': 1, 'flaky': 0}
+
+## 8. NGINX access log of this stack (last field must be hw-2a-anrv0j) (2026-12-15T07:49:02Z)
+lines: 698
+0cde4f8cdc98e40ac968a8b0ed4ba547|1797320928.490|172.27.0.2:8201|0.201|0.201|200|POST|/v1/detect|hw-2a-anrv0j
+7ba2d0ea74c2dc2936f1e7615ec7091f|1797320928.527|172.27.0.4:8101|0.202|0.201|200|POST|/v1/detect|hw-2a-anrv0j
+a431e10e064d5a43d1f23b89af1a6ef0|1797320929.342|172.27.0.2:8201|0.201|0.202|200|POST|/v1/detect|hw-2a-anrv0j
+distinct last field:
+    698 hw-2a-anrv0j
+
+## 9. done A 2026-12-15T07:49:02Z (2026-12-15T07:49:02Z)
+
+## 8b. diagnosis of TC-G5-1 failure (2026-12-15T07:49:24Z)
+group-b-queue.spec.ts lines 101/112 count new lines in lib/groupb.ts NGINX_LOG = /workspace/plans/roadcount/app/logs/nginx_access.log (hardcoded live roadcount log, stopped for this run):
+  roadcount log mtime 2026-12-12 23:50:03.432156286 +0700 size 1963388 (unchanged: no new lines during the run)
+TC-G5-1 ran 2026-12-15T07:47:10.916Z for 3075 ms. Lines in THIS stack (regra) log in window 07:47:10.9-07:47:14.5 UTC:
+   1797320831.809 172.27.0.2:8201 200 /v1/detect hw-2a-anrv0j
+   1797320831.819 172.27.0.2:8201 500 /v1/detect hw-2a-anrv0j
+   1797320831.883 172.27.0.2:8201 500 /v1/detect hw-2a-anrv0j
+   1797320832.129 172.27.0.4:8101 500 /v1/detect hw-2a-anrv0j
+   1797320832.193 172.27.0.4:8101 500 /v1/detect hw-2a-anrv0j
+   1797320832.540 172.27.0.2:8201 200 /v1/detect hw-2a-anrv0j
+   1797320832.602 172.27.0.2:8201 500 /v1/detect hw-2a-anrv0j
+  total 7 status500 5 (test expects 7 and 5)
+
+## 10. teardown own stack regra (2026-12-15T07:49:31Z)
+ Container regra-web-1 Stopping 
+ Container regra-web-1 Stopped 
+ Container regra-web-1 Removing 
+ Container regra-web-1 Removed 
+ Container regra-nginx-1 Stopping 
+ Container regra-db-1 Stopping 
+ Container regra-nginx-1 Stopped 
+ Container regra-nginx-1 Removing 
+ Container regra-nginx-1 Removed 
+ Container regra-mock-ai-0-1 Stopping 
+ Container regra-mock-ai-1-1 Stopping 
+ Container regra-db-1 Stopped 
+ Container regra-db-1 Removing 
+ Container regra-db-1 Removed 
+ Container regra-mock-ai-0-1 Stopped 
+ Container regra-mock-ai-0-1 Removing 
+ Container regra-mock-ai-0-1 Removed 
+ Container regra-mock-ai-1-1 Stopped 
+ Container regra-mock-ai-1-1 Removing 
+ Container regra-mock-ai-1-1 Removed 
+ Volume regra_postgres-data Removing 
+ Network regra_default Removing 
+ Volume regra_postgres-data Removed 
+ Network regra_default Removed 
+remaining regra containers: 0  volumes: 0
+
+## 11. restart long-lived stack roadcount (2026-12-15T07:56:46Z)
+ Container roadcount-web-1 Starting 
+ Container roadcount-mock-ai-0-1 Starting 
+ Container roadcount-db-1 Starting 
+ Container roadcount-mock-ai-1-1 Starting 
+ Container roadcount-mock-ai-0-1 Started 
+ Container roadcount-web-1 Started 
+ Container roadcount-db-1 Started 
+ Container roadcount-mock-ai-1-1 Started 
+ Container roadcount-nginx-1 Starting 
+ Container roadcount-nginx-1 Started 
+roadcount /api/health HTTP 200 after 1 s body {"status":"ok"}
+roadcount-db-1 running Up 1 second (health: starting)
+roadcount-mock-ai-0-1 running Up 2 seconds
+roadcount-mock-ai-1-1 running Up 1 second
+roadcount-nginx-1 running Up 1 second
+roadcount-web-1 running Up 2 seconds
+regra/regrb containers left: 0/0
+roadcount re-check 2026-12-15T07:56:54Z: /api/health HTTP 200 · roadcount-db-1=Up 7 seconds (healthy) roadcount-mock-ai-0-1=Up 7 seconds roadcount-mock-ai-1-1=Up 6 seconds roadcount-nginx-1=Up 6 seconds roadcount-web-1=Up 7 seconds 
+
+################################################################
+# FOLLOW-UP 2026-12-15T07:59:10Z: rerun TC-G5-1, TC-TEL-1, TC-SEC-1, TC-LB-1, TC-FO-1, TC-AI-3 on a fresh regra stack
+# test code: harness copy + 3 uncommitted local files (E2E_APP_DIR support); app code unchanged (commit 4bbefb9)
+
+## R1. stop long-lived stack roadcount (stop only) (2026-12-15T07:59:10Z)
+ Container roadcount-db-1 Stopping 
+ Container roadcount-web-1 Stopping 
+ Container roadcount-nginx-1 Stopping 
+ Container roadcount-web-1 Stopped 
+ Container roadcount-db-1 Stopped 
+ Container roadcount-nginx-1 Stopped 
+ Container roadcount-mock-ai-1-1 Stopping 
+ Container roadcount-mock-ai-0-1 Stopping 
+ Container roadcount-mock-ai-0-1 Stopped 
+ Container roadcount-mock-ai-1-1 Stopped 
+roadcount state after stop:
+  roadcount-db-1 exited startedAt=2026-12-15T07:56:47.278093384Z
+  roadcount-mock-ai-0-1 exited startedAt=2026-12-15T07:56:46.834430342Z
+  roadcount-mock-ai-1-1 exited startedAt=2026-12-15T07:56:47.48203517Z
+  roadcount-nginx-1 exited startedAt=2026-12-15T07:56:47.689072799Z
+  roadcount-web-1 exited startedAt=2026-12-15T07:56:47.048901813Z
+
+## R2. the 3 changed test files (copied from local repo into /tmp/regr-a-harness/test/e2e) (2026-12-15T07:59:12Z)
+  lib/groupb.ts in place (identical to local copy)
+    vs clone (commit) version:
+      6c6,8
+      < export const NGINX_LOG = '/workspace/plans/roadcount/app/logs/nginx_access.log';
+      ---
+      > // override with E2E_APP_DIR to test a stack other than the long-lived roadcount one (e.g. a fresh clone)
+      > export const APP_DIR = process.env.E2E_APP_DIR ?? '/workspace/plans/roadcount/app';
+      > export const NGINX_LOG = `${APP_DIR}/logs/nginx_access.log`;
+  specs/group-b-upstream.spec.ts in place (identical to local copy)
+    vs clone (commit) version:
+      12c12
+      < const APP_DIR = '/workspace/plans/roadcount/app';
+      ---
+      > const APP_DIR = process.env.E2E_APP_DIR ?? '/workspace/plans/roadcount/app';
+  specs/group-c-ai-cli.spec.ts in place (identical to local copy)
+    vs clone (commit) version:
+      65c65
+      <   const logPath='/workspace/plans/roadcount/app/logs/nginx_access.log'; const logStart=fs.statSync(logPath).size;
+      ---
+      >   const logPath=`${process.env.E2E_APP_DIR ?? '/workspace/plans/roadcount/app'}/logs/nginx_access.log`; const logStart=fs.statSync(logPath).size;
+
+## R3. fresh stack regra from clone /tmp/regr-a (setup per spec) (2026-12-15T07:59:12Z)
+$ cp .env.example .env
+clone log before start: 698 lines (left from the first run; tests count new lines only)
+$ docker compose -p regra up -d --build
+ Container regra-mock-ai-1-1 Starting 
+ Container regra-mock-ai-0-1 Starting 
+ Container regra-db-1 Starting 
+ Container regra-mock-ai-1-1 Started 
+ Container regra-mock-ai-0-1 Started 
+ Container regra-nginx-1 Starting 
+ Container regra-nginx-1 Started 
+ Container regra-db-1 Started 
+ Container regra-db-1 Waiting 
+ Container regra-db-1 Healthy 
+ Container regra-web-1 Starting 
+ Container regra-web-1 Started 
+compose up exit 0, returned after 10 s
+health HTTP 200 after 12 s from compose-up start, body {"status":"ok"}
+regra-db-1 running
+regra-mock-ai-0-1 running
+regra-mock-ai-1-1 running
+regra-nginx-1 running
+regra-web-1 running
+
+## R4. verify TC-FO-1 docker step targets regra, not roadcount (2026-12-15T07:59:24Z)
+E2E_APP_DIR=/tmp/regr-a/hw/app COMPOSE_PROJECT_NAME=regra
+NGINX_LOG resolves to /tmp/regr-a/hw/app/logs/nginx_access.log (exists: yes)
+$ cd $E2E_APP_DIR && docker compose ps  (what the test command sees)
+regra-db-1 running
+regra-mock-ai-0-1 running
+regra-mock-ai-1-1 running
+regra-nginx-1 running
+regra-web-1 running
+$ cd $E2E_APP_DIR && docker compose --dry-run stop mock-ai-1
+   Container regra-mock-ai-1-1 Stopping 
+   Container regra-mock-ai-1-1 Stopped 
+$ cd $E2E_APP_DIR && docker compose --dry-run start mock-ai-1
+VERIFIED: stop/start hits regra-mock-ai-1 only
+
+## R5. run the 6 cases (2026-12-15T07:59:24Z)
+$ E2E_APP_DIR=/tmp/regr-a/hw/app COMPOSE_PROJECT_NAME=regra RESULTS_JSON=/tmp/regr-a-rerun/results.json npx playwright test --workers=1 --output=/tmp/regr-a-rerun/pw-output -g "TC-G5-1|TC-TEL-1|TC-SEC-1|TC-LB-1|TC-FO-1|TC-AI-3" specs/group-b-queue.spec.ts specs/group-b-upstream.spec.ts specs/group-c-ai-cli.spec.ts
+npm notice run npx
+npm notice run 'playwright' test --workers=1 --output=/tmp/regr-a-rerun/pw-output -g TC-G5-1|TC-TEL-1|TC-SEC-1|TC-LB-1|TC-FO-1|TC-AI-3 specs/group-b-queue.spec.ts specs/group-b-upstream.spec.ts specs/group-c-ai-cli.spec.ts
+Running 6 tests using 1 worker
+  ✓  1 specs/group-b-queue.spec.ts:98:3 › กลุ่ม B · คิว Dispatcher G4–G6 › TC-G5-1 G5 ลองซ้ำ ≤ 3 ครั้ง: ok · fail2 · poison · ส่ง poison ซ้ำ (4.8s)
+  ✓  2 specs/group-b-upstream.spec.ts:43:3 › กลุ่ม B · telemetry · security · upstream · failover › TC-TEL-1 /telemetry นับคิวปกติสด · อัปเดตเอง · ชื่อ upstream ตรง X-Upstream (6.0s)
+  ✓  3 specs/group-b-upstream.spec.ts:93:3 › กลุ่ม B · telemetry · security · upstream · failover › TC-SEC-1 NGINX ตรวจ Authorization: Bearer · X-Request-Id/X-Upstream ตรงกับล็อกและแถวผล (2.9s)
+  ✓  4 specs/group-b-upstream.spec.ts:132:3 › กลุ่ม B · telemetry · security · upstream · failover › TC-LB-1 V15 กระจาย 2 upstream + ความเร็วชุด 30 ภาพ ≤ 60 วินาที (4.3s)
+  ✘  5 specs/group-b-upstream.spec.ts:170:3 › กลุ่ม B · telemetry · security · upstream · failover › TC-FO-1 V16 Failover: หยุด mock-ai-1 แล้วส่ง 20 ภาพ (21.2s)
+  ✓  6 specs/group-c-ai-cli.spec.ts:58:1 › TC-AI-3 loadgen/eval ยิง NGINX mock และสคริปต์ช่วย (14.3s)
+  1) specs/group-b-upstream.spec.ts:170:3 › กลุ่ม B · telemetry · security · upstream · failover › TC-FO-1 V16 Failover: หยุด mock-ai-1 แล้วส่ง 20 ภาพ 
+    Error: หลังเปิดคืน 2 upstream จาก 10 แถว
+    expect(received).toBe(expected) // Object.is equality
+    Expected: 2
+    Received: 1
+      213 |     expect(after).toHaveLength(10);
+      214 |     for (const row of after) expect(row.status, `${row.item} หลังเปิดคืน`).toBe('OK');
+    > 215 |     expect(new Set(after.map((row) => row.upstream)).size, 'หลังเปิดคืน 2 upstream จาก 10 แถว').toBe(2);
+          |                                                                                                 ^
+      216 |   });
+      217 | });
+      218 |
+        at /tmp/regr-a-harness/test/e2e/specs/group-b-upstream.spec.ts:215:97
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../regr-a-rerun/pw-output/specs-group-b-upstream-กลุ-2ab58-ุด-mock-ai-1-แล้วส่ง-20-ภาพ/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../../../regr-a-rerun/pw-output/specs-group-b-upstream-กลุ-2ab58-ุด-mock-ai-1-แล้วส่ง-20-ภาพ/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+    Error Context: ../../../regr-a-rerun/pw-output/specs-group-b-upstream-กลุ-2ab58-ุด-mock-ai-1-แล้วส่ง-20-ภาพ/error-context.md
+  1 failed
+    specs/group-b-upstream.spec.ts:170:3 › กลุ่ม B · telemetry · security · upstream · failover › TC-FO-1 V16 Failover: หยุด mock-ai-1 แล้วส่ง 20 ภาพ 
+  5 passed (55.2s)
+playwright exit 1
+stats {'startTime': '2026-12-15T07:59:25.474Z', 'duration': 55210.929, 'expected': 5, 'skipped': 0, 'unexpected': 1, 'flaky': 0}
+  PASSED  TC-G5-1 G5 ลองซ้ำ ≤ 3 ครั้ง: ok · fail2 · poison · ส่ง poison ซ้ำ  (4.8s)
+  PASSED  TC-TEL-1 /telemetry นับคิวปกติสด · อัปเดตเอง · ชื่อ upstream ตรง X-Ups  (6.0s)
+  PASSED  TC-SEC-1 NGINX ตรวจ Authorization: Bearer · X-Request-Id/X-Upstream ตร  (2.9s)
+  PASSED  TC-LB-1 V15 กระจาย 2 upstream + ความเร็วชุด 30 ภาพ ≤ 60 วินาที  (4.3s)
+  FAILED  TC-FO-1 V16 Failover: หยุด mock-ai-1 แล้วส่ง 20 ภาพ  (21.2s)
+  PASSED  TC-AI-3 loadgen/eval ยิง NGINX mock และสคริปต์ช่วย  (14.3s)
+
+## R6. evidence that roadcount was not touched (2026-12-15T08:00:22Z)
+docker events of project roadcount during the run (expect none):
+  (none)
+docker stop/start events of project regra during the run (expect regra-mock-ai-1 stop then start):
+  1797321585 regra-mock-ai-1-1 stop
+  1797321603 regra-mock-ai-1-1 start
+roadcount state now (startedAt must equal R1):
+  roadcount-db-1 exited startedAt=2026-12-15T07:56:47.278093384Z
+  roadcount-mock-ai-0-1 exited startedAt=2026-12-15T07:56:46.834430342Z
+  roadcount-mock-ai-1-1 exited startedAt=2026-12-15T07:56:47.48203517Z
+  roadcount-nginx-1 exited startedAt=2026-12-15T07:56:47.689072799Z
+  roadcount-web-1 exited startedAt=2026-12-15T07:56:47.048901813Z
+roadcount log size 1963388 mtime 2026-12-12 23:50:03.432156286 +0700
+
+## R7. NGINX log of regra (2026-12-15T08:00:22Z)
+lines: 877
+distinct last field:
+    877 hw-2a-anrv0j
+
+## R8. done rerun (2026-12-15T08:00:22Z)
+
+## R9. TC-FO-1 alone, 2nd attempt on the same regra stack, to check repeatability (2026-12-15T08:00:58Z)
+   Container regra-mock-ai-1-1 Stopping 
+   Container regra-mock-ai-1-1 Stopped 
+$ E2E_APP_DIR=/tmp/regr-a/hw/app COMPOSE_PROJECT_NAME=regra RESULTS_JSON=/tmp/regr-a-rerun2/results.json npx playwright test --workers=1 --output=/tmp/regr-a-rerun2/pw-output -g TC-FO-1 specs/group-b-upstream.spec.ts
+  ✓  1 specs/group-b-upstream.spec.ts:170:3 › กลุ่ม B · telemetry · security · upstream · failover › TC-FO-1 V16 Failover: หยุด mock-ai-1 แล้วส่ง 20 ภาพ (20.2s)
+  1 passed (20.8s)
+playwright exit 0
+roadcount docker events during this run: none
+
+## R10. diagnosis TC-FO-1 failure in R5 (report only, nothing changed) (2026-12-15T08:01:40Z)
+- failed at the LAST assertion (spec line 215, after mock-ai-1 was restarted): 10 rows after restart all on 1 upstream. The failover part (stop mock-ai-1, 20 images OK on one upstream, telemetry mock-ai-1=down) passed.
+- regra log: mock-ai-1 stopped 1797321585, started 1797321603. Readiness poll: 603.813 -> 8101, 604.037 -> 8201 (2 upstreams seen, poll passes).
+  the 10 UI rows: 604.658..605.112, all 10 -> 172.27.0.3:8101 (mock-ai-0):
+    1797321604.658 172.27.0.3:8101 200
+    1797321604.667 172.27.0.3:8101 200
+    1797321604.691 172.27.0.3:8101 200
+    1797321604.696 172.27.0.3:8101 200
+    1797321604.885 172.27.0.3:8101 200
+    1797321604.891 172.27.0.3:8101 200
+    1797321604.912 172.27.0.3:8101 200
+    1797321604.921 172.27.0.3:8101 200
+    1797321605.106 172.27.0.3:8101 200
+    1797321605.112 172.27.0.3:8101 200
+- likely cause: hw/app/nginx/nginx.conf upstream detect has max_fails=1 fail_timeout=10s and no shared zone; nginx runs 16 worker processes, each with its own failure state.
+  The last failed tries to mock-ai-1 were at 1797321601.65 ("8201, 8101" lines); the 10 rows came ~3 s later, inside the 10 s fail_timeout of the workers that saw the failure.
+  The readiness poll succeeded through one worker only, so the test can go on while other workers still skip mock-ai-1 -> timing dependent.
+- R9: same test alone, same stack, passed (1/1). Previous rounds: 49/49 x3. => intermittent (timing), not consistent.
+
+## R11. why roadcount app/logs/nginx_access.log mtime is 12 Dec (report only, roadcount not changed)
+  mount /workspace/plans/roadcount/app/logs -> /var/log/roadcount rw=true
+  mount /workspace/plans/roadcount/app/nginx/nginx.conf -> /etc/nginx/templates/nginx.conf.template rw=false
+
+  roadcount nginx.conf: access_log /var/log/roadcount/nginx_access.log (inside container) = the bind-mounted app/logs file; same size seen from host and container (1963388).
+  when roadcount ran (07:58Z) nginx pid 1 held fd 4 -> /var/log/roadcount/nginx_access.log (not deleted) => mount is live, not stale.
+  last line of that log: 1797094203.434|172.20.0.4:8201|200|/v1/detect|hw-2a-<nonce6> ; 2026-12-12T16:50:03Z = file mtime 2026-12-12 23:50 +0700.
+  roadcount nginx stdout since 2026-12-12T17:00Z: only container start messages (no errors).
+  => roadcount simply received no AI traffic since 2026-12-12 16:50Z. Note: roadcount runs an OLDER app copy: STUDENT_TAG=hw-2a-<nonce6> and log_format with literal tag hw-2a-<nonce6>, not hw-2a-anrv0j.
+
+## R12. teardown regra + restart roadcount (2026-12-15T08:01:40Z)
+ Network regra_default Removing 
+ Volume regra_postgres-data Removed 
+ Network regra_default Removed 
+remaining regra containers: 0 volumes: 0
+ Container roadcount-nginx-1 Starting 
+ Container roadcount-nginx-1 Started 
+roadcount /api/health HTTP 200 (re-check after 6 s: 200)
+roadcount-db-1 Up 9 seconds (healthy)
+roadcount-mock-ai-0-1 Up 9 seconds
+roadcount-mock-ai-1-1 Up 10 seconds
+roadcount-nginx-1 Up 9 seconds
+roadcount-web-1 Up 10 seconds
+
+################################################################
+# FOLLOW-UP 2 2026-12-15T08:03:16Z: verify TC-FO-1 fix (page.waitForTimeout(11_000) after the 'NGINX กลับมาเห็น 2 upstream' poll)
+# app code unchanged (commit 4bbefb9); test code = harness copy + 3 uncommitted local files
+
+## F1. stop long-lived stack roadcount (stop only) (2026-12-15T08:03:16Z)
+ Container roadcount-db-1 Stopping 
+ Container roadcount-nginx-1 Stopping 
+ Container roadcount-web-1 Stopping 
+ Container roadcount-web-1 Stopped 
+ Container roadcount-db-1 Stopped 
+ Container roadcount-nginx-1 Stopped 
+ Container roadcount-mock-ai-1-1 Stopping 
+ Container roadcount-mock-ai-0-1 Stopping 
+ Container roadcount-mock-ai-1-1 Stopped 
+ Container roadcount-mock-ai-0-1 Stopped 
+roadcount state after stop:
+  roadcount-db-1 exited startedAt=2026-12-15T08:01:43.29871479Z
+  roadcount-mock-ai-0-1 exited startedAt=2026-12-15T08:01:43.530480144Z
+  roadcount-mock-ai-1-1 exited startedAt=2026-12-15T08:01:43.088557804Z
+  roadcount-nginx-1 exited startedAt=2026-12-15T08:01:43.754685365Z
+  roadcount-web-1 exited startedAt=2026-12-15T08:01:42.854314294Z
+
+## F2. changed test files in /tmp/regr-a-harness/test/e2e (2026-12-15T08:03:17Z)
+  lib/groupb.ts in place (identical to local copy)
+  specs/group-b-upstream.spec.ts in place (identical to local copy)
+  specs/group-c-ai-cli.spec.ts in place (identical to local copy)
+  group-b-upstream.spec.ts vs commit version:
+    12c12
+    < const APP_DIR = '/workspace/plans/roadcount/app';
+    ---
+    > const APP_DIR = process.env.E2E_APP_DIR ?? '/workspace/plans/roadcount/app';
+    209a210,212
+    >     // NGINX แต่ละ worker จำ "upstream ล้ม" แยกกันนาน fail_timeout=10s: รอเกินช่วงนั้นก่อนส่ง 10 รายการ
+    >     // (รอบ 15 ธ.ค. ส่งเร็วเกินไป worker บางตัวยังข้าม mock-ai-1 จึงได้ upstream เดียว)
+    >     await page.waitForTimeout(11_000);
+
+## F3. fresh stack regra from clone /tmp/regr-a (2026-12-15T08:03:17Z)
+$ cp .env.example .env
+$ docker compose -p regra up -d --build
+ Container regra-nginx-1 Starting 
+ Container regra-nginx-1 Started 
+ Container regra-db-1 Waiting 
+ Container regra-db-1 Healthy 
+ Container regra-web-1 Starting 
+ Container regra-web-1 Started 
+compose up exit 0
+health HTTP 200 after 11 s from compose-up start
+regra-db-1 running
+regra-mock-ai-0-1 running
+regra-mock-ai-1-1 running
+regra-nginx-1 running
+regra-web-1 running
+
+## F4. verify the TC-FO-1 docker step targets regra, not roadcount (2026-12-15T08:03:28Z)
+E2E_APP_DIR=/tmp/regr-a/hw/app COMPOSE_PROJECT_NAME=regra
+   Container regra-mock-ai-1-1 Stopping 
+   Container regra-mock-ai-1-1 Stopped 
+VERIFIED: stop/start hits regra-mock-ai-1 only
+
+## F5.1 TC-FO-1 run 1 of 3 (2026-12-15T08:03:28Z)
+$ E2E_APP_DIR=/tmp/regr-a/hw/app COMPOSE_PROJECT_NAME=regra RESULTS_JSON=/tmp/regr-a-fo/fo-run1.json npx playwright test --workers=1 --output=/tmp/regr-a-fo/fo-run1-out -g TC-FO-1 specs/group-b-upstream.spec.ts
+  ✓  1 specs/group-b-upstream.spec.ts:170:3 › กลุ่ม B · telemetry · security · upstream · failover › TC-FO-1 V16 Failover: หยุด mock-ai-1 แล้วส่ง 20 ภาพ (30.3s)
+  1 passed (31.1s)
+playwright exit 0
+RESULT fo-run1: PASS
+
+## F5.2 TC-FO-1 run 2 of 3 (2026-12-15T08:04:00Z)
+$ E2E_APP_DIR=/tmp/regr-a/hw/app COMPOSE_PROJECT_NAME=regra RESULTS_JSON=/tmp/regr-a-fo/fo-run2.json npx playwright test --workers=1 --output=/tmp/regr-a-fo/fo-run2-out -g TC-FO-1 specs/group-b-upstream.spec.ts
+  ✓  1 specs/group-b-upstream.spec.ts:170:3 › กลุ่ม B · telemetry · security · upstream · failover › TC-FO-1 V16 Failover: หยุด mock-ai-1 แล้วส่ง 20 ภาพ (32.3s)
+  1 passed (32.9s)
+playwright exit 0
+RESULT fo-run2: PASS
+
+## F5.3 TC-FO-1 run 3 of 3 (2026-12-15T08:04:34Z)
+$ E2E_APP_DIR=/tmp/regr-a/hw/app COMPOSE_PROJECT_NAME=regra RESULTS_JSON=/tmp/regr-a-fo/fo-run3.json npx playwright test --workers=1 --output=/tmp/regr-a-fo/fo-run3-out -g TC-FO-1 specs/group-b-upstream.spec.ts
+  ✓  1 specs/group-b-upstream.spec.ts:170:3 › กลุ่ม B · telemetry · security · upstream · failover › TC-FO-1 V16 Failover: หยุด mock-ai-1 แล้วส่ง 20 ภาพ (40.8s)
+  1 passed (41.4s)
+playwright exit 0
+RESULT fo-run3: PASS
+
+## F6. whole group-b-upstream.spec.ts once (normal order: TEL, SEC, LB, FO) (2026-12-15T08:05:16Z)
+$ E2E_APP_DIR=/tmp/regr-a/hw/app COMPOSE_PROJECT_NAME=regra RESULTS_JSON=/tmp/regr-a-fo/upstream-file.json npx playwright test --workers=1 --output=/tmp/regr-a-fo/upstream-file-out specs/group-b-upstream.spec.ts
+  ✓  1 specs/group-b-upstream.spec.ts:43:3 › กลุ่ม B · telemetry · security · upstream · failover › TC-TEL-1 /telemetry นับคิวปกติสด · อัปเดตเอง · ชื่อ upstream ตรง X-Upstream (6.0s)
+  ✓  2 specs/group-b-upstream.spec.ts:93:3 › กลุ่ม B · telemetry · security · upstream · failover › TC-SEC-1 NGINX ตรวจ Authorization: Bearer · X-Request-Id/X-Upstream ตรงกับล็อกและแถวผล (2.8s)
+  ✓  3 specs/group-b-upstream.spec.ts:132:3 › กลุ่ม B · telemetry · security · upstream · failover › TC-LB-1 V15 กระจาย 2 upstream + ความเร็วชุด 30 ภาพ ≤ 60 วินาที (4.2s)
+  ✓  4 specs/group-b-upstream.spec.ts:170:3 › กลุ่ม B · telemetry · security · upstream · failover › TC-FO-1 V16 Failover: หยุด mock-ai-1 แล้วส่ง 20 ภาพ (40.6s)
+  4 passed (54.2s)
+playwright exit 0
+RESULT upstream-file: PASS
+
+## F7. evidence roadcount not touched (2026-12-15T08:06:13Z)
+docker events of project roadcount during F5-F6 (expect none):
+  (none)
+regra stop/start events (expect 4 pairs of regra-mock-ai-1 stop/start):
+  1797321811 regra-mock-ai-1-1 stop
+  1797321827 regra-mock-ai-1-1 start
+  1797321842 regra-mock-ai-1-1 stop
+  1797321860 regra-mock-ai-1-1 start
+  1797321876 regra-mock-ai-1-1 stop
+  1797321893 regra-mock-ai-1-1 start
+  1797321931 regra-mock-ai-1-1 stop
+  1797321948 regra-mock-ai-1-1 start
+roadcount state now (startedAt must equal F1):
+  roadcount-db-1 exited startedAt=2026-12-15T08:01:43.29871479Z
+  roadcount-mock-ai-0-1 exited startedAt=2026-12-15T08:01:43.530480144Z
+  roadcount-mock-ai-1-1 exited startedAt=2026-12-15T08:01:43.088557804Z
+  roadcount-nginx-1 exited startedAt=2026-12-15T08:01:43.754685365Z
+  roadcount-web-1 exited startedAt=2026-12-15T08:01:42.854314294Z
+regra nginx log last field:
+   1095 hw-2a-anrv0j
+
+## F8. done (2026-12-15T08:06:13Z)
+
+## F9. summary: TC-FO-1 run1 PASS, run2 PASS, run3 PASS; whole group-b-upstream.spec.ts 4/4 PASS (TEL, SEC, LB, FO). FO duration 30-41 s (was ~20 s before the +11 s wait).
+
+## F10. teardown regra + restart roadcount (2026-12-15T08:06:25Z)
+ Volume regra_postgres-data Removing 
+ Volume regra_postgres-data Removed 
+ Network regra_default Removed 
+remaining regra containers: 0 volumes: 0
+ Container roadcount-nginx-1 Started 
+roadcount /api/health HTTP 200 (re-check after 6 s: 200)
+roadcount-db-1 Up 8 seconds (healthy)
+roadcount-mock-ai-0-1 Up 7 seconds
+roadcount-mock-ai-1-1 Up 8 seconds
+roadcount-nginx-1 Up 7 seconds
+roadcount-web-1 Up 7 seconds

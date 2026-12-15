@@ -1,0 +1,14 @@
+0 07:42:45 setup    start        [(0, 21000.0), (1, 20000.0)] ['live/TAG'] none static
+1 07:42:53 train    phase-change [(0, 21000.0), (1, 20000.0)] ['live/vast_instance_start.json', 'results/train/train-log.csv'] ok static
+2 07:43:53 train    interval     [(0, 21000.0), (1, 20000.0)] ['results/train/train-log.csv'] ok 
+3 07:43:59 eval     phase-change [(0, 21000.0), (1, 20000.0)] [] ok static
+4 07:44:04 eval     interval     [(0, 21000.0), (1, 20000.0)] ['results/train/val_predictions.jsonl'] ok 
+5 07:44:09 eval     interval     [(0, 21000.0), (1, 20000.0)] [] ok 
+6 07:44:13 failover phase-change [(0, 21000.0), (1, 20000.0)] [] ok static
+7 07:44:18 failover interval     [(0, 21000.0), (1, 20000.0)] [] ok 
+8 07:44:23 failover interval     [(0, 21000.0), (1, 500.0)] [] ok 
+9 07:44:28 failover interval     [(0, 21000.0), (1, 500.0)] [] ok 
+10 07:44:30 teardown phase-change [(0, 21000.0), (1, 500.0)] ['results/big.bin'] ok static
+11 07:44:35 teardown interval     [(0, 21000.0), (1, 500.0)] [] ok 
+12 07:44:38 teardown exit         [(0, 21000.0), (1, 500.0)] [] ok static
+chain ok True lines 13

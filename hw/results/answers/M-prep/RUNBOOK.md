@@ -50,7 +50,7 @@ node hw/app/dashboard/capture.js --phase train --out frames --vast-state <storag
   --upload-cmd 'scp -P <port> {file} root@<host>:~/evidence/evidence/live/timelapse/frames/'
 ```
 
-ดูภาพแรกด้วยตาว่าเบลออีเมล ยอดเงิน และ API key แล้ว (ยังไม่เคยทดสอบกับหน้า Vast.ai จริง)
+ดูภาพแรกด้วยตาว่าเบลออีเมล ยอดเงิน และ API key แล้ว (ทดสอบกับหน้า Vast.ai จริงแล้ว 15 ธ.ค.: ยอดเครดิตเบลอ ไม่มีอีเมลในภาพ · [ภาพทดสอบ](../C-prep/capture-test/dashboard-with-vast-blurred.jpg))
 
 ## 2 · เทรน (`train` · ≤ 60 นาที · สคริปต์หยุดเองราว 52 นาที ตัดแข็งที่ 56)
 
@@ -143,4 +143,4 @@ cd hw/test/e2e/gpu-scenes && node gpu-failover.mjs --t0 $T0
 
 - เส้นทาง CUDA: เทรน 1 GPU (AMP · batch 32) และ process 4 ตัว × 2 โมเดลต่อ GPU ยังไม่เคยรันจริง
 - ตัวเลข p95 และความจุบน GPU · loadgen ที่ 256 ผู้ใช้อาจเป็นคอขวดเอง
-- หน้า Vast.ai จริงกับการเบลอ · พอร์ตที่ Vast map ให้ 8080
+- พอร์ตที่ Vast map ให้ 8080 · หน้า Vast ตอนมีเครื่องรันอยู่ (ทดสอบแล้วเฉพาะตอนไม่มีเครื่อง)

@@ -90,7 +90,10 @@ async function main() {
     while (!count || n < start + count) {
       if (vastPage) {
         try {
-          await vastPage.goto(vastUrl, { waitUntil: 'networkidle', timeout: 12_000 });
+          // cloud.vast.ai keeps polling, so 'networkidle' never fires (tested 15 Dec 2569 with a real login): wait for load + 5 s
+          await vastPage.goto(vastUrl, { waitUntil: 'domcontentloaded', timeout: 30_000 });
+          await vastPage.waitForLoadState('load', { timeout: 10_000 }).catch(() => {});
+          await vastPage.waitForTimeout(5_000);
           await blurPrivate(vastPage);
           const shot = await vastPage.screenshot({ type: 'jpeg', quality: 70 });
           const src = `data:image/jpeg;base64,${shot.toString('base64')}`;

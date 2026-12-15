@@ -3,7 +3,9 @@ import { expect, type APIRequestContext, type Browser, type Page } from '@playwr
 import { fixturePath } from './fixtures';
 import { login } from './ui';
 
-export const NGINX_LOG = '/workspace/plans/roadcount/app/logs/nginx_access.log';
+// override with E2E_APP_DIR to test a stack other than the long-lived roadcount one (e.g. a fresh clone)
+export const APP_DIR = process.env.E2E_APP_DIR ?? '/workspace/plans/roadcount/app';
+export const NGINX_LOG = `${APP_DIR}/logs/nginx_access.log`;
 export const FINAL_STATUSES = ['OK', 'WARN', 'ALERT', 'INVALID', 'ERROR'];
 
 export type Row = Record<string, string | null>;

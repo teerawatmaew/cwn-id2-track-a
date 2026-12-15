@@ -62,7 +62,7 @@ test('TC-AI-3 loadgen/eval ยิง NGINX mock และสคริปต์�
   const stampText=await page.getByTestId('build-stamp').innerText();
   const tag=stampText.split('·')[0].trim();
   expect(tag,'build-stamp includes the fixed machine tag').toBeTruthy();
-  const logPath='/workspace/plans/roadcount/app/logs/nginx_access.log'; const logStart=fs.statSync(logPath).size;
+  const logPath=`${process.env.E2E_APP_DIR ?? '/workspace/plans/roadcount/app'}/logs/nginx_access.log`; const logStart=fs.statSync(logPath).size;
   for(const output of ['loadgen_raw.jsonl','predictions.jsonl']) { const file=path.join(EVIDENCE,output); if(fs.existsSync(file)) fs.unlinkSync(file); }
   const args=['sut/ai/loadgen/loadgen.py','--config','c3','--levels','1,2','--warmup','1','--duration','5','--manifest','test/fixtures/ai/manifest.csv','--images','test/fixtures/files','--nonce','testnonce001','--tag',tag!,'--output','test/evidence/ai/loadgen_raw.jsonl'];
   const load=run('python3',args,{timeout:120_000}); const summary=run('python3',['sut/ai/loadgen/summarize.py','test/evidence/ai/loadgen_raw.jsonl','--warmup','1','--duration','5','--output','test/evidence/ai/loadgen_summary.json']);

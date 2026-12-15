@@ -9,7 +9,7 @@ import {
 } from '../lib/groupb';
 
 const NGINX_DETECT = 'http://localhost:8080/v1/detect';
-const APP_DIR = '/workspace/plans/roadcount/app';
+const APP_DIR = process.env.E2E_APP_DIR ?? '/workspace/plans/roadcount/app';
 
 async function upstreamRows(page: Page) {
   return page.getByTestId('upstream-row').evaluateAll((elements) => elements.map((element) => ({
@@ -207,6 +207,9 @@ test.describe('กลุ่ม B · telemetry · security · upstream · failove
       }
       return seen.size;
     }, { message: 'NGINX กลับมาเห็น 2 upstream', timeout: 60_000, intervals: [2_000] }).toBe(2);
+    // NGINX แต่ละ worker จำ "upstream ล้ม" แยกกันนาน fail_timeout=10s: รอเกินช่วงนั้นก่อนส่ง 10 รายการ
+    // (รอบ 15 ธ.ค. ส่งเร็วเกินไป worker บางตัวยังข้าม mock-ai-1 จึงได้ upstream เดียว)
+    await page.waitForTimeout(11_000);
     await switchUser(page, 'staff1');
     expect((await sendUi(page, seqNames('fo', 1, 10))).status).toBeLessThan(300);
     const after = await waitAllFinal(page, 10);
