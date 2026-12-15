@@ -362,7 +362,7 @@ docker compose up -d --build
 ```
 
 - `GET http://127.0.0.1:3430/api/health` → 200 `{"status":"ok"}` ภายใน 600 วินาที โดยไม่แก้ไฟล์ใด (migrate + seed อัตโนมัติตอน `web` เริ่ม)
-- `.env.example`: `AI_MODE=mock` · `AI_BASE_URL=http://nginx:8080` · `AI_API_KEY=hw-mock-key` · `ENABLE_TEST_API=1` · `TEST_KEY=hw-test-key` · `BUG_MODE=0` · `MOCK_DELAY_MS=200` · `STUDENT_TAG=hw-2a-<nonce6>` · `VAST_INSTANCE_ID=` · `TZ=Asia/Bangkok`
+- `.env.example`: `AI_MODE=mock` · `AI_BASE_URL=http://nginx:8080` · `AI_API_KEY=hw-mock-key` · `ENABLE_TEST_API=1` · `TEST_KEY=hw-test-key` · `BUG_MODE=0` · `MOCK_DELAY_MS=200` · `STUDENT_TAG=hw-2a-anrv0j` · `NONCE=anrv0jf5b9kf` · `VAST_INSTANCE_ID=` · `TZ=Asia/Bangkok`
 - service: `web` · `db` · `nginx` · `mock-ai-0` · `mock-ai-1` (ไม่มี service อื่น · Dispatcher รันใน `web`)
 - NGINX โหมดจำลอง: `least_conn` · `max_fails=1 fail_timeout=10s` · `proxy_next_upstream error timeout non_idempotent` · `log_format hw` → `hw/app/logs/nginx_access.log` (bind mount)
 - ชุด 30 ภาพได้สถานะสุดท้ายครบภายใน 60 วินาที
