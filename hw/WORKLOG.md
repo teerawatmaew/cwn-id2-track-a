@@ -29,3 +29,4 @@
 | 23 | 2026-12-13T02:00:00Z | PUB | repository เป็น public · push main a36358b · ตรวจข้อมูลลับก่อน push และตรวจเปิดได้จากภายนอก | [answers/PUB-public-repo.md](results/answers/PUB-public-repo.md) · https://github.com/teerawatmaew/cwn-id2-track-a |
 | 24 | 2026-12-15T00:00:00Z | T0-nonce | ได้ nonce `anrv0jf5b9kf` · ป้าย `hw-2a-anrv0j` · SEED 686155665 · ใส่ใน .env.example และ submission.json · สร้างและ push branch evidence-live (TAG) | [answers/T0-nonce.md](results/answers/T0-nonce.md) |
 | 25 | 2026-12-15T05:00:00Z | C-prep-1 | ตรวจเว็บจากโค้ดบน GitHub ด้วยป้าย `hw-2a-anrv0j` · ผ่าน ไม่ต้องแก้ | [answers/C-prep-1-fresh-github.md](results/answers/C-prep-1-fresh-github.md) |
+| 26 | 2026-12-15T06:00:00Z | FALLBACK | แผนสำรอง: ตัวบันทึก heartbeat (ทดสอบผ่าน) + ชุดวัดผลแทน (ชุดแทน 200 ภาพจาก split `test` · sha256 ซ้ำกับ train/val 0) · ราคา 2× 5090 ราว $1/ชม. | [answers/FALLBACK-prep.md](results/answers/FALLBACK-prep.md) · [app/ai/fallback/](app/ai/fallback/) |
