@@ -4,7 +4,8 @@
 Counted requests of a level: t_start in [level_start + 10 s, level_start + 70 s). Error = status != 200
 or error set. p95 = nearest rank on counted successful latency_ms = t_end - t_start. throughput =
 counted successes / 60. capacity = highest n of run 1 that passed. Every run is listed; hw_checker
-uses run 1. Failover: run 1 rows, errors by t_start - level_start in [0,30) [30,40) [40,90).
+uses run 1. Failover: run 1 rows, errors by t_start - level_start in [0,30) [30,40) [40,90); a request
+that started before the stop but had not ended at the stop counts in [30,40) (spec, 15 Dec 2569).
 """
 from __future__ import annotations
 
@@ -34,6 +35,17 @@ def percentile(values: list[float], q: float) -> float | None:
 
 def success(row: dict[str, Any]) -> bool:
     return row.get("status") == 200 and row.get("error") is None
+
+
+def failover_window(row: dict[str, Any], t0: float, stop_s: float, epoch) -> int:
+    """0 = [0,30) · 1 = [30,40) · 2 = [40,90) by t_start; in flight at the stop -> [30,40). -1 = outside."""
+    start = epoch(row["t_start"]) - t0
+    end = epoch(row["t_end"]) - t0 if row.get("t_end") else None
+    if start < 0 or start >= 90:
+        return -1
+    if start < 30 and (end is None or end > stop_s):
+        return 1
+    return 0 if start < 30 else 1 if start < 40 else 2
 
 
 def main() -> int:
@@ -92,11 +104,13 @@ def main() -> int:
                 if timeline.get("t0_utc") != first[0]["level_start"]:
                     print("summarize: warning: failover_timeline.json t0_utc differs from run 1 level_start",
                           file=sys.stderr)
-            windows = ((0, 30), (30, 40), (40, 90))
-            values = []
-            for low, high in windows:
-                values.append(sum(not success(r) for r in first
-                                  if low <= epoch(r["t_start"]) - t0 < high))
+            stop_s = 30.0
+            if args.timeline.is_file():
+                stop_s = float(timeline.get("stop_offset_s") or 30.0)
+            values = [0, 0, 0]
+            for r in first:
+                if not success(r):
+                    values[failover_window(r, t0, stop_s, epoch)] += 1
             failover = {"n_users": int(first[0]["n"]), "requests": len(first), "errors_0_30": values[0],
                         "errors_30_40": values[1], "errors_40_90": values[2], "pass": values[2] == 0}
         summary["failover"] = failover

@@ -1,0 +1,81 @@
+{
+  "scene": "gpu-e2e",
+  "base_url": "http://localhost:13430",
+  "batch_id": "80459d8c-52aa-463d-aa60-af97a7260ddc",
+  "submitted_at": "2026-12-15T04:57:19.626Z",
+  "build_stamp": "hw-2a-anrv0j · gpu · 3fc4ff9 · 2026-12-15T04:57:29.962Z · dryrun-0000",
+  "items": [
+    {
+      "id": "a378ca1f",
+      "filename": "a378ca1f.jpg",
+      "item_id": "630d41a8-8ba0-4925-8151-20ccab21b4ae"
+    },
+    {
+      "id": "224918c7",
+      "filename": "224918c7.jpg",
+      "item_id": "bdf121fb-94ad-448a-872e-22226479d8de"
+    },
+    {
+      "id": "c56b0431",
+      "filename": "c56b0431.jpg",
+      "item_id": "e90182fa-fbe0-4068-affc-a679d7948dee"
+    },
+    {
+      "id": "c1adf524",
+      "filename": "c1adf524.jpg",
+      "item_id": "d3b4fb71-8e4a-4688-832b-2f8ac4e7d1c3"
+    },
+    {
+      "id": "7e5807da",
+      "filename": "7e5807da.jpg",
+      "item_id": "3ab51cf8-eebb-4639-ad80-ac2f751b5b88"
+    },
+    {
+      "id": "8553a518",
+      "filename": "8553a518.jpg",
+      "item_id": "2e8e4872-1e50-414e-ac2b-69a7010af242"
+    },
+    {
+      "id": "4adf003a",
+      "filename": "4adf003a.jpg",
+      "item_id": "477caa4f-80be-4bbc-9e5f-2ed87755ffb8"
+    },
+    {
+      "id": "2a93c0f1",
+      "filename": "2a93c0f1.jpg",
+      "item_id": "58071dc7-bd7a-443d-a91c-2c7ab02c147b"
+    },
+    {
+      "id": "977ded8d",
+      "filename": "977ded8d.jpg",
+      "item_id": "9fec164d-67a3-44a6-bc9f-39646cd9a5fa"
+    },
+    {
+      "id": "7fe1361c",
+      "filename": "7fe1361c.jpg",
+      "item_id": "9338211f-3e44-45e9-bc7b-5e0229590e70"
+    }
+  ],
+  "telemetry": [
+    {
+      "upstream": "127.0.0.1:8101",
+      "state": "up",
+      "count": 1
+    },
+    {
+      "upstream": "127.0.0.1:8102",
+      "state": "up",
+      "count": 1
+    },
+    {
+      "upstream": "127.0.0.1:8201",
+      "state": "up",
+      "count": 4
+    },
+    {
+      "upstream": "127.0.0.1:8202",
+      "state": "up",
+      "count": 4
+    }
+  ]
+}

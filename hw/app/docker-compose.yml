@@ -17,6 +17,7 @@ services:
       BUG_MODE: ${BUG_MODE:-0}
       STUDENT_TAG: ${STUDENT_TAG:-hw-2a-${NONCE:-}}
       VAST_INSTANCE_ID: ${VAST_INSTANCE_ID:-}
+      GIT_COMMIT: ${GIT_COMMIT:-}
       TZ: ${TZ:-Asia/Bangkok}
     command: ["sh", "-c", "npm run migrate && node --experimental-strip-types --import ./dispatcher/test-hooks.mjs start.mjs"]
     ports:

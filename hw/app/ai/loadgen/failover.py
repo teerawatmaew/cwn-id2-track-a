@@ -70,6 +70,9 @@ def main() -> int:
                    help="running c3 config, read for the stopped GPU 1 addresses")
     p.add_argument("--stop-at", type=float, default=30.0, help="seconds after t0 (spec: 30)")
     p.add_argument("--duration", type=float, default=90.0, help="seconds (spec: 90)")
+    p.add_argument("--start-at", default=None,
+                   help="UTC ISO time (e.g. 2026-12-17T10:00:00Z) to use as t0: wait until then, so the "
+                        "gpu-failover.gif recorder on our machine (same --t0) films seconds 25-45")
     p.add_argument("--timeline", type=Path, default=HW / "results" / "serving" / "failover_timeline.json")
     p.add_argument("--output", type=Path, default=DEFAULT_RAW)
     args = p.parse_args()
@@ -90,6 +93,13 @@ def main() -> int:
         lock = threading.Lock()
         args.output.parent.mkdir(parents=True, exist_ok=True)
         sink = args.output.open("a", encoding="utf-8")
+        if args.start_at:
+            start_at = datetime.fromisoformat(args.start_at.replace("Z", "+00:00")).timestamp()
+            wait = start_at - time.time()
+            if wait < 0:
+                raise ValueError(f"--start-at {args.start_at} is in the past")
+            print(f"[failover] waiting {wait:.1f} s for t0 {args.start_at}", flush=True)
+            time.sleep(wait)
         t0_utc = utc_now()
         t0 = time.monotonic()
 
@@ -124,14 +134,16 @@ def main() -> int:
             restart_utc = utc_now()
             subprocess.run(shlex.split(args.restart_command), check=False)
 
-        def elapsed(row: dict[str, Any]) -> float:
-            from loadgen import parse_timestamp
-            return parse_timestamp(row["t_start"]) - datetime.fromisoformat(t0_utc.replace("Z", "+00:00")).timestamp()
-
-        counted = [r for r in records if 0 <= elapsed(r) < args.duration]
-        windows = ((0, 30), (30, 40), (40, args.duration))
-        errors = [sum(not (r["status"] == 200 and r["error"] is None)
-                      for r in counted if low <= elapsed(r) < high) for low, high in windows]
+        from loadgen import parse_timestamp
+        from summarize import failover_window
+        base = datetime.fromisoformat(t0_utc.replace("Z", "+00:00")).timestamp()
+        stop_s = parse_timestamp(stop_utc) - base
+        errors = [0, 0, 0]  # in flight at the stop -> [30,40) (spec, 15 Dec 2569)
+        for r in records:
+            if not (r["status"] == 200 and r["error"] is None):
+                w = failover_window(r, base, stop_s, parse_timestamp)
+                if w >= 0:
+                    errors[w] += 1
         timeline = {"tag": args.tag, "t0_utc": t0_utc, "stop_utc": stop_utc,
                     "restart_utc": restart_utc, "stopped_upstreams": stopped_upstreams, "n_users": n_users,
                     "stop_offset_s": round((datetime.fromisoformat(stop_utc.replace("Z", "+00:00"))

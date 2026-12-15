@@ -28,7 +28,12 @@ try {
     );
   }
   await client.query(`INSERT INTO dispatcher_state (id) VALUES (1) ON CONFLICT (id) DO NOTHING`);
-  await client.query(`INSERT INTO upstream_stats (upstream) VALUES ('mock-ai-0'), ('mock-ai-1') ON CONFLICT DO NOTHING`);
+  if ((process.env.AI_MODE ?? 'mock') === 'mock') {
+    await client.query(`INSERT INTO upstream_stats (upstream) VALUES ('mock-ai-0'), ('mock-ai-1') ON CONFLICT DO NOTHING`);
+  } else {
+    // GPU mode: /telemetry lists only the real upstreams (127.0.0.1:81xx / 82xx) that answered, no stale mock rows.
+    await client.query(`DELETE FROM upstream_stats WHERE upstream IN ('mock-ai-0', 'mock-ai-1')`);
+  }
   console.log('Database migrated and four test users seeded.');
 } finally {
   await client.end();
