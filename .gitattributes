@@ -5,3 +5,8 @@
 *.mp4 binary
 *.gz binary
 *.pt binary
+# results copied from the rented machine: keep every byte (sha256 must equal heartbeat.jsonl)
+hw/results/train/** -text
+hw/results/quality/** -text
+hw/results/serving/** -text
+hw/results/deploy/** -text

@@ -1,0 +1,14 @@
+{
+  "epochs_completed": 50,
+  "optimizer_steps": 2137,
+  "best_epoch": 34,
+  "best_fitness": 0.50018,
+  "stopped_by_time_budget": false,
+  "final_val_best": {
+    "metrics/precision(B)": 0.792142,
+    "metrics/recall(B)": 0.783989,
+    "metrics/mAP50(B)": 0.787251,
+    "metrics/mAP50-95(B)": 0.500173
+  },
+  "updated_utc": "2026-12-21T07:45:59.363Z"
+}

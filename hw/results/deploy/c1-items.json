@@ -1,0 +1,101 @@
+{
+  "scene": "gpu-e2e",
+  "base_url": "http://localhost:13430",
+  "batch_id": "b7d7c5a7-be89-437b-9b43-180fd755bb3e",
+  "submitted_at": "2026-12-21T07:47:47.383Z",
+  "build_stamp": "hw-2a-anrv0j · gpu · 7d21718 · 2026-12-21T07:47:51.607Z · 67088063",
+  "items": [
+    {
+      "id": "8df7e56d",
+      "filename": "8df7e56d.jpg",
+      "item_id": "28a278d4-4ee2-420e-8dd5-3fd37b7a0380"
+    },
+    {
+      "id": "18c15efe",
+      "filename": "18c15efe.jpg",
+      "item_id": "18d710d1-8a2f-4487-908d-f59ebb9ec88d"
+    },
+    {
+      "id": "f96f9148",
+      "filename": "f96f9148.jpg",
+      "item_id": "8613ac6c-170a-4378-a47a-59c12c517a55"
+    },
+    {
+      "id": "016d23cf",
+      "filename": "016d23cf.jpg",
+      "item_id": "3cb51e42-9217-4f58-b441-cc5786da2e71"
+    },
+    {
+      "id": "66450f72",
+      "filename": "66450f72.jpg",
+      "item_id": "e6accf7c-327a-4854-8401-d637b9e7608a"
+    },
+    {
+      "id": "e10cfbd9",
+      "filename": "e10cfbd9.jpg",
+      "item_id": "ddbc7d1d-b2c6-4be7-89ad-b8ca0cbcb850"
+    },
+    {
+      "id": "003d57bb",
+      "filename": "003d57bb.jpg",
+      "item_id": "9de69bbb-9e30-469a-8d71-d0ff96288575"
+    },
+    {
+      "id": "5533fb86",
+      "filename": "5533fb86.jpg",
+      "item_id": "a55b69ad-410e-41a0-bdd4-a53e96f50adf"
+    },
+    {
+      "id": "bc55ae5a",
+      "filename": "bc55ae5a.jpg",
+      "item_id": "129b2a85-55d9-426f-9ed3-62dc0c3cfc97"
+    },
+    {
+      "id": "28bc620e",
+      "filename": "28bc620e.jpg",
+      "item_id": "5e88a414-c338-406f-a909-8fec1dc13b56"
+    }
+  ],
+  "telemetry": [
+    {
+      "upstream": "127.0.0.1:8101",
+      "state": "up",
+      "count": 1
+    },
+    {
+      "upstream": "127.0.0.1:8102",
+      "state": "up",
+      "count": 1
+    },
+    {
+      "upstream": "127.0.0.1:8103",
+      "state": "up",
+      "count": 1
+    },
+    {
+      "upstream": "127.0.0.1:8104",
+      "state": "up",
+      "count": 1
+    },
+    {
+      "upstream": "127.0.0.1:8201",
+      "state": "up",
+      "count": 1
+    },
+    {
+      "upstream": "127.0.0.1:8202",
+      "state": "up",
+      "count": 1
+    },
+    {
+      "upstream": "127.0.0.1:8203",
+      "state": "up",
+      "count": 2
+    },
+    {
+      "upstream": "127.0.0.1:8204",
+      "state": "up",
+      "count": 2
+    }
+  ]
+}

@@ -24,3 +24,5 @@ venv/
 datasets/
 runs/
 hw/app/logs/*.log
+# 116 MB > GitHub limit: committed as loadgen_raw.jsonl.gz (gzip -k on the rented machine; sha256 of the raw file is in heartbeat.jsonl)
+hw/results/serving/loadgen_raw.jsonl

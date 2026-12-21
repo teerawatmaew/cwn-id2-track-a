@@ -1,0 +1,13 @@
+{
+  "tag": "hw-2a-anrv0j",
+  "base_model": "yolo11s.pt",
+  "train_seconds": 1018.3,
+  "best_epoch": 34,
+  "files": [
+    {
+      "name": "best.pt",
+      "sha256": "53b0cae2d888a519bbc343990c3189e1fce79e318af95bfacdec2336ca9b93f7",
+      "bytes": 19178451
+    }
+  ]
+}
