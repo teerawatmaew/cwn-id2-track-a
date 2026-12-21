@@ -1,0 +1,2 @@
+# Mock test key "hw-test-key" (public dev value, same as .env.example) used by the local mock server in exploration notes. Not a real secret.
+51bcf2c820fd05f7d6286f3903f0d58d447d271c:hw/test/evidence/exploration/commands.txt:curl-auth-header:1
