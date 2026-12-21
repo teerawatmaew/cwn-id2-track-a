@@ -1,0 +1,5 @@
+2026-12-21T08:34:27Z UTC · vastai show instances · after destroying 67088063 (hw-2a-anrv0j)
+╭─ Results Summary ──╮
+│ Total: 0 instances │
+╰────────────────────╯
+No instances found.
